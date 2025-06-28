@@ -10,9 +10,9 @@
 
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
-  chassis.set_drive_constants(10, 1.5, 0, 10, 0);
-  chassis.set_heading_constants(6, .4, 0, 1, 0);
-  chassis.set_turn_constants(12, .4, .03, 3, 15);
+  chassis.set_drive_constants(10, 1.5, 2, 10, 0);
+  chassis.set_heading_constants(6, .4, 0.03, 1, 0);
+  chassis.set_turn_constants(12, .4, .03, 3.95, 15);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).
@@ -114,16 +114,109 @@ void tank_odom_test(){
   chassis.turn_to_angle(0);
 }
 
-/**
- * Drives in a square while making a full turn in the process. Should
- * end where it started.
- */
+void intake_block_in(){
+  Chain.setVelocity(90, percent);
+  Chain.spin(reverse);
+  BoxIntake.setVelocity(90, percent);
+  BoxIntake.spin(forward);
+  HighRoller.setVelocity(90, percent);
+  HighRoller.spin(reverse);
+}
 
-void holonomic_odom_test(){
+void scoreInMiddle(){
+  Chain.setVelocity(100, percent);
+  Chain.spin(reverse);
+  BoxIntake.setVelocity(50, percent);
+  BoxIntake.spin(reverse);
+  HighRoller.setVelocity(90, percent);
+  HighRoller.spin(forward);
+}
+
+void scoreInLow(){
+  Chain.setVelocity(90, percent);
+  Chain.spin(forward);
+  BoxIntake.setVelocity(90, percent);
+  BoxIntake.spin(reverse);
+}
+
+void scoreInHigh(){
+  Chain.setVelocity(100, percent);
+  Chain.spin(reverse);
+  BoxIntake.setVelocity(50, percent);
+  BoxIntake.spin(reverse);
+  HighRoller.setVelocity(90, percent);
+  HighRoller.spin(reverse);
+}
+
+void intake_stop(){
+  Chain.stop();
+  BoxIntake.stop();
+  HighRoller.stop();
+}
+
+void park_in_red(){
+
+}
+
+void park_in_blue(){
+
+}
+
+void go_to_CL_loader(){
+  
+}
+
+void go_to_CR_loader(){
+  
+}
+
+void go_to_FL_loader(){
+  
+}
+
+void go_to_FR_loader(){
+  
+}
+
+void go_to_CR_high_goal(){
+
+
+}
+
+void go_to_CL_high_goal(){
+  
+}
+
+void go_to_FR_high_goal(){
+  
+}
+
+void go_to_FL_high_goal(){
+  
+}
+void go_to_close_mid_goal(){
   odom_constants();
-  chassis.set_coordinates(0, 0, 0);
-  chassis.holonomic_drive_to_pose(0, 18, 90);
-  chassis.holonomic_drive_to_pose(18, 0, 180);
-  chassis.holonomic_drive_to_pose(0, 18, 270);
-  chassis.holonomic_drive_to_pose(0, 0, 0);
+  chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  // chassis.turn_to_point(24, 24);
+  chassis.drive_to_point(18,6);
+  chassis.turn_to_angle(315);
+  chassis.drive_distance(8);
+}
+
+void go_to_far_mid_goal(){
+  
+}
+
+void go_to_close_low_goal(){
+  odom_constants();
+  chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  // chassis.turn_to_point(24, 24);
+  chassis.drive_to_point(-18,6);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(8);
+  
+}
+
+void go_to_far_low_goal(){
+  
 }

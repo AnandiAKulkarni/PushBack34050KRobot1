@@ -173,7 +173,8 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  tank_odom_test();
+  chassis.set_coordinates(0, 0, 0);
+ go_to_close_mid_goal();
 }
 
 /*---------------------------------------------------------------------------*/
@@ -194,7 +195,14 @@ void usercontrol(void) {
     // values based on feedback from the joysticks.
 
     // ........................................................................
-    
+    Controller.ButtonL1.pressed(intake_block_in);
+    Controller.ButtonL1.released(intake_stop);
+    Controller.ButtonL2.pressed(scoreInMiddle);
+    Controller.ButtonL2.released(intake_stop);
+    Controller.ButtonR1.pressed(scoreInLow);
+    Controller.ButtonR1.released(intake_stop);
+    Controller.ButtonR2.pressed(scoreInHigh);
+    Controller.ButtonR2.released(intake_stop);
     // ........................................................................
 
     //Replace this line with chassis.control_tank(); for tank drive 
