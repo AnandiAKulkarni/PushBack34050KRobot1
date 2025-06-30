@@ -481,18 +481,18 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
 }
 
 void Drive::drive_to_point(float X_position, float Y_position, float drive_min_voltage, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti){
-  PID drivePID(hypot(X_position-get_X_position(),Y_position-get_Y_position()), drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
-  float start_angle_deg = to_deg(atan2(X_position-get_X_position(),Y_position-get_Y_position()));
+  PID drivePID(hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()),drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
+  float start_angle_deg = to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()));
   PID headingPID(start_angle_deg-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti);
   bool line_settled = false;
-  bool prev_line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_X_position(), get_Y_position());
+  bool prev_line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_kalman_x_pos(), get_kalman_y_pos());
   while(!drivePID.is_settled()){
-    line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_X_position(), get_Y_position());
+    line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_kalman_x_pos(), get_kalman_y_pos());
     if(line_settled && !prev_line_settled){ break; }
     prev_line_settled = line_settled;
 
-    float drive_error = hypot(X_position-get_X_position(),Y_position-get_Y_position());
-    float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_X_position(),Y_position-get_Y_position()))-get_absolute_heading());
+    float drive_error = hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos());
+    float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()))-get_absolute_heading());
     float drive_output = drivePID.compute(drive_error);
 
     float heading_scale_factor = cos(to_rad(heading_error));
@@ -511,6 +511,14 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
     task::sleep(10);
   }
 }
+
+float Drive::get_kalman_x_pos(){
+  float gps_x = GPSSensor.xPosition(inches);
+  float odom_x = get_X_position();  // your existing odometry estimate
+  return 0.3*gps_x + (0.7)* odom_x;
+}
+
+
 
 /**
  * Drives to a specified point and orientation on the field.
