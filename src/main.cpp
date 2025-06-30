@@ -174,7 +174,7 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   chassis.set_coordinates(0, 0, 0);
- go_to_close_mid_goal();
+ go_to_close_mid_goal(); // hi its reya testing
 }
 
 /*---------------------------------------------------------------------------*/
