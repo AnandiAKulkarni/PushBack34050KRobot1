@@ -174,7 +174,7 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   chassis.set_coordinates(-0.77, 0.05,-92.7);
-  
+  go_to_blue_low_goal();
  //chassis.drive_to_point(0,-20);
 }
 

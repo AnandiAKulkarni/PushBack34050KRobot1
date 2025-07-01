@@ -18,6 +18,6 @@ void intake_stop();
 void scoreInMiddle();
 void scoreInHigh();
 void scoreInLow();
-void go_to_close_low_goal();
-void go_to_close_mid_goal();
+void go_to_blue_low_goal();
+void go_to_blue_mid_goal();
 void kalman_test();
