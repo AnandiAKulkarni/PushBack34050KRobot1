@@ -173,8 +173,9 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  chassis.set_coordinates(0, -17,0);
- chassis.drive_to_point(0,-20);
+  chassis.set_coordinates(-0.77, 0.05,-92.7);
+  
+ //chassis.drive_to_point(0,-20);
 }
 
 /*---------------------------------------------------------------------------*/
