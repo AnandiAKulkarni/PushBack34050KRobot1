@@ -173,7 +173,8 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  kalman_test();
+  chassis.set_coordinates(0, -17,0);
+ chassis.drive_to_point(0,-20);
 }
 
 /*---------------------------------------------------------------------------*/
