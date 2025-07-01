@@ -173,10 +173,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  chassis.set_coordinates(0, 0, 0);
-  go_to_close_low_goal();
-  chassis.drive_distance(- 10);
-  go_to_close_mid_goal();
+  kalman_test();
 }
 
 /*---------------------------------------------------------------------------*/

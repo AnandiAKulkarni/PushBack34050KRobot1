@@ -518,6 +518,11 @@ float Drive::get_kalman_x_pos(){
   return 0.3*gps_x + (0.7)* odom_x;
 }
 
+float Drive::get_kalman_y_pos(){
+  float gps_y = GPSSensor.yPosition(inches);
+  float odom_y = get_Y_position();  // your existing odometry estimate
+  return 0.3*gps_y + (0.7)* odom_y;
+}
 
 
 /**

@@ -100,6 +100,18 @@ void odom_test(){
   }
 }
 
+void kalman_test(){
+  chassis.set_coordinates(0, 0, 0);
+  while(1){
+    Brain.Screen.clearScreen();
+    Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+    Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+    Brain.Screen.printAt(5,60, "GPS x: %f", GPSSensor.xPosition(inches));
+    Brain.Screen.printAt(5,80, "GPS y: %f", GPSSensor.yPosition(inches));
+    task::sleep(20);
+  }
+}
+
 /**
  * Should end in the same place it began, but the second movement
  * will be curved while the first is straight.
@@ -162,61 +174,61 @@ void park_in_blue(){
 
 }
 
-void go_to_CL_loader(){
+void go_to_BL_loader(){
   
 }
 
-void go_to_CR_loader(){
+void go_to_RR_loader(){
   
 }
 
-void go_to_FL_loader(){
+void go_to_RL_loader(){
   
 }
 
-void go_to_FR_loader(){
+void go_to_BR_loader(){
   
 }
 
-void go_to_CR_high_goal(){
+void go_to_BR_high_goal(){
 
 
 }
 
-void go_to_CL_high_goal(){
+void go_to_BL_high_goal(){
   
 }
 
-void go_to_FR_high_goal(){
+void go_to_RR_high_goal(){
   
 }
 
-void go_to_FL_high_goal(){
+void go_to_RL_high_goal(){
   
 }
-void go_to_close_mid_goal(){
+void go_to_blue_mid_goal(){
   odom_constants();
   chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   // chassis.turn_to_point(24, 24);
-  chassis.drive_to_point(18,6);
-  chassis.turn_to_angle(315);
+  chassis.drive_to_point(18,-24);
+  chassis.turn_to_angle(225);
   chassis.drive_distance(8);
 }
 
-void go_to_far_mid_goal(){
+void go_to_red_mid_goal(){
   
 }
 
-void go_to_close_low_goal(){
+void go_to_blue_low_goal(){
   odom_constants();
   chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   // chassis.turn_to_point(24, 24);
-  chassis.drive_to_point(-18,6);
-  chassis.turn_to_angle(45);
+  chassis.drive_to_point(-18,-24);
+  chassis.turn_to_angle(-45);
   chassis.drive_distance(8);
   
 }
 
-void go_to_far_low_goal(){
+void go_to_red_low_goal(){
   
 }
