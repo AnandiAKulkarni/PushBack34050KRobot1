@@ -221,9 +221,9 @@ void go_to_red_mid_goal(){
 
 void go_to_blue_low_goal(){
   odom_constants();
-  chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  // chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   // chassis.turn_to_point(24, 24);
-  chassis.drive_to_point(-18,-24);
+  chassis.drive_to_point(-24, 24);
   chassis.turn_to_angle(-45);
   chassis.drive_distance(8);
   
