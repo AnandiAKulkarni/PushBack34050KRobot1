@@ -213,6 +213,7 @@ float Drive::get_absolute_heading(){
   return( reduce_0_to_360( Gyro.rotation()*360.0/gyro_scale ) ); 
 }
 
+
 /**
  * Gets the motor group's position and converts to inches.
  * 
@@ -480,36 +481,20 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
   drive_to_point(X_position, Y_position, drive_min_voltage, drive_max_voltage, heading_max_voltage, drive_settle_error, drive_settle_time, drive_timeout, drive_kp, drive_ki, drive_kd, drive_starti, heading_kp, heading_ki, heading_kd, heading_starti);
 }
 
-// void Drive::drive_to_point(float X_position, float Y_position, float drive_min_voltage, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti){
-//   PID drivePID(hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()),drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
-//   float start_angle_deg = to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()));
-//   PID headingPID(start_angle_deg-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti);
-//   bool line_settled = false;
-//   bool prev_line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_kalman_x_pos(), get_kalman_y_pos());
-//   while(!drivePID.is_settled()){
-//     line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_kalman_x_pos(), get_kalman_y_pos());
-//     if(line_settled && !prev_line_settled){ break; }
-//     prev_line_settled = line_settled;
-
-//     float drive_error = hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos());
-//     float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()))-get_absolute_heading());
-//     float drive_output = drivePID.compute(drive_error);
-
 void Drive::drive_to_point(float X_position, float Y_position, float drive_min_voltage, float drive_max_voltage, float heading_max_voltage, float drive_settle_error, float drive_settle_time, float drive_timeout, float drive_kp, float drive_ki, float drive_kd, float drive_starti, float heading_kp, float heading_ki, float heading_kd, float heading_starti){
-  PID drivePID(hypot(X_position-get_X_position(),Y_position-get_Y_position()), drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
-  float start_angle_deg = to_deg(atan2(X_position-get_X_position(),Y_position-get_Y_position()));
+  PID drivePID(hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()),drive_kp, drive_ki, drive_kd, drive_starti, drive_settle_error, drive_settle_time, drive_timeout);
+  float start_angle_deg = to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()));
   PID headingPID(start_angle_deg-get_absolute_heading(), heading_kp, heading_ki, heading_kd, heading_starti);
   bool line_settled = false;
-  bool prev_line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_X_position(), get_Y_position());
+  bool prev_line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_kalman_x_pos(), get_kalman_y_pos());
   while(!drivePID.is_settled()){
-    line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_X_position(), get_Y_position());
+    line_settled = is_line_settled(X_position, Y_position, start_angle_deg, get_kalman_x_pos(), get_kalman_y_pos());
     if(line_settled && !prev_line_settled){ break; }
     prev_line_settled = line_settled;
 
-    float drive_error = hypot(X_position-get_X_position(),Y_position-get_Y_position());
-    float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_X_position(),Y_position-get_Y_position()))-get_absolute_heading());
+    float drive_error = hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos());
+    float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()))-get_absolute_heading());
     float drive_output = drivePID.compute(drive_error);
-
     float heading_scale_factor = cos(to_rad(heading_error));
     drive_output*=heading_scale_factor;
     heading_error = reduce_negative_90_to_90(heading_error);
@@ -530,13 +515,13 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
 float Drive::get_kalman_x_pos(){
   float gps_x = GPSSensor.xPosition(inches);
   float odom_x = get_X_position();  // your existing odometry estimate
-  return 0.3*gps_x + (0.7)* odom_x;
+  return 0.3*gps_x + (0.7)* odom_x;//tune decimals 
 }
 
 float Drive::get_kalman_y_pos(){
   float gps_y = GPSSensor.yPosition(inches);
   float odom_y = get_Y_position();  // your existing odometry estimate
-  return 0.3*gps_y + (0.7)* odom_y;
+  return 0.3*gps_y + (0.7)* odom_y; // tune decimals
 }
 
 

@@ -101,13 +101,14 @@ void odom_test(){
 }
 
 void kalman_test(){
-  chassis.set_coordinates(0, 0, 0);
   while(1){
     Brain.Screen.clearScreen();
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
     Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
-    Brain.Screen.printAt(5,60, "GPS x: %f", GPSSensor.xPosition(inches));
-    Brain.Screen.printAt(5,80, "GPS y: %f", GPSSensor.yPosition(inches));
+    Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
+    Brain.Screen.printAt(5,80, "GPS x: %f", GPSSensor.xPosition(inches));
+    Brain.Screen.printAt(5,100, "GPS y: %f", GPSSensor.yPosition(inches));
+    Brain.Screen.printAt(5,120, "GPS Heading: %f", GPSSensor.heading());
     task::sleep(20);
   }
 }
@@ -223,8 +224,8 @@ void go_to_blue_low_goal(){
   odom_constants();
   // chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   // chassis.turn_to_point(24, 24);
-  chassis.drive_to_point(-24, 24);
-  chassis.turn_to_angle(-45);
+  chassis.drive_to_point(-24, 24);//values to tune for kalman
+  chassis.turn_to_angle(135); //+180 GPS Heading
   chassis.drive_distance(8);
   
 }
