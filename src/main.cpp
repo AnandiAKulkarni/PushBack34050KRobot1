@@ -175,7 +175,7 @@ void autonomous(void) {
   auto_started = true;
   wait(300, msec);
  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
- go_to_red_low_goal(); //where to put test
+ go_to_blue_mid_goal(); //where to put test
 
 }
 /*---------------------------------------------------------------------------*/

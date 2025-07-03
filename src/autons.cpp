@@ -212,15 +212,15 @@ void go_to_blue_mid_goal(){
   chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   // chassis.turn_to_point(24, 24);
   chassis.drive_to_point(-18,-24);
-  chassis.turn_to_angle(225);
-  chassis.drive_distance(8); 
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(14); 
 }
 void go_to_red_mid_goal(){
   odom_constants();
   chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   chassis.drive_to_point(18,24);
   chassis.turn_to_angle(225);
-  chassis.drive_distance(8);
+  chassis.drive_distance(14);
 void go_to_red_mid_goal();
   
 }
@@ -238,6 +238,6 @@ void go_to_red_low_goal(){
   chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
   chassis.drive_to_point(24,-24);//values to tune for kalman
   chassis.turn_to_angle(315);//+180 GPS Heading
-  chassis.drive_distance(8);
+  chassis.drive_distance(12); //tested
   
 }
