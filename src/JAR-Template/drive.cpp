@@ -524,6 +524,19 @@ float Drive::get_kalman_y_pos(){
   return 0.3*gps_y + (0.7)* odom_y; // tune decimals
 }
 
+void Drive::fast_turn(float angle){
+ chassis.turn_to_angle(angle,12,1,150,2500);
+ chassis.drive_stop(hold);
+}
+
+void Drive ::turn_right(){
+  LeftBackTop.spin(reverse,3,volt);
+  LeftBackBottom.spin(reverse,3,volt);
+  LeftFront.spin(reverse,3,volt);
+  RightBackTop.spin(forward,3,volt);
+  RightBackBottom.spin(forward,3,volt);
+  RightFront.spin(forward,3,volt);
+}
 
 /**
  * Drives to a specified point and orientation on the field.
