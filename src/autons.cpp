@@ -1,5 +1,19 @@
 #include "vex.h"
 
+extern const float skills_turn_settle_time = 150;
+extern const float skills_turn_timeout = 2500;
+extern const float skills_drive_settle_time = 150;
+// AI Vision Color Descriptions
+aivision::colordesc AISensor__BLUE(1, 31, 159, 192, 19, 0.42);
+aivision::colordesc AISensor__RED(2, 238, 46, 43, 10, 0.15);
+aivision::colordesc AISensor__YELLOW(3, 241, 186, 54, 10, 0.19);
+// AI Vision Declaration and Variables
+vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
+bool blueRingDetected = false;
+int noBlueRingTimes = 0;
+int blueRingTimes = 0;
+int blockCertaintyLevel = 0;
+
 /**
  * Resets the constants for auton movement.
  * Modify these to change the default behavior of functions like
@@ -36,10 +50,9 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-/**
- * The expected behavior is to return to the start position.
- */
+// Tests for basic functions
 
+// The expected behavior is to return to the start position.
 void drive_test(){
   chassis.drive_distance(6);
   chassis.drive_distance(12);
@@ -47,10 +60,7 @@ void drive_test(){
   chassis.drive_distance(-36);
 }
 
-/**
- * The expected behavior is to return to the start angle, after making a complete turn.
- */
-
+ // The expected behavior is to return to the start angle, after making a complete turn.
 void turn_test(){
   chassis.turn_to_angle(5);
   chassis.turn_to_angle(30);
@@ -59,19 +69,13 @@ void turn_test(){
   chassis.turn_to_angle(0);
 }
 
-/**
- * Should swing in a fun S shape.
- */
-
+//Should swing in a fun S shape.
 void swing_test(){
   chassis.left_swing_to_angle(90);
   chassis.right_swing_to_angle(0);
 }
 
-/**
- * A little of this, a little of that; it should end roughly where it started.
- */
-
+ //A little of this, a little of that; it should end roughly where it started.
 void full_test(){
   chassis.drive_distance(24);
   chassis.turn_to_angle(-45);
@@ -81,25 +85,7 @@ void full_test(){
   chassis.turn_to_angle(0);
 }
 
-/**
- * Doesn't drive the robot, but just prints coordinates to the Brain screen 
- * so you can check if they are accurate to life. Push the robot around and
- * see if the coordinates increase like you'd expect.
- */
-
-void odom_test(){
-  chassis.set_coordinates(0, 0, 0);
-  while(1){
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "X: %f", chassis.get_X_position());
-    Brain.Screen.printAt(5,40, "Y: %f", chassis.get_Y_position());
-    Brain.Screen.printAt(5,60, "Heading: %f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5,80, "ForwardTracker: %f", chassis.get_ForwardTracker_position());
-    Brain.Screen.printAt(5,100, "SidewaysTracker: %f", chassis.get_SidewaysTracker_position());
-    task::sleep(20);
-  }
-}
-
+//Prints gps coordinates and odom coordinates to compare them
 void kalman_test(){
   while(1){
     Brain.Screen.clearScreen();
@@ -113,11 +99,7 @@ void kalman_test(){
   }
 }
 
-/**
- * Should end in the same place it began, but the second movement
- * will be curved while the first is straight.
- */
-
+ //Should end in the same place it began, but the second movement will be curved while the first is straight.
 void tank_odom_test(){
   odom_constants();
   chassis.set_coordinates(0, 0, 0);
@@ -126,6 +108,92 @@ void tank_odom_test(){
   chassis.drive_to_point(0,0);
   chassis.turn_to_angle(0);
 }
+
+//AI Driving 
+
+int look_for_blue_blocks() {
+  while (true) {
+    // Get a snapshot of all Blue Color objects.
+    AISensor.takeSnapshot(AISensor__BLUE);
+    Brain.Screen.clearScreen();
+    Brain.Screen.setCursor(1, 1);
+    Brain.Screen.print(AISensor.objectCount);
+    // Check to make sure an object was detected in the snapshot before starting intake.
+    if (AISensor.objectCount > 0) {
+      blueRingDetected = true;
+      intake_block_in();
+    }
+    else
+    {
+      blueRingDetected = false;
+      wait(2,seconds);
+      intake_stop();
+    }
+    wait(5, msec);
+  }
+    return(0);
+}
+
+void AITest(){
+  //Start a loop that is constantly looking for blue blocks
+  while (true) {
+    // Get a snapshot of all Blue Color objects.
+    AISensor.takeSnapshot(AISensor__BLUE);
+    // Check to make sure an object was detected before changing a class-wide field and starting the intake to pick it up.
+    if (AISensor.objectCount > 0) {
+      blueRingDetected = true;
+      intake_block_in();
+    }
+    //If no object is detected, set the boolean to false 
+    else
+    {
+      blueRingDetected = false;
+    }
+    //Give the brain and sensors a break, give the boolean time to update
+    wait(5, msec);
+
+    //If an object is NOT detected, increment a counter used to make sure there is no block, keep turning to keep scanning
+    if(blueRingDetected == false){
+      noBlueRingTimes += 1;
+      chassis.turn_right();
+      //Make it clear that we are NOT SURE if we see a block
+      blockCertaintyLevel = 0;
+      //If we haven't seen a block for a while, go to another location and reset the no block certainty counter to 0
+      if(noBlueRingTimes > 500){
+      intake_stop();
+      chassis.drive_with_voltage(6,6);
+      wait(0.8,seconds);
+      chassis.drive_stop(coast);
+      noBlueRingTimes = 0;
+    }
+    }
+    //If an object IS detected, increment a counter used to make sure there is a block
+    if(blueRingDetected == true){
+      blueRingTimes += 1;
+      blockCertaintyLevel += 1;
+      //If we see a block for a while but can't get it, let it go.
+      if(blueRingTimes > 300){
+      chassis.drive_with_voltage(-8,-1);
+      wait(0.6,seconds);
+      chassis.drive_stop(coast);
+      blueRingTimes = 0;
+      }
+      //THEN, if we are CERTAIN that there is a block, go for it with the intake
+      if (blockCertaintyLevel > 22){
+        intake_block_in();
+        chassis.drive_with_voltage(6,6);
+        wait(0.5,seconds);
+        chassis.drive_stop(coast);
+        //Once the block is picked up, set the certaintly level back to 0
+        blockCertaintyLevel = 0;
+      }
+    }
+    wait(5, msec);
+  }
+}
+
+
+//Intake and scoring functions
 
 void intake_block_in(){
   Chain.setVelocity(90, percent);
@@ -167,6 +235,8 @@ void intake_stop(){
   HighRoller.stop();
 }
 
+//Go to location functions 
+
 void park_in_red(){
 
 }
@@ -179,7 +249,7 @@ void go_to_BL_loader(){
   
 }
 
-void go_to_BR_loader(){
+void go_to_RR_loader(){
   
 }
 
@@ -187,7 +257,7 @@ void go_to_RL_loader(){
   
 }
 
-void go_to_RR_loader(){
+void go_to_BR_loader(){
   
 }
 
@@ -215,6 +285,7 @@ void go_to_blue_mid_goal(){
   chassis.turn_to_angle(45);
   chassis.drive_distance(14); 
 }
+
 void go_to_red_mid_goal(){
   odom_constants();
   chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
