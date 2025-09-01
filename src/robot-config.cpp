@@ -20,12 +20,12 @@ motor RightFront = motor(PORT20, ratio18_1, false);
 motor RightBackBottom = motor(PORT19, ratio18_1, false);
 motor RightBackTop = motor(PORT18, ratio18_1, true);
 //Intake motors
-motor Intake = motor(PORT10, ratio18_1, true);
+motor Intake = motor(PORT10, ratio18_1, false);
 motor LowBox = motor(PORT17, ratio18_1, true);
 motor HighBox = motor(PORT7, ratio18_1, true);
 motor LoaderRoller = motor(PORT8, ratio18_1, true);
 motor FrontRoller = motor(PORT9, ratio18_1, true);
-motor BackRoller = motor(PORT6, ratio18_1, true);
+motor BackRoller = motor(PORT6, ratio18_1, false);
 // //Pistons
 // digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
 // digital_out HighPiston = digital_out(Brain.ThreeWirePort.G);

@@ -215,8 +215,8 @@ void intake_stop(){
   Intake.stop(coast);
   FrontRoller.stop(coast);
   LoaderRoller.stop(coast);
-  HighBox.spin(forward);
-  LowBox.spin(forward);
+  HighBox.stop(coast);
+  LowBox.stop(coast);
 }
 
 void score_low_from_low_box(){
