@@ -10,15 +10,18 @@ extern motor RightFront;
 extern motor RightBackBottom;
 extern motor RightBackTop;
 //Intake motors
-extern motor BoxIntake;
-extern motor Chain;
-extern motor HighRoller;
-//Pistons
-extern digital_out IntakePiston;
-extern digital_out HighPiston;
-//AI Vision
-extern aivision AISensor;
-extern gps GPSSensor;
+extern motor Intake;
+extern motor LowBox;
+extern motor HighBox;
+extern motor LoaderRoller;
+extern motor FrontRoller;
+extern motor BackRoller;
+// //Pistons
+// extern digital_out IntakePiston;
+// extern digital_out HighPiston;
+// //AI Vision
+// extern aivision AISensor;
+ extern gps GPSSensor;
 
 //To set up a motor called LeftFront here, you'd use
 //extern motor LeftFront;

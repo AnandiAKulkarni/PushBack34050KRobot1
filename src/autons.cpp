@@ -121,7 +121,8 @@ int look_for_blue_blocks() {
     // Check to make sure an object was detected in the snapshot before starting intake.
     if (AISensor.objectCount > 0) {
       blueRingDetected = true;
-      intake_block_in();
+      intake_block_low_box();
+      intake_block_high_box();
     }
     else
     {
@@ -142,7 +143,8 @@ void AITest(){
     // Check to make sure an object was detected before changing a class-wide field and starting the intake to pick it up.
     if (AISensor.objectCount > 0) {
       blueRingDetected = true;
-      intake_block_in();
+      intake_block_low_box();
+      intake_block_high_box();
     }
     //If no object is detected, set the boolean to false 
     else
@@ -180,7 +182,8 @@ void AITest(){
       }
       //THEN, if we are CERTAIN that there is a block, go for it with the intake
       if (blockCertaintyLevel > 22){
-        intake_block_in();
+        intake_block_low_box();
+        intake_block_high_box();
         chassis.drive_with_voltage(6,6);
         wait(0.5,seconds);
         chassis.drive_stop(coast);
@@ -194,45 +197,90 @@ void AITest(){
 
 
 //Intake and scoring functions
-
-void intake_block_in(){
-  Chain.setVelocity(90, percent);
-  Chain.spin(reverse);
-  BoxIntake.setVelocity(90, percent);
-  BoxIntake.spin(forward);
-  HighRoller.setVelocity(90, percent);
-  HighRoller.spin(reverse);
+void intake_block_high_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  HighBox.spin(forward);
 }
 
-void scoreInMiddle(){
-  Chain.setVelocity(100, percent);
-  Chain.spin(reverse);
-  BoxIntake.setVelocity(50, percent);
-  BoxIntake.spin(reverse);
-  HighRoller.setVelocity(90, percent);
-  HighRoller.spin(forward);
-}
-
-void scoreInLow(){
-  Chain.setVelocity(90, percent);
-  Chain.spin(forward);
-  BoxIntake.setVelocity(90, percent);
-  BoxIntake.spin(reverse);
-}
-
-void scoreInHigh(){
-  Chain.setVelocity(100, percent);
-  Chain.spin(reverse);
-  BoxIntake.setVelocity(50, percent);
-  BoxIntake.spin(reverse);
-  HighRoller.setVelocity(90, percent);
-  HighRoller.spin(reverse);
+void intake_block_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(forward);
 }
 
 void intake_stop(){
-  Chain.stop();
-  BoxIntake.stop();
-  HighRoller.stop();
+  BackRoller.stop(coast);
+  Intake.stop(coast);
+  FrontRoller.stop(coast);
+  LoaderRoller.stop(coast);
+  HighBox.spin(forward);
+  LowBox.spin(forward);
+}
+
+void score_low_from_low_box(){
+  Intake.spin(reverse);
+  LowBox.spin(reverse);
+}
+
+void score_mid_from_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(reverse);
+}
+
+void score_high_from_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse); 
+  BackRoller.spin(forward);
+  FrontRoller.spin(reverse);
+  LoaderRoller.spin(reverse);
+}
+
+void score_loader_from_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  LoaderRoller.spin(forward);
+}
+
+void score_low_from_high_box(){
+  Intake.spin(reverse);
+  HighBox.spin(reverse);
+  BackRoller.spin(reverse);
+  FrontRoller.spin(reverse);
+}
+
+void score_mid_from_high_box(){
+  Intake.spin(forward);
+  HighBox.spin(reverse);
+  BackRoller.spin(reverse);
+  FrontRoller.spin(reverse);
+}
+
+void score_high_from_high_box(){
+  Intake.spin(forward);
+  HighBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  LoaderRoller.spin(reverse);
+}
+
+void score_loader_from_high_box(){
+  Intake.spin(forward);
+  HighBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  LoaderRoller.spin(forward);
+}
+
+void eject(){
+  Intake.spin(forward);
+  FrontRoller.spin(reverse);
+  BackRoller.spin(forward);
 }
 
 //Go to location functions 

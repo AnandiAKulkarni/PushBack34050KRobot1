@@ -119,6 +119,12 @@ void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
   default_constants();
+  Intake.setVelocity(90, percent);
+  BackRoller.setVelocity(90, percent);
+  FrontRoller.setVelocity(90, percent);
+  LowBox.setVelocity(90, percent);
+  HighBox.setVelocity(90, percent);
+  LoaderRoller.setVelocity(90, percent);
 
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -173,10 +179,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  wait(300, msec);
- chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
- go_to_blue_mid_goal(); //where to put test
-
+  
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
@@ -190,20 +193,38 @@ void autonomous(void) {
 
 void usercontrol(void) {
   // User control code here, inside the loop
+  Intake.setVelocity(90, percent);
+  BackRoller.setVelocity(90, percent);
+  FrontRoller.setVelocity(90, percent);
+  LowBox.setVelocity(90, percent);
+  HighBox.setVelocity(90, percent);
+  LoaderRoller.setVelocity(90, percent);
   while (1) {
     // This is the main execution loop for the user control program.
     // Each time through the loop your program should update motor + servo
     // values based on feedback from the joysticks.
 
     // ........................................................................
-    Controller.ButtonL1.pressed(intake_block_in);
+    Controller.ButtonL1.pressed(intake_block_low_box);
     Controller.ButtonL1.released(intake_stop);
-    Controller.ButtonL2.pressed(scoreInMiddle);
+    Controller.ButtonL2.pressed(intake_block_high_box);
     Controller.ButtonL2.released(intake_stop);
-    Controller.ButtonR1.pressed(scoreInLow);
+    Controller.ButtonR1.pressed(score_low_from_low_box);
     Controller.ButtonR1.released(intake_stop);
-    Controller.ButtonR2.pressed(scoreInHigh);
+    Controller.ButtonR2.pressed(score_low_from_high_box);
     Controller.ButtonR2.released(intake_stop);
+    Controller.ButtonUp.pressed(score_mid_from_low_box);
+    Controller.ButtonUp.released(intake_stop);
+    Controller.ButtonDown.pressed(score_mid_from_high_box);
+    Controller.ButtonDown.released(intake_stop);
+    Controller.ButtonLeft.pressed(score_high_from_low_box);
+    Controller.ButtonLeft.released(intake_stop);
+    Controller.ButtonLeft.pressed(score_high_from_high_box);
+    Controller.ButtonLeft.released(intake_stop);
+    Controller.ButtonA.pressed(score_loader_from_low_box);
+    Controller.ButtonA.released(intake_stop);
+    Controller.ButtonX.pressed(score_loader_from_high_box);
+    Controller.ButtonX.released(intake_stop);
     // ........................................................................
 
     //Replace this line with chassis.control_tank(); for tank drive 
