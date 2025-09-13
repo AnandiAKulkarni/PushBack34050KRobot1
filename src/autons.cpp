@@ -234,8 +234,8 @@ void score_mid_from_low_box(){
 void score_high_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse); 
-  BackRoller.spin(forward);
-  FrontRoller.spin(reverse);
+  //BackRoller.spin(forward);
+  FrontRoller.spin(forward);
   LoaderRoller.spin(reverse);
 }
 
