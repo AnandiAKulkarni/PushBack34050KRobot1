@@ -20,8 +20,8 @@ extern motor BackRoller;
 // extern digital_out IntakePiston;
 // extern digital_out HighPiston;
 // //AI Vision
-// extern aivision AISensor;
- extern gps GPSSensor;
+extern aivision AISensor;
+extern gps GPSSensor;
 
 //To set up a motor called LeftFront here, you'd use
 //extern motor LeftFront;
