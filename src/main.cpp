@@ -225,6 +225,7 @@ void usercontrol(void) {
     Controller.ButtonA.released(intake_stop);
     Controller.ButtonX.pressed(score_loader_from_high_box);
     Controller.ButtonX.released(intake_stop);
+    color_sort();
     // ........................................................................
 
     //Replace this line with chassis.control_tank(); for tank drive 

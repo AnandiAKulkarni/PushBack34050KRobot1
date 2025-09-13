@@ -356,5 +356,22 @@ void go_to_blue_low_goal(){
   chassis.drive_to_point(24,-24);//values to tune for kalman
   chassis.turn_to_angle(315);//+180 GPS Heading
   chassis.drive_distance(12); //tested
-  
+}
+
+void color_sort(){
+  if ((VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+    intake_block_low_box();
+    wait(1, seconds);
+  }
+  else if ((VisionSensor.hue() >= 0 && VisionSensor.hue() < 15)) {
+    intake_block_high_box();
+  }
+
+  else {
+    Intake.spin(forward);
+    BackRoller.spin(forward);
+    HighBox.spin(forward);
+    FrontRoller.spin(forward);
+    LowBox.stop();
+  }
 }
