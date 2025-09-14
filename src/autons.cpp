@@ -359,11 +359,11 @@ void go_to_blue_low_goal(){
 }
 
 void color_sort(){
-  if ((VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
     intake_block_low_box();
     wait(1, seconds);
   }
-  else if ((VisionSensor.hue() >= 0 && VisionSensor.hue() < 15)) {
+  else if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)) {
     intake_block_high_box();
   }
 
