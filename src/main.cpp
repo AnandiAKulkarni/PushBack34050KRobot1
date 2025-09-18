@@ -179,7 +179,10 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  
+  thread color_sort = thread(color_sort);
+  chassis.drive_distance(-24);
+  chassis.turn_to_angle(170);
+  chassis.drive_distance(24);
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
@@ -225,7 +228,7 @@ void usercontrol(void) {
     Controller.ButtonA.released(intake_stop);
     Controller.ButtonX.pressed(score_loader_from_high_box);
     Controller.ButtonX.released(intake_stop);
-    color_sort();
+    //color_sort();
     // ........................................................................
 
     //Replace this line with chassis.control_tank(); for tank drive 

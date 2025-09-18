@@ -358,7 +358,7 @@ void go_to_blue_low_goal(){
   chassis.drive_distance(12); //tested
 }
 
-void color_sort(){
+int color_sort(){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
     intake_block_low_box();
     wait(1, seconds);
