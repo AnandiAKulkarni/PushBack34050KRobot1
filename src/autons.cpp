@@ -50,41 +50,6 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-// Tests for basic functions
-
-// The expected behavior is to return to the start position.
-void drive_test(){
-  chassis.drive_distance(6);
-  chassis.drive_distance(12);
-  chassis.drive_distance(18);
-  chassis.drive_distance(-36);
-}
-
- // The expected behavior is to return to the start angle, after making a complete turn.
-void turn_test(){
-  chassis.turn_to_angle(5);
-  chassis.turn_to_angle(30);
-  chassis.turn_to_angle(90);
-  chassis.turn_to_angle(225);
-  chassis.turn_to_angle(0);
-}
-
-//Should swing in a fun S shape.
-void swing_test(){
-  chassis.left_swing_to_angle(90);
-  chassis.right_swing_to_angle(0);
-}
-
- //A little of this, a little of that; it should end roughly where it started.
-void full_test(){
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(-45);
-  chassis.drive_distance(-36);
-  chassis.right_swing_to_angle(-90);
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(0);
-}
-
 //Prints gps coordinates and odom coordinates to compare them
 void kalman_test(){
   while(1){
@@ -100,14 +65,7 @@ void kalman_test(){
 }
 
  //Should end in the same place it began, but the second movement will be curved while the first is straight.
-void tank_odom_test(){
-  odom_constants();
-  chassis.set_coordinates(0, 0, 0);
-  chassis.turn_to_point(24, 24);
-  chassis.drive_to_point(24,24);
-  chassis.drive_to_point(0,0);
-  chassis.turn_to_angle(0);
-}
+
 
 //AI Driving 
 
@@ -374,4 +332,5 @@ int color_sort(){
     FrontRoller.spin(forward);
     LowBox.stop();
   }
+  return 0;
 }
