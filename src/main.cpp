@@ -180,11 +180,7 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   vex:: thread color_sort_thread = thread(color_sort);
-  chassis.drive_distance(-24);
-  chassis.turn_to_angle(170);
-  chassis.drive_distance(24);
-
-  chassis.turn_to_angle(130);
+  corner_1();
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */

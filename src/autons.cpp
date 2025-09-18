@@ -153,6 +153,13 @@ void AITest(){
   }
 }
 
+void corner_1(){
+  chassis.drive_distance(-24);
+  // chassis.turn_to_angle(170);
+  // chassis.drive_distance(24);
+  // chassis.drive_distance(12,170,5,5);
+  // chassis.turn_to_angle(130);
+}
 
 //Intake and scoring functions
 void intake_block_high_box(){
