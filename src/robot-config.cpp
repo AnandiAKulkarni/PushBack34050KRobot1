@@ -13,12 +13,12 @@ controller Controller = controller();
 
 //Add your devices below, and don't forget to do the same in robot-config.h:
 //Drivetrain motors
-motor LeftFront = motor(PORT16, ratio18_1, true);
-motor LeftBackTop = motor(PORT14, ratio18_1, false);
-motor LeftBackBottom = motor(PORT15, ratio18_1, true);
-motor RightFront = motor(PORT20, ratio18_1, false);
-motor RightBackBottom = motor(PORT19, ratio18_1, false);
-motor RightBackTop = motor(PORT18, ratio18_1, true);
+motor LeftFront = motor(PORT16, ratio6_1, true);
+motor LeftBackTop = motor(PORT14, ratio6_1, false);
+motor LeftBackBottom = motor(PORT15, ratio6_1, true);
+motor RightFront = motor(PORT20, ratio6_1, false);
+motor RightBackBottom = motor(PORT19, ratio6_1, false);
+motor RightBackTop = motor(PORT18, ratio6_1, true);
 //Intake motors
 motor Intake = motor(PORT10, ratio18_1, false);
 motor LowBox = motor(PORT17, ratio18_1, true);

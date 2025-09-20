@@ -50,7 +50,7 @@ motor_group(LeftFront, LeftBackBottom, LeftBackTop),
 motor_group(RightFront, RightBackBottom, RightBackTop),
 
 //Specify the PORT NUMBER of your inertial sensor, in PORT format (i.e. "PORT1", not simply "1"):
-PORT17,
+PORT5,
 
 //Input your wheel diameter. (4" omnis are actually closer to 4.125"):
 3.25,
@@ -181,6 +181,7 @@ void autonomous(void) {
   auto_started = true;
   vex:: thread color_sort_thread = thread(color_sort);
   corner_1();
+  wait(60,seconds);
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
