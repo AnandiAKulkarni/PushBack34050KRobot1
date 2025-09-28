@@ -125,6 +125,7 @@ void pre_auton() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
+  store_wings();
 
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -179,9 +180,9 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  vex:: thread color_sort_thread = thread(color_sort);
   corner_1();
-  wait(60,seconds);
+  vex:: thread color_sort_thread(color_sort);
+  wait(60,sec);
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
@@ -215,8 +216,8 @@ void usercontrol(void) {
     Controller.ButtonR1.released(intake_stop);
     Controller.ButtonR2.pressed(score_low_from_high_box);
     Controller.ButtonR2.released(intake_stop);
-    Controller.ButtonUp.pressed(score_mid_from_low_box);
-    Controller.ButtonUp.released(intake_stop);
+    //Controller.ButtonUp.pressed(score_mid_from_low_box);
+    //Controller.ButtonUp.released(intake_stop);
     Controller.ButtonDown.pressed(score_mid_from_high_box);
     Controller.ButtonDown.released(intake_stop);
     Controller.ButtonLeft.pressed(score_high_from_low_box);
@@ -225,8 +226,11 @@ void usercontrol(void) {
     Controller.ButtonRight.released(intake_stop);
     Controller.ButtonA.pressed(score_loader_from_low_box);
     Controller.ButtonA.released(intake_stop);
-    Controller.ButtonX.pressed(score_loader_from_high_box);
-    Controller.ButtonX.released(intake_stop);
+    Controller.ButtonB.pressed(score_loader_from_high_box);
+    Controller.ButtonB.released(intake_stop);
+    Controller.ButtonX.pressed(grab_stack);
+    Controller.ButtonY.pressed(store_wings);
+    Controller.ButtonUp.pressed(default_wings);
     //color_sort();
     // ........................................................................
 

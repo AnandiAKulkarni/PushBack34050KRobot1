@@ -155,10 +155,9 @@ void AITest(){
 
 void corner_1(){
   chassis.drive_distance(-24);
-  // chassis.turn_to_angle(170);
-  // chassis.drive_distance(24);
-  // chassis.drive_distance(12,170,5,5);
-  // chassis.turn_to_angle(130);
+  chassis.turn_to_angle(275);
+  chassis.drive_distance(30);
+  chassis.drive_distance(15,chassis.get_absolute_heading(), 2, 2);
 }
 
 //Intake and scoring functions
@@ -210,6 +209,7 @@ void score_loader_from_low_box(){
   BackRoller.spin(forward);
   FrontRoller.spin(forward);
   LoaderRoller.spin(forward);
+  HighBox.spin(reverse);
 }
 
 void score_low_from_high_box(){
@@ -229,7 +229,7 @@ void score_mid_from_high_box(){
 void score_high_from_high_box(){
   Intake.spin(forward);
   HighBox.spin(reverse);
-  BackRoller.spin(forward);
+  //BackRoller.spin(forward);
   FrontRoller.spin(forward);
   LoaderRoller.spin(reverse);
 }
@@ -238,7 +238,7 @@ void score_loader_from_high_box(){
   Intake.spin(forward);
   HighBox.spin(reverse);
   BackRoller.spin(forward);
-  FrontRoller.spin(forward);
+  FrontRoller.spin(forward, 50, percent);
   LoaderRoller.spin(forward);
 }
 
@@ -246,6 +246,21 @@ void eject(){
   Intake.spin(forward);
   FrontRoller.spin(reverse);
   BackRoller.spin(forward);
+}
+
+void grab_stack(){
+  rightWing.spinToPosition(235, degrees, false);
+  leftWing.spinToPosition(235, degrees, false);
+}
+
+void store_wings(){
+  rightWing.spinToPosition(175, degrees, false);
+  leftWing.spinToPosition(175, degrees, false);
+} 
+
+void default_wings(){
+  rightWing.spinToPosition(0, degrees, false);
+  leftWing.spinToPosition(0, degrees, false);
 }
 
 //Go to location functions 
@@ -324,6 +339,7 @@ void go_to_blue_low_goal(){
 }
 
 int color_sort(){
+  while(true){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
     intake_block_low_box();
     wait(1, seconds);
@@ -339,5 +355,6 @@ int color_sort(){
     FrontRoller.spin(forward);
     LowBox.stop();
   }
+}
   return 0;
 }
