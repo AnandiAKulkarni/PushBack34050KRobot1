@@ -153,12 +153,115 @@ void AITest(){
   }
 }
 
-void corner_1(){
+
+//Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
+// ADD CODE FOR WINGS
+void step_1(){
+  //first stack, 3 blocks
   chassis.drive_distance(-24);
   chassis.turn_to_angle(275);
+  chassis.drive_distance(45);
+
+  //second stack, 9 blocks
+  chassis.turn_to_angle(135);
   chassis.drive_distance(30);
-  chassis.drive_distance(15,chassis.get_absolute_heading(), 2, 2);
+  
+  //third stack, 9 blocks
+  chassis.turn_to_angle(90)
+  chassis.drive_distance(48);
+  
+  //fourth stack, 3 blocks
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(30);
 }
+
+
+//Robot loads both loaders on the side with the blue parkzone
+void step_2(){
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(20);
+  score_loader_from_low_box();
+// scores in the closest loader
+
+  chassis.drive_distance(-20);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(48);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(20);
+  score_loader_from_low_box();
+  //goes to the other loader and scores there
+}
+
+void step_3(){
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(44);
+  score_high_from_high_box();
+//scores in blue high
+
+  chassis.drive_distance(-15);
+  chassis.turn_to_angle(225);
+  chassis.drive_distance(15);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(72);
+  chassis.turn_to_angle(95);
+  chassis.drive_distance(20);
+//goes to red side and picks up a 3 block stack
+
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(30);
+//picks up a 9 block stack
+
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(48);
+//picks up a 9 block stack
+
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(30);
+//picks up a 3 block stack
+
+}
+
+void step_4(){
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(20);
+  score_loader_from_high_box();
+//loads one of the red side loaders
+
+  chassis.drive_distance(-20);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(44);
+  score_high_from_high_box
+//scores into the red high goal
+
+  chassis.drive_distance(-24);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(96);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(20);
+  score_loader_from_high_box();
+//loads the second red side loader
+
+}
+
+void step_5(){
+    chassis.drive_distance(-24);
+    chassis.turn_to_angle(90);
+    chassis.drive_distance(-48);
+    chassis.turn_to_angle(0);
+    chassis.drive_distance(-24);
+
+}
+  
+
+
+
+
+
+
+
+
+
+
 
 //Intake and scoring functions
 void intake_block_high_box(){
