@@ -181,6 +181,7 @@ void step_2(){
   chassis.turn_to_angle(0);
   chassis.drive_distance(20);
   score_loader_from_low_box();
+  wait(5,seconds);
 // scores in the closest loader
 
   chassis.drive_distance(-20);
@@ -189,6 +190,7 @@ void step_2(){
   chassis.turn_to_angle(0);
   chassis.drive_distance(20);
   score_loader_from_low_box();
+  wait(5,seconds);
   //goes to the other loader and scores there
 }
 
@@ -196,6 +198,7 @@ void step_3(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(44);
   score_high_from_high_box();
+  wait(5,seconds);
 //scores in red high
 
   chassis.drive_distance(-15);
@@ -225,12 +228,14 @@ void step_4(){
   chassis.turn_to_angle(90);
   chassis.drive_distance(20);
   score_loader_from_high_box();
+  wait(5,seconds);
 //loads one of the red side loaders
 
   chassis.drive_distance(-20);
   chassis.turn_to_angle(0);
   chassis.drive_distance(44);
   score_high_from_high_box
+  wait(5,seconds);
 //scores into the blue high goal
 
   chassis.drive_distance(-24);
@@ -239,6 +244,7 @@ void step_4(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(20);
   score_loader_from_high_box();
+  wait(5,seconds);
 //loads the second red side loader
 
 }
