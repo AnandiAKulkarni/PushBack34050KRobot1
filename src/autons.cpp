@@ -155,7 +155,7 @@ void AITest(){
 
 
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
-// ADD CODE FOR WINGS
+
 void step_1(){
   //first stack, 3 blocks
   chassis.drive_distance(-24);
@@ -196,7 +196,7 @@ void step_3(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(44);
   score_high_from_high_box();
-//scores in blue high
+//scores in red high
 
   chassis.drive_distance(-15);
   chassis.turn_to_angle(225);
@@ -231,7 +231,7 @@ void step_4(){
   chassis.turn_to_angle(0);
   chassis.drive_distance(44);
   score_high_from_high_box
-//scores into the red high goal
+//scores into the blue high goal
 
   chassis.drive_distance(-24);
   chassis.turn_to_angle(270);
