@@ -180,7 +180,6 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  corner_1();
   vex:: thread color_sort_thread(color_sort);
   wait(60,sec);
 }
