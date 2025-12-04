@@ -228,7 +228,7 @@ void usercontrol(void) {
     Controller.ButtonB.pressed(score_loader_from_high_box);
     Controller.ButtonB.released(intake_stop);
     Controller.ButtonX.pressed(grab_stack);
-    Controller.ButtonY.pressed(store_wings);
+    Controller.ButtonY.pressed(grabber_up);
     Controller.ButtonUp.pressed(default_wings);
     //color_sort();
     // ........................................................................

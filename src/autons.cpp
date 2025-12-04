@@ -258,16 +258,12 @@ void step_5(){
 
 }
   
+void grab_stack() //grabber goes down
+  grabber.spinToPosition(90);
+  grabber.stop(hold);
 
-
-
-
-
-
-
-
-
-
+void grabber_up()
+  grabber.spinToPosition(0);
 
 //Intake and scoring functions
 void intake_block_high_box(){
@@ -355,21 +351,6 @@ void eject(){
   Intake.spin(forward);
   FrontRoller.spin(reverse);
   BackRoller.spin(forward);
-}
-
-void grab_stack(){
-  rightWing.spinToPosition(235, degrees, false);
-  leftWing.spinToPosition(235, degrees, false);
-}
-
-void store_wings(){
-  rightWing.spinToPosition(175, degrees, false);
-  leftWing.spinToPosition(175, degrees, false);
-} 
-
-void default_wings(){
-  rightWing.spinToPosition(0, degrees, false);
-  leftWing.spinToPosition(0, degrees, false);
 }
 
 //Go to location functions 
@@ -466,4 +447,20 @@ int color_sort(){
   }
 }
   return 0;
+}
+void auton_1(){
+  chassis.drive_distance(25);
+  chassis.turn_to_angle(-90);
+  chassis.drive_distance(10);
+  grab_stack(); //grabber down
+  wait(4,sec);
+  grabber_up();
+  turn_to_angle(-40)
+  chassis.drive_distance(60);
+  grab_stack(); //grabber down
+  wait(4,sec);
+  grabber_up();
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(10);
+  score_high_from_low_box();
 }

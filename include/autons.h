@@ -43,5 +43,7 @@ void go_to_BR_loader();//
 void go_to_BL_loader();//
 void go_to_RR_loader();//
 void grab_stack();
+void grabber_up();
 void store_wings();
 void default_wings();
+void auton_1();
