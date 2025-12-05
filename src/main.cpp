@@ -125,7 +125,7 @@ void pre_auton() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  store_wings();
+  grabber_up();
 
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -180,8 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  vex:: thread color_sort_thread(color_sort);
-  wait(60,sec);
+  auton_1();
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
@@ -229,7 +228,6 @@ void usercontrol(void) {
     Controller.ButtonB.released(intake_stop);
     Controller.ButtonX.pressed(grab_stack);
     Controller.ButtonY.pressed(grabber_up);
-    Controller.ButtonUp.pressed(default_wings);
     //color_sort();
     // ........................................................................
 

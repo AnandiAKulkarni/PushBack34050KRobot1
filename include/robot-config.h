@@ -16,6 +16,7 @@ extern motor HighBox;
 extern motor LoaderRoller;
 extern motor FrontRoller;
 extern motor BackRoller;
+extern motor grabber;
 // //Pistons
 // extern digital_out IntakePiston;
 // extern digital_out HighPiston;

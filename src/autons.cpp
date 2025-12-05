@@ -167,7 +167,7 @@ void step_1(){
   chassis.drive_distance(30);
   
   //third stack, 9 blocks
-  chassis.turn_to_angle(90)
+  chassis.turn_to_angle(90);
   chassis.drive_distance(48);
   
   //fourth stack, 3 blocks
@@ -234,7 +234,7 @@ void step_4(){
   chassis.drive_distance(-20);
   chassis.turn_to_angle(0);
   chassis.drive_distance(44);
-  score_high_from_high_box
+  score_high_from_high_box();
   wait(5,seconds);
 //scores into the blue high goal
 
@@ -258,13 +258,13 @@ void step_5(){
 
 }
   
-void grab_stack() //grabber goes down
-  grabber.spinToPosition(90);
+void grab_stack(){ //grabber goes down
+  grabber.spinToPosition(90,degrees);
   grabber.stop(hold);
-
-void grabber_up()
-  grabber.spinToPosition(0);
-
+}
+void grabber_up(){
+  grabber.spinToPosition(0,degrees);
+}
 //Intake and scoring functions
 void intake_block_high_box(){
   Intake.spin(forward);
@@ -455,11 +455,8 @@ void auton_1(){
   grab_stack(); //grabber down
   wait(4,sec);
   grabber_up();
-  turn_to_angle(-40)
+  chassis.turn_to_angle(110);
   chassis.drive_distance(60);
-  grab_stack(); //grabber down
-  wait(4,sec);
-  grabber_up();
   chassis.turn_to_angle(0);
   chassis.drive_distance(10);
   score_high_from_low_box();
