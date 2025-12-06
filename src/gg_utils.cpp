@@ -189,6 +189,15 @@ void go_to_blue_low_goal(){
   chassis.drive_distance(12); //tested
 }
 
+void start_color_sort() {
+  vex:: task color_sort_task = task(color_sort);
+}
+
+void stop_color_sort() {
+  color_sort_task.stop();
+}
+
+
 int color_sort(){
   while(true){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
@@ -206,6 +215,7 @@ int color_sort(){
     FrontRoller.spin(forward);
     LowBox.stop();
   }
+  wait(10,msec);
 }
   return 0;
 }
