@@ -18,13 +18,13 @@ void odom_constants(){
 
 void grab_stack(){ //grabber goes down
   grabber.spin(forward,90,percent);
-  wait(1,sec);
+  wait(.8,sec);
   grabber.spin(forward,20,percent);
 }
 void grabber_up(){
   grabber.spin(reverse,90,percent);
-  wait(1,sec);
-  grabber.spin(reverse,20,percent);
+  wait(.8,sec);
+  grabber.spin(reverse,5,percent);
 }
 
 //Intake and scoring functions

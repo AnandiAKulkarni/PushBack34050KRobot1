@@ -7,11 +7,14 @@ extern const float skills_drive_settle_time = 150;
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
+  
   //first stack, 3 blocks
+  grabber_up();
   chassis.drive_distance(-24);
-  chassis.turn_to_angle(275);
-  chassis.drive_distance(45);
-
+  chassis.turn_to_angle(135);
+  chassis.drive_distance(16);
+  grab_stack();
+  vex:: task color_sort_task = task(color_sort);
   //second stack, 9 blocks
   chassis.turn_to_angle(135);
   chassis.drive_distance(30);
@@ -23,6 +26,7 @@ void step_1(){
   //fourth stack, 3 blocks
   chassis.turn_to_angle(45);
   chassis.drive_distance(30);
+  color_sort_task.stop();
 }
 
 
