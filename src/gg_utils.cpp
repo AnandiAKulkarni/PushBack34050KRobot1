@@ -17,13 +17,16 @@ void odom_constants(){
 }
 
 void grab_stack(){ //grabber goes down
-  grabber.spinToPosition(105,degrees);
+  grabber.spin(forward,90,percent);
+  wait(1,sec);
   grabber.spin(forward,20,percent);
 }
 void grabber_up(){
-  grabber.spinToPosition(0,degrees);
+  grabber.spin(reverse,90,percent);
+  wait(1,sec);
   grabber.spin(reverse,20,percent);
 }
+
 //Intake and scoring functions
 void intake_block_high_box(){
   Intake.spin(forward);
@@ -62,7 +65,6 @@ void score_mid_from_low_box(){
 void score_high_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse); 
-  //BackRoller.spin(forward);
   FrontRoller.spin(forward);
   LoaderRoller.spin(reverse);
 }
@@ -93,7 +95,6 @@ void score_mid_from_high_box(){
 void score_high_from_high_box(){
   Intake.spin(forward);
   HighBox.spin(reverse);
-  //BackRoller.spin(forward);
   FrontRoller.spin(forward);
   LoaderRoller.spin(reverse);
 }
