@@ -7,4 +7,3 @@ extern Drive chassis;
 
 void default_constants();
 void kalman_test();
-void auton_1();
