@@ -27,8 +27,10 @@
 #include "ai_jetson.h"
 #include "ai_robot_link.h"
 #include <cmath>
-#include "ai_jetson.h"
-#include "ai_robot_link.h"
+#include "gg_utils.h"
+#include "skills.h"
+#include "isolation.h"
+#include "interaction.h"
 
 #define waitUntil(condition)                                                   \
   do {                                                                         \

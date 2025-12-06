@@ -1,0 +1,210 @@
+#include "vex.h"
+
+
+/**
+ * Sets constants to be more effective for odom movements.
+ * For functions like drive_to_point(), it's often better to have
+ * a slower max_voltage and greater settle_error than you would otherwise.
+ */
+
+void odom_constants(){
+  default_constants();
+  chassis.heading_max_voltage = 10;
+  chassis.drive_max_voltage = 8;
+  chassis.drive_settle_error = 3;
+  chassis.boomerang_lead = .5;
+  chassis.drive_min_voltage = 0;
+}
+
+void grab_stack(){ //grabber goes down
+  grabber.spinToPosition(105,degrees);
+  grabber.spin(forward,20,percent);
+}
+void grabber_up(){
+  grabber.spinToPosition(0,degrees);
+  grabber.spin(reverse,20,percent);
+}
+//Intake and scoring functions
+void intake_block_high_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  HighBox.spin(forward);
+}
+
+void intake_block_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(forward);
+}
+
+void intake_stop(){
+  BackRoller.stop(coast);
+  Intake.stop(coast);
+  FrontRoller.stop(coast);
+  LoaderRoller.stop(coast);
+  HighBox.stop(coast);
+  LowBox.stop(coast);
+}
+
+void score_low_from_low_box(){
+  Intake.spin(reverse);
+  LowBox.spin(reverse);
+}
+
+void score_mid_from_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(reverse);
+}
+
+void score_high_from_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse); 
+  //BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  LoaderRoller.spin(reverse);
+}
+
+void score_loader_from_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward, 50, percent);
+  LoaderRoller.spin(forward);
+  HighBox.spin(reverse);
+}
+
+void score_low_from_high_box(){
+  Intake.spin(reverse);
+  HighBox.spin(reverse);
+  BackRoller.spin(reverse);
+  FrontRoller.spin(reverse);
+}
+
+void score_mid_from_high_box(){
+  Intake.spin(forward);
+  HighBox.spin(reverse);
+  BackRoller.spin(reverse);
+  FrontRoller.spin(reverse);
+}
+
+void score_high_from_high_box(){
+  Intake.spin(forward);
+  HighBox.spin(reverse);
+  //BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  LoaderRoller.spin(reverse);
+}
+
+void score_loader_from_high_box(){
+  Intake.spin(forward);
+  HighBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward, 50, percent);
+  LoaderRoller.spin(forward);
+}
+
+void eject(){
+  Intake.spin(forward);
+  FrontRoller.spin(reverse);
+  BackRoller.spin(forward);
+}
+
+
+//Go to location functions 
+
+void park_in_red(){
+
+}
+
+void park_in_blue(){
+
+}
+
+void go_to_BL_loader(){
+  
+}
+
+void go_to_RR_loader(){
+  
+}
+
+void go_to_RL_loader(){
+  
+}
+
+void go_to_BR_loader(){
+  
+}
+
+void go_to_BR_high_goal(){
+
+
+}
+
+void go_to_BL_high_goal(){
+  
+}
+
+void go_to_RR_high_goal(){
+  
+}
+
+void go_to_RL_high_goal(){
+  
+}
+void go_to_red_mid_goal(){
+  odom_constants();
+//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  // chassis.turn_to_point(24, 24);
+  chassis.drive_to_point(-18,-24);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(14); 
+}
+
+void go_to_blue_mid_goal(){
+  odom_constants();
+//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  chassis.drive_to_point(18,24);
+  chassis.turn_to_angle(225);
+  chassis.drive_distance(14);
+}
+
+void go_to_red_low_goal(){
+  odom_constants();
+//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  chassis.drive_to_point(-24, 24);//values to tune for kalman
+  chassis.turn_to_angle(135); //+180 GPS Heading
+  chassis.drive_distance(12); //tested one
+  
+}
+void go_to_blue_low_goal(){
+  odom_constants();
+// chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
+  chassis.drive_to_point(24,-24);//values to tune for kalman
+  chassis.turn_to_angle(315);//+180 GPS Heading
+  chassis.drive_distance(12); //tested
+}
+
+int color_sort(){
+  while(true){
+  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+    intake_block_low_box();
+    wait(1, seconds);
+  }
+  else if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)) {
+    intake_block_high_box();
+  }
+
+  else {
+    Intake.spin(forward);
+    BackRoller.spin(forward);
+    HighBox.spin(forward);
+    FrontRoller.spin(forward);
+    LowBox.stop();
+  }
+}
+  return 0;
+}
