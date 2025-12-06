@@ -10,11 +10,13 @@ void step_1(){
   
   //first stack, 3 blocks
   grabber_up();
-  chassis.drive_distance(-24);
+  chassis.drive_distance(-35); //leaves park zone
   chassis.turn_to_angle(135);
-  chassis.drive_distance(16);
+  chassis.drive_distance(5,chassis.get_absolute_heading(),6,6);
   grab_stack();
-  vex:: task color_sort_task = task(color_sort);
+  vex:: task color_sort= task(color_sort);
+  color_sort.stop();
+  
   //second stack, 9 blocks
   chassis.turn_to_angle(135);
   chassis.drive_distance(30);
@@ -26,7 +28,6 @@ void step_1(){
   //fourth stack, 3 blocks
   chassis.turn_to_angle(45);
   chassis.drive_distance(30);
-  color_sort_task.stop();
 }
 
 
