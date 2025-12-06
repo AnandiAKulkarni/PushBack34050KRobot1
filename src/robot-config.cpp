@@ -22,7 +22,7 @@ motor RightBackTop = motor(PORT18, ratio6_1, true);
 //Intake motors
 motor Intake = motor(PORT10, ratio18_1, false);
 motor LowBox = motor(PORT17, ratio18_1, true);
-motor HighBox = motor(PORT7, ratio18_1, true);
+motor HighBox = motor(PORT13, ratio18_1, true);
 motor LoaderRoller = motor(PORT8, ratio18_1, true);
 motor FrontRoller = motor(PORT9, ratio18_1, true);
 motor BackRoller = motor(PORT6, ratio18_1, false);
@@ -36,7 +36,7 @@ motor grabber = motor(PORT4, ratio18_1, false);
 // aivision::colordesc AISensor__RED(2, 238, 46, 43, 10, 0.15);
 // aivision::colordesc AISensor__YELLOW(3, 241, 186, 54, 10, 0.19);
 // vex::aivision AISensor(PORT11, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
-optical VisionSensor = optical(PORT13);
+optical VisionSensor = optical(PORT2);
 // //GPS
 // gps GPSSensor = gps(PORT21,0.00, 0.00, inches, 180.00);
 

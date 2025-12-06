@@ -259,11 +259,12 @@ void step_5(){
 }
   
 void grab_stack(){ //grabber goes down
-  grabber.spinToPosition(90,degrees);
-  grabber.stop(hold);
+  grabber.spinToPosition(105,degrees);
+  grabber.spin(forward,20,percent);
 }
 void grabber_up(){
   grabber.spinToPosition(0,degrees);
+  grabber.spin(reverse,20,percent);
 }
 //Intake and scoring functions
 void intake_block_high_box(){
@@ -449,15 +450,15 @@ int color_sort(){
   return 0;
 }
 void auton_1(){
-  chassis.drive_distance(25);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(10);
-  grab_stack(); //grabber down
-  wait(4,sec);
   grabber_up();
-  chassis.turn_to_angle(110);
-  chassis.drive_distance(60);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(10);
-  score_high_from_low_box();
+  // chassis.set_heading(60);
+  // intake_block_low_box();
+  // chassis.drive_distance(30);
+  // grab_stack(); //grabber down
+  // wait(1,sec);
+  // chassis.turn_to_angle(110);
+  // chassis.drive_distance(60);
+  // chassis.turn_to_angle(0);
+  // chassis.drive_distance(10);
+  // score_high_from_low_box();
 }
