@@ -1,5 +1,5 @@
 #include "vex.h"
-
+#include "ai_functions.h"
 
 /**
  * Sets constants to be more effective for odom movements.
@@ -125,36 +125,43 @@ void park_in_blue(){
 }
 
 void go_to_BL_loader(){
-  
+  moveToPosition(1710, -1200, 90);
 }
 
 void go_to_RR_loader(){
-  
+  moveToPosition(-1710, -1200, 270);
 }
 
 void go_to_RL_loader(){
-  
+  moveToPosition(-1710, 1200, 270);
 }
 
 void go_to_BR_loader(){
-  
+  moveToPosition(1710, 1200, 90);
 }
 
 void go_to_BR_high_goal(){
-
-
+  chassis.turn_to_point(650, 1200);
+  chassis.drive_to_point(650, 1200);
+  goToGoal();
 }
 
 void go_to_BL_high_goal(){
-  
+  chassis.turn_to_point(650, -1200);
+  chassis.drive_to_point(650,-1200);
+  goToGoal();
 }
 
 void go_to_RR_high_goal(){
-  
+  chassis.turn_to_point(650, 1200);
+  chassis.drive_to_point(650,1200);
+  goToGoal();
 }
 
 void go_to_RL_high_goal(){
-  
+  chassis.turn_to_point(-650, 1200);
+  chassis.drive_to_point(-650,1200);
+  goToGoal();
 }
 void go_to_red_mid_goal(){
   odom_constants();
@@ -163,6 +170,7 @@ void go_to_red_mid_goal(){
   chassis.drive_to_point(-18,-24);
   chassis.turn_to_angle(45);
   chassis.drive_distance(14); 
+  goToGoal();
 }
 
 void go_to_blue_mid_goal(){
@@ -193,9 +201,6 @@ void start_color_sort() {
   vex:: task color_sort_task = task(color_sort);
 }
 
-void stop_color_sort() {
-  //lor_sort_task.stop();
-}
 
 
 int color_sort(){

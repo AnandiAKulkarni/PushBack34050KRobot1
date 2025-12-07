@@ -6,6 +6,8 @@ void intake_block_low_box();
 void intake_block_high_box();
 void intake_stop();
 void eject();
+void start_color_sort();
+void stop_color_sort();
 
 // Scoring methods
 void score_low_from_low_box();
