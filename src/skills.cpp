@@ -15,6 +15,7 @@ void step_1(){
   chassis.drive_distance(5,chassis.get_absolute_heading(),6,6);
   grab_stack();
   vex:: task color_sort= task(color_sort);
+  chassis.drive_distance(3);
   color_sort.stop();
   
   //second stack, 9 blocks
