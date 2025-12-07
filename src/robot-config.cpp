@@ -21,8 +21,8 @@ motor RightBackBottom = motor(PORT19, ratio6_1, false);
 motor RightBackTop = motor(PORT18, ratio6_1, true);
 //Intake motors
 motor Intake = motor(PORT10, ratio18_1, false);
-motor LowBox = motor(PORT17, ratio18_1, true);
-motor HighBox = motor(PORT13, ratio18_1, true);
+motor LowBox = motor(PORT13, ratio18_1, true);
+motor HighBox = motor(PORT7, ratio18_1, true);
 motor LoaderRoller = motor(PORT8, ratio18_1, true);
 motor FrontRoller = motor(PORT9, ratio18_1, true);
 motor BackRoller = motor(PORT6, ratio18_1, false);

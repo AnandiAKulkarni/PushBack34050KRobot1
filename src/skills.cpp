@@ -12,11 +12,14 @@ void step_1(){
   grabber_up();
   chassis.drive_distance(-35); //leaves park zone
   chassis.turn_to_angle(135);
-  chassis.drive_distance(5,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
   grab_stack();
-  vex:: task color_sort= task(color_sort);
-  chassis.drive_distance(3);
-  color_sort.stop();
+  intake_block_low_box();
+  //vex:: task color_sort= task(color_sort);
+  chassis.drive_distance(2);
+  chassis.drive_stop(hold);
+  intake_stop();
+  //color_sort.stop();
   
   //second stack, 9 blocks
   chassis.turn_to_angle(135);
