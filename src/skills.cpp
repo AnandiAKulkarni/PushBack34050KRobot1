@@ -22,18 +22,36 @@ void step_1(){
   //color_sort.stop();
   
   //second stack, 9 blocks
-  chassis.turn_to_angle(135);
+  chassis.drive_distance(-2);
+  chassis.turn_to_angle(-30);
   chassis.drive_distance(30);
+  chassis.turn_to_angle(-90);
+  chassis.drive_distance(2);
+  grab_stack();
+  intake_block_low_box();
+  chassis.drive_distance(2);
+  //vex:: task color_sort= task(color_sort);
+  chassis.drive_stop(hold);
+  intake_stop();
+  //color_sort.stop();
   
   //third stack, 9 blocks
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(48);
-  
-  //fourth stack, 3 blocks
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(30);
-}
+  chassis.drive_distance(58,chassis.get_absolute_heading(),6,6);
+  grab_stack();
+  intake_block_low_box();
+  chassis.drive_distance(2);
+  //chassis.turn_to_angle(-135);
 
+  //fourth stack, 3 blocks
+  chassis.drive_distance(30,-135,6,6);
+  grab_stack();
+  intake_block_low_box();
+  chassis.drive_distance(3);
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(30);
+  score_high_from_low_box();
+}
 
 //Robot loads both loaders on the side with the blue parkzone
 void step_2(){
@@ -72,8 +90,6 @@ chassis.drive_stop(hold);
 intake_stop();
 //color_sort.stop();
 //picks up stack of 9
-
-chassis.
 
 }
 
