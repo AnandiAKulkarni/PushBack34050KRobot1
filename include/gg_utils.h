@@ -39,3 +39,4 @@ void go_to_RR_loader();//
 // Stack grabber methods
 void grab_stack();
 void grabber_up();
+void pick_up_stack();

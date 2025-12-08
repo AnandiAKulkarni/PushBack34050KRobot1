@@ -202,7 +202,6 @@ void start_color_sort() {
 }
 
 
-
 int color_sort(){
   while(true){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
@@ -224,3 +223,9 @@ int color_sort(){
 }
   return 0;
 }
+  void pick_up_stack(){
+  grab_stack();
+  intake_block_low_box();
+  //vex:: task color_sort= task(color_sort);
+  chassis.drive_distance(2);
+  }

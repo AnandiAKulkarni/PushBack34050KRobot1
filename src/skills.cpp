@@ -7,49 +7,47 @@ extern const float skills_drive_settle_time = 150;
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
-  
   //first stack, 3 blocks
   grabber_up();
   chassis.drive_distance(-35); //leaves park zone
   chassis.turn_to_angle(135);
   chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
-  grab_stack();
-  intake_block_low_box();
-  //vex:: task color_sort= task(color_sort);
+  pick_up_stack();
   chassis.drive_distance(2);
   chassis.drive_stop(hold);
   intake_stop();
+  grabber_up();
   //color_sort.stop();
   
   //second stack, 9 blocks
-  chassis.drive_distance(-2);
-  chassis.turn_to_angle(-30);
-  chassis.drive_distance(30);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(2);
-  grab_stack();
-  intake_block_low_box();
-  chassis.drive_distance(2);
+  chassis.drive_distance(-4);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(18);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(18);
+  pick_up_stack();
   //vex:: task color_sort= task(color_sort);
   chassis.drive_stop(hold);
   intake_stop();
+  grabber_up();
+  chassis.drive_distance(8);
   //color_sort.stop();
   
   //third stack, 9 blocks
-  chassis.drive_distance(58,chassis.get_absolute_heading(),6,6);
-  grab_stack();
-  intake_block_low_box();
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(45,chassis.get_absolute_heading(),6,6);
+  pick_up_stack();
   chassis.drive_distance(2);
+  grabber_up();
   //chassis.turn_to_angle(-135);
 
   //fourth stack, 3 blocks
-  chassis.drive_distance(30,-135,6,6);
-  grab_stack();
-  intake_block_low_box();
-  chassis.drive_distance(3);
-  chassis.drive_distance(-3);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(30);
+  chassis.drive_distance(30,-45,6,6);
+  pick_up_stack();
+  chassis.drive_distance(-2);
+  grabber_up();
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(28);
   score_high_from_low_box();
 }
 
@@ -75,7 +73,7 @@ intake_stop();
 
 chassis.turn_to_angle(90);
 chassis.drive_distance(20);
-score_loader_from_high_box;
+score_loader_from_high_box();
 wait(5, seconds);
 //scores red in one of the loaders
 

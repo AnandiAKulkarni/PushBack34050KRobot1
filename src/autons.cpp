@@ -39,7 +39,21 @@ void kalman_test(){
 
  //Should end in the same place it began, but the second movement will be curved while the first is straight.
 
-
+void square (){
+  chassis.drive_stop(hold);
+  chassis.turn_to_angle(-15);
+  chassis.turn_to_angle(-30);
+  chassis.turn_to_angle(-45);
+  chassis.turn_to_angle(-60);
+  chassis.turn_to_angle(-75);
+  chassis.turn_to_angle(-90);
+  chassis.turn_to_angle(-105);
+  chassis.turn_to_angle(-120);
+  chassis.turn_to_angle(-135);
+  chassis.turn_to_angle(-150);
+  chassis.turn_to_angle(-165);
+  chassis.turn_to_angle(-180);
+}
   
 
 void auton_1(){
@@ -55,3 +69,4 @@ void auton_1(){
   chassis.drive_distance(10);
   score_high_from_low_box();
 }
+
