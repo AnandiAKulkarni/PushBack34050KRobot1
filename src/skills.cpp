@@ -45,12 +45,14 @@ void step_1(){
   wait(1,sec);
   grabber_up();
   intake_stop();
+  wait(0.5, sec);
   //chassis.turn_to_angle(-135);
 
   //fourth stack, 3 blocks
-  chassis.drive_distance(30,-45,6,6);
+  chassis.drive_distance(28,-45,6,6);
   pick_up_stack();
   chassis.drive_distance(2);
+  wait(1,sec);
   chassis.drive_distance(-4);
   grabber_up();
   chassis.turn_to_angle(90);
