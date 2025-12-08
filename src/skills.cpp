@@ -13,41 +13,48 @@ void step_1(){
   chassis.turn_to_angle(135);
   chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
-  chassis.drive_distance(2);
+  chassis.drive_distance(4);
+  wait(1,sec);
   chassis.drive_stop(hold);
   intake_stop();
   grabber_up();
   //color_sort.stop();
   
   //second stack, 9 blocks
-  chassis.drive_distance(-4);
+  chassis.drive_distance(-6);
   chassis.turn_to_angle(0);
   chassis.drive_distance(18);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(18);
+  chassis.drive_distance(20);
   pick_up_stack();
+  chassis.drive_distance(4);
   //vex:: task color_sort= task(color_sort);
   chassis.drive_stop(hold);
+  chassis.drive_distance(-2);
+  chassis.drive_distance(7);
+  wait(2,sec);
   intake_stop();
   grabber_up();
-  chassis.drive_distance(8);
   //color_sort.stop();
   
   //third stack, 9 blocks
   chassis.turn_to_angle(0);
-  chassis.drive_distance(45,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(42,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(2);
+  wait(1,sec);
   grabber_up();
+  intake_stop();
   //chassis.turn_to_angle(-135);
 
   //fourth stack, 3 blocks
   chassis.drive_distance(30,-45,6,6);
   pick_up_stack();
-  chassis.drive_distance(-2);
+  chassis.drive_distance(2);
+  chassis.drive_distance(-4);
   grabber_up();
   chassis.turn_to_angle(90);
-  chassis.drive_distance(28);
+  chassis.drive_distance(18);
   score_high_from_low_box();
 }
 
