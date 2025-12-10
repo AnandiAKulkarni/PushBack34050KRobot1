@@ -11,7 +11,7 @@ void step_1(){
   grabber_up();
   chassis.drive_distance(-35); //leaves park zone
   chassis.turn_to_angle(135);
-  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(7,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(6);
   wait(1,sec);
@@ -23,21 +23,21 @@ void step_1(){
   //second stack, 9 blocks
   chassis.drive_distance(-8);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(15);
+  chassis.drive_distance(13);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(20);
+  chassis.drive_distance(18);
   pick_up_stack();
   chassis.drive_distance(10);
   //vex:: task color_sort= task(color_sort);
   wait(2,sec);
   intake_stop();
   grabber_up();
+  chassis.drive_distance(1);
   //color_sort.stop();
   
   //third stack, 9 blocks
-  chassis.drive_distance(-5);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(38,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(37,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(2);
   wait(2,sec);
@@ -46,28 +46,30 @@ void step_1(){
   //chassis.turn_to_angle(-135);
 
   //fourth stack, 3 blocks
-  chassis.drive_distance(28,-45,6,6);
+  chassis.drive_distance(12);
+  chassis.drive_distance(24,-45,6,6);
   pick_up_stack();
   chassis.drive_distance(4);
   wait(1,sec);
-  chassis.drive_distance(-6);
+  chassis.drive_distance(-3);
   grabber_up();
   chassis.turn_to_angle(90);
   chassis.drive_distance(18);
   score_high_from_low_box();
 }
 
-//Robot loads both loaders on the side with the blue parkzone
+//Robot loads both loaders on the side with the red parkzone
 void step_2(){
+grabber_up();
 chassis.drive_distance(-10);
 chassis.turn_to_angle(0);
-chassis.drive_distance(12);
+chassis.drive_distance(15);
 chassis.turn_to_angle(90);
-chassis.drive_distance(72);
+chassis.drive_distance(75, chassis.get_absolute_heading(), 6, 6);
 //robot is across the field
 
 chassis.turn_to_angle(180);
-chassis.drive_distance(5);
+//chassis.drive_distance(5);
 grab_stack();
 intake_block_low_box();
 //vex:: task color_sort= task(color_sort);
@@ -77,6 +79,7 @@ intake_stop();
 //color_sort.stop();
 //grabs stack in front of loader
 
+chassis.drive_distance(5);
 chassis.turn_to_angle(90);
 chassis.drive_distance(20);
 score_loader_from_high_box();
@@ -96,6 +99,8 @@ intake_stop();
 //picks up stack of 9
 
 }
+
+
 
 
 //ORIGINAL SKILLS PATH

@@ -180,8 +180,14 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  step_1();
+  chassis.set_heading(90);
+  step_2();
+  // grabber_up();
+  // chassis.drive_distance(72, chassis.get_absolute_heading(), 8, 8);
 }
+
+
+
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
 /*                              User Control Task                            */
