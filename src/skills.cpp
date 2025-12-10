@@ -9,10 +9,11 @@ extern const float skills_drive_settle_time = 150;
 void step_1(){
   //first stack, 3 blocks
   grabber_up();
-  chassis.drive_distance(-35); //leaves park zone
+  chassis.drive_distance(-36); //leaves park zone
   chassis.turn_to_angle(135);
   chassis.drive_distance(7,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
+
   chassis.drive_distance(6);
   wait(1,sec);
   chassis.drive_stop(hold);
@@ -23,21 +24,20 @@ void step_1(){
   //second stack, 9 blocks
   chassis.drive_distance(-8);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(13);
+  chassis.drive_distance(12);
   chassis.turn_to_angle(90);
   chassis.drive_distance(18);
   pick_up_stack();
-  chassis.drive_distance(10);
+  chassis.drive_distance(12);
   //vex:: task color_sort= task(color_sort);
   wait(2,sec);
-  intake_stop();
-  grabber_up();
-  chassis.drive_distance(1);
+  chassis.turn_to_angle(0);
   //color_sort.stop();
   
   //third stack, 9 blocks
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(37,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
+  grabber_up();
+  chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(2);
   wait(2,sec);
@@ -47,14 +47,14 @@ void step_1(){
 
   //fourth stack, 3 blocks
   chassis.drive_distance(12);
-  chassis.drive_distance(24,-45,6,6);
+  chassis.drive_distance(16,-45,6,6);
   pick_up_stack();
-  chassis.drive_distance(4);
+  chassis.drive_distance(8);
   wait(1,sec);
-  chassis.drive_distance(-3);
+  //chassis.drive_distance(-3);
   grabber_up();
   chassis.turn_to_angle(90);
-  chassis.drive_distance(18);
+  chassis.drive_distance(16);
   score_high_from_low_box();
 }
 
