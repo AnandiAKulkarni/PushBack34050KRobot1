@@ -13,7 +13,7 @@ void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
   chassis.set_drive_constants(10, 1.5, 0, 10, 0);
   chassis.set_heading_constants(6, .4, 0, 1, 0);
-  chassis.set_turn_constants(12, .41, .03, 3.25, 15);
+  chassis.set_turn_constants(10, .43, 0, 0, 20);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
 
@@ -40,19 +40,12 @@ void kalman_test(){
  //Should end in the same place it began, but the second movement will be curved while the first is straight.
 
 void square (){
-  chassis.drive_stop(hold);
-  chassis.turn_to_angle(-15);
-  chassis.turn_to_angle(-30);
-  chassis.turn_to_angle(-45);
-  chassis.turn_to_angle(-60);
-  chassis.turn_to_angle(-75);
-  chassis.turn_to_angle(-90);
-  chassis.turn_to_angle(-105);
-  chassis.turn_to_angle(-120);
-  chassis.turn_to_angle(-135);
-  chassis.turn_to_angle(-150);
-  chassis.turn_to_angle(-165);
-  chassis.turn_to_angle(-180);
+  chassis.turn_to_angle(15);
+  chassis.turn_to_angle(30);
+  chassis.turn_to_angle(60);
+  chassis.turn_to_angle(105);
+  chassis.turn_to_angle(165);
+  chassis.turn_to_angle(180);
 }
   
 
