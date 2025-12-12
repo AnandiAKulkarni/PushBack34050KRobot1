@@ -9,12 +9,11 @@ extern const float skills_drive_settle_time = 150;
 void step_1(){
   //first stack, 9 blocks
   grabber_up();
-  chassis.drive_distance(-30); //leaves park zone
+  chassis.drive_distance(-25); //leaves park zone
   chassis.turn_to_angle(90);
   chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
-
-  chassis.drive_distance(6);
+  chassis.drive_distance(10);
   wait(1,sec);
   chassis.drive_stop(hold);
   intake_stop();
@@ -35,15 +34,14 @@ void step_1(){
   // //color_sort.stop();
   
   //second stack, 9 blocks
-  chassis.drive_distance(-8);
   chassis.turn_to_angle(0);
   chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
   grabber_up();
-  chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(15,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(4);
   chassis.turn_to_angle(-45);
-  chassis.drive_distance(33);
+  chassis.drive_distance(35);
   grabber_up();
   intake_stop();
   //chassis.turn_to_angle(-135);
@@ -57,7 +55,7 @@ void step_1(){
   // //chassis.drive_distance(-3);
   // grabber_up();
   chassis.turn_to_angle(90);
-  chassis.drive_distance(16);
+  chassis.drive_distance(18);
   score_high_from_low_box();
   //scores in high
 }
