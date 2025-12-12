@@ -7,55 +7,59 @@ extern const float skills_drive_settle_time = 150;
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
-  //first stack, 3 blocks
+  //first stack, 9 blocks
   grabber_up();
-  chassis.drive_distance(-36); //leaves park zone
-  chassis.turn_to_angle(135);
-  chassis.drive_distance(7,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(-30); //leaves park zone
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
 
   chassis.drive_distance(6);
   wait(1,sec);
   chassis.drive_stop(hold);
   intake_stop();
-  grabber_up();
+  //grabber_up();
   //color_sort.stop();
+  
+  // //third stack, 9 blocks
+  // chassis.drive_distance(-8);
+  // chassis.turn_to_angle(0);
+  // chassis.drive_distance();
+  // chassis.turn_to_angle(90);
+  // chassis.drive_distance(18);
+  // pick_up_stack();
+  // chassis.drive_distance(12);
+  // //vex:: task color_sort= task(color_sort);
+  // wait(2,sec);
+  // chassis.turn_to_angle(0);
+  // //color_sort.stop();
   
   //second stack, 9 blocks
   chassis.drive_distance(-8);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(12);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(18);
-  pick_up_stack();
-  chassis.drive_distance(12);
-  //vex:: task color_sort= task(color_sort);
-  wait(2,sec);
-  chassis.turn_to_angle(0);
-  //color_sort.stop();
-  
-  //third stack, 9 blocks
   chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
   grabber_up();
   chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
-  chassis.drive_distance(2);
-  wait(2,sec);
+  chassis.drive_distance(4);
+  chassis.turn_to_angle(-45);
+  chassis.drive_distance(33);
   grabber_up();
   intake_stop();
   //chassis.turn_to_angle(-135);
 
-  //fourth stack, 3 blocks
-  chassis.drive_distance(12);
-  chassis.drive_distance(16,-45,6,6);
-  pick_up_stack();
-  chassis.drive_distance(8);
-  wait(1,sec);
-  //chassis.drive_distance(-3);
-  grabber_up();
+  // //fourth stack, 3 blocks
+  // chassis.drive_distance(12);
+  // chassis.drive_distance(16,-45,6,6);
+  // pick_up_stack();
+  // chassis.drive_distance(8);
+  // wait(1,sec);
+  // //chassis.drive_distance(-3);
+  // grabber_up();
   chassis.turn_to_angle(90);
   chassis.drive_distance(16);
   score_high_from_low_box();
+  //scores in high
 }
 
 //Robot loads both loaders on the side with the red parkzone
