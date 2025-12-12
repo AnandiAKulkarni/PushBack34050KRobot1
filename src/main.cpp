@@ -218,8 +218,8 @@ void usercontrol(void) {
     Controller.ButtonR1.released(intake_stop);
     Controller.ButtonR2.pressed(score_low_from_high_box);
     Controller.ButtonR2.released(intake_stop);
-    //Controller.ButtonUp.pressed(score_mid_from_low_box);
-    //Controller.ButtonUp.released(intake_stop);
+    Controller.ButtonUp.pressed(score_mid_from_low_box);
+    Controller.ButtonUp.released(intake_stop);
     Controller.ButtonDown.pressed(score_mid_from_high_box);
     Controller.ButtonDown.released(intake_stop);
     Controller.ButtonLeft.pressed(score_high_from_low_box);
