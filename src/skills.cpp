@@ -35,7 +35,7 @@ void step_1(){
   
   //second stack, 9 blocks
   chassis.turn_to_angle(0);
-  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(23,chassis.get_absolute_heading(),6,6);
   grabber_up();
   chassis.drive_distance(15,chassis.get_absolute_heading(),6,6);
   pick_up_stack();

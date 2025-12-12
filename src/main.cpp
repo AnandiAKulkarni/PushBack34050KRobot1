@@ -180,7 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  chassis.drive_distance(72);
+  step_1();
   // chassis.turn_to_angle(180);
 }
 
