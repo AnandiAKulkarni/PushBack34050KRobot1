@@ -125,8 +125,10 @@ void pre_auton() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  store_wings();
-
+  StackGrabber.setStopping(hold);
+  StackGrabber.setMaxTorque(100, percent);
+  StackGrabber.spinToPosition(0, degrees, false);
+  
   while(!auto_started){
     Brain.Screen.clearScreen();
     Brain.Screen.printAt(5, 20, "JAR Template v1.2.0");
@@ -180,9 +182,13 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  corner_1();
-  vex:: thread color_sort_thread(color_sort);
-  wait(60,sec);
+  turn_to_angle_pid(45);
+  wait(2,sec);
+  turn_to_angle_pid(135);
+  wait(2,sec);
+  turn_to_angle_pid(180);
+  wait(2,sec);
+  //wait(60,sec);
 }
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
@@ -216,8 +222,8 @@ void usercontrol(void) {
     Controller.ButtonR1.released(intake_stop);
     Controller.ButtonR2.pressed(score_low_from_high_box);
     Controller.ButtonR2.released(intake_stop);
-    //Controller.ButtonUp.pressed(score_mid_from_low_box);
-    //Controller.ButtonUp.released(intake_stop);
+    Controller.ButtonUp.pressed(score_mid_from_low_box);
+    Controller.ButtonUp.released(intake_stop);
     Controller.ButtonDown.pressed(score_mid_from_high_box);
     Controller.ButtonDown.released(intake_stop);
     Controller.ButtonLeft.pressed(score_high_from_low_box);
@@ -229,8 +235,7 @@ void usercontrol(void) {
     Controller.ButtonB.pressed(score_loader_from_high_box);
     Controller.ButtonB.released(intake_stop);
     Controller.ButtonX.pressed(grab_stack);
-    Controller.ButtonY.pressed(store_wings);
-    Controller.ButtonUp.pressed(default_wings);
+    Controller.ButtonY.pressed(store_grabber);
     //color_sort();
     // ........................................................................
 

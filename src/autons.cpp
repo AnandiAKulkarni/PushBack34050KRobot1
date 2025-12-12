@@ -25,7 +25,7 @@ int blockCertaintyLevel = 0;
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
   chassis.set_drive_constants(10, 1.5, 2, 10, 0);
-  chassis.set_heading_constants(6, .4, 0.03, 1, 0);
+  chassis.set_heading_constants(6, .4, 0.02, 1, 0);
   chassis.set_turn_constants(12, .4, .03, 3.95, 15);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
@@ -153,6 +153,15 @@ void AITest(){
   }
 }
 
+void turn_to_angle_pid(float angle){ 
+  if(abs(angle - chassis.get_absolute_heading()) > 90 && abs(angle - chassis.get_absolute_heading()) <= 180){
+    chassis.turn_to_angle(angle,9,1,300,3000,.3, .03, 3, 25);
+  }
+  else{
+    chassis.turn_to_angle(angle,10,1,250,2500, 0.15 , 0.02, 2, 25);
+  }
+}
+
 
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
@@ -167,7 +176,7 @@ void step_1(){
   chassis.drive_distance(30);
   
   //third stack, 9 blocks
-  chassis.turn_to_angle(90)
+  chassis.turn_to_angle(90);
   chassis.drive_distance(48);
   
   //fourth stack, 3 blocks
@@ -234,7 +243,7 @@ void step_4(){
   chassis.drive_distance(-20);
   chassis.turn_to_angle(0);
   chassis.drive_distance(44);
-  score_high_from_high_box
+  score_high_from_high_box();
   wait(5,seconds);
 //scores into the blue high goal
 
@@ -257,23 +266,13 @@ void step_5(){
     chassis.drive_distance(-24);
 
 }
-  
-
-
-
-
-
-
-
-
-
-
 
 //Intake and scoring functions
 void intake_block_high_box(){
+  Intake.setVelocity(100, percent);
   Intake.spin(forward);
-  LowBox.spin(reverse);
   BackRoller.spin(forward);
+  FrontRoller.setVelocity(50, percent);
   FrontRoller.spin(forward);
   HighBox.spin(forward);
 }
@@ -284,17 +283,22 @@ void intake_block_low_box(){
 }
 
 void intake_stop(){
+  BackRoller.setVelocity(100, percent);
   BackRoller.stop(coast);
+  Intake.setVelocity(100, percent);
   Intake.stop(coast);
   FrontRoller.stop(coast);
   LoaderRoller.stop(coast);
+  HighBox.setVelocity(100, percent);
   HighBox.stop(coast);
+  LowBox.setVelocity(100, percent);
   LowBox.stop(coast);
 }
 
 void score_low_from_low_box(){
   Intake.spin(reverse);
   LowBox.spin(reverse);
+  BackRoller.spin(forward);
 }
 
 void score_mid_from_low_box(){
@@ -307,7 +311,10 @@ void score_mid_from_low_box(){
 void score_high_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse); 
-  //BackRoller.spin(forward);
+  HighBox.setVelocity(20, percent);
+  HighBox.spin(reverse);
+  BackRoller.setVelocity(20, percent);
+  BackRoller.spin(forward);
   FrontRoller.spin(forward);
   LoaderRoller.spin(reverse);
 }
@@ -322,17 +329,21 @@ void score_loader_from_low_box(){
 }
 
 void score_low_from_high_box(){
+
   Intake.spin(reverse);
   HighBox.spin(reverse);
   BackRoller.spin(reverse);
   FrontRoller.spin(reverse);
+  LoaderRoller.spin(reverse);
 }
 
 void score_mid_from_high_box(){
   Intake.spin(forward);
+  HighBox.setVelocity(80, percent);
   HighBox.spin(reverse);
   BackRoller.spin(reverse);
   FrontRoller.spin(reverse);
+  LoaderRoller.spin(reverse);
 }
 
 void score_high_from_high_box(){
@@ -346,7 +357,7 @@ void score_high_from_high_box(){
 void score_loader_from_high_box(){
   Intake.spin(forward);
   HighBox.spin(reverse);
-  BackRoller.spin(forward);
+  BackRoller.spin(reverse);
   FrontRoller.spin(forward, 50, percent);
   LoaderRoller.spin(forward);
 }
@@ -358,19 +369,12 @@ void eject(){
 }
 
 void grab_stack(){
-  rightWing.spinToPosition(235, degrees, false);
-  leftWing.spinToPosition(235, degrees, false);
+  StackGrabber.spin(forward);
 }
 
-void store_wings(){
-  rightWing.spinToPosition(175, degrees, false);
-  leftWing.spinToPosition(175, degrees, false);
+void store_grabber(){
+  StackGrabber.spinToPosition(0,degrees,false);
 } 
-
-void default_wings(){
-  rightWing.spinToPosition(0, degrees, false);
-  leftWing.spinToPosition(0, degrees, false);
-}
 
 //Go to location functions 
 

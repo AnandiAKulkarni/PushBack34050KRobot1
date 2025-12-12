@@ -26,8 +26,7 @@ motor HighBox = motor(PORT7, ratio18_1, true);
 motor LoaderRoller = motor(PORT8, ratio18_1, true);
 motor FrontRoller = motor(PORT9, ratio18_1, true);
 motor BackRoller = motor(PORT6, ratio18_1, false);
-motor leftWing = motor(PORT4, ratio18_1, false);
-motor rightWing = motor(PORT21, ratio18_1, true);
+motor StackGrabber = motor(PORT4, ratio36_1, false);
 // //Pistons
 // digital_out IntakePiston = digital_out(Brain.ThreeWirePort.H);
 // digital_out HighPiston = digital_out(Brain.ThreeWirePort.G);
