@@ -1,18 +1,5 @@
 #include "vex.h"
 
-extern const float skills_turn_settle_time = 150;
-extern const float skills_turn_timeout = 2500;
-extern const float skills_drive_settle_time = 150;
-// AI Vision Color Descriptions
-aivision::colordesc AISensor__BLUE(1, 31, 159, 192, 19, 0.42);
-aivision::colordesc AISensor__RED(2, 238, 46, 43, 10, 0.15);
-aivision::colordesc AISensor__YELLOW(3, 241, 186, 54, 10, 0.19);
-// AI Vision Declaration and Variables
-vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
-bool blueRingDetected = false;
-int noBlueRingTimes = 0;
-int blueRingTimes = 0;
-int blockCertaintyLevel = 0;
 
 /**
  * Resets the constants for auton movement.
@@ -24,30 +11,21 @@ int blockCertaintyLevel = 0;
 
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
+<<<<<<< HEAD
   chassis.set_drive_constants(10, 1.5, 2, 10, 0);
   chassis.set_heading_constants(6, .4, 0.02, 1, 0);
   chassis.set_turn_constants(12, .4, .03, 3.95, 15);
+=======
+  chassis.set_drive_constants(10, 1.5, 0, 10, 0);
+  chassis.set_heading_constants(6, .4, 0.03, 1, 15);
+  chassis.set_turn_constants(10, .35, 0.03, 3, 20);
+>>>>>>> f368b1fd61257ef82d8cd27feb2b42cd65fbd93a
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).
   chassis.set_drive_exit_conditions(1.5, 300, 5000);
-  chassis.set_turn_exit_conditions(1, 300, 3000);
+  chassis.set_turn_exit_conditions(1, 250, 3000);
   chassis.set_swing_exit_conditions(1, 300, 3000);
-}
-
-/**
- * Sets constants to be more effective for odom movements.
- * For functions like drive_to_point(), it's often better to have
- * a slower max_voltage and greater settle_error than you would otherwise.
- */
-
-void odom_constants(){
-  default_constants();
-  chassis.heading_max_voltage = 10;
-  chassis.drive_max_voltage = 8;
-  chassis.drive_settle_error = 3;
-  chassis.boomerang_lead = .5;
-  chassis.drive_min_voltage = 0;
 }
 
 //Prints gps coordinates and odom coordinates to compare them
@@ -66,6 +44,7 @@ void kalman_test(){
 
  //Should end in the same place it began, but the second movement will be curved while the first is straight.
 
+<<<<<<< HEAD
 
 //AI Driving 
 
@@ -204,44 +183,29 @@ void step_2(){
 }
 
 void step_3(){
+=======
+void square (){
+  chassis.turn_to_angle(15);
+  chassis.turn_to_angle(30);
+  chassis.turn_to_angle(60);
+  chassis.turn_to_angle(105);
+  chassis.turn_to_angle(165);
+>>>>>>> f368b1fd61257ef82d8cd27feb2b42cd65fbd93a
   chassis.turn_to_angle(180);
-  chassis.drive_distance(44);
-  score_high_from_high_box();
-  wait(5,seconds);
-//scores in red high
-
-  chassis.drive_distance(-15);
-  chassis.turn_to_angle(225);
-  chassis.drive_distance(15);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(72);
-  chassis.turn_to_angle(95);
-  chassis.drive_distance(20);
-//goes to red side and picks up a 3 block stack
-
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(30);
-//picks up a 9 block stack
-
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(48);
-//picks up a 9 block stack
-
-  chassis.turn_to_angle(135);
-  chassis.drive_distance(30);
-//picks up a 3 block stack
-
 }
+  
 
-void step_4(){
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(20);
-  score_loader_from_high_box();
-  wait(5,seconds);
-//loads one of the red side loaders
-
-  chassis.drive_distance(-20);
+void auton_1(){
+  grabber_up();
+  chassis.set_heading(60);
+  intake_block_low_box();
+  chassis.drive_distance(30);
+  grab_stack(); //grabber down
+  wait(1,sec);
+  chassis.turn_to_angle(110);  
+  chassis.drive_distance(60);
   chassis.turn_to_angle(0);
+<<<<<<< HEAD
   chassis.drive_distance(44);
   score_high_from_high_box();
   wait(5,seconds);
@@ -471,3 +435,9 @@ int color_sort(){
 }
   return 0;
 }
+=======
+  chassis.drive_distance(10);
+  score_high_from_low_box();
+}
+
+>>>>>>> f368b1fd61257ef82d8cd27feb2b42cd65fbd93a

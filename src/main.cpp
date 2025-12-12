@@ -125,10 +125,8 @@ void pre_auton() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  StackGrabber.setStopping(hold);
-  StackGrabber.setMaxTorque(100, percent);
-  StackGrabber.spinToPosition(0, degrees, false);
-  
+  grabber_up();
+
   while(!auto_started){
     Brain.Screen.clearScreen();
     Brain.Screen.printAt(5, 20, "JAR Template v1.2.0");
@@ -182,14 +180,12 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  turn_to_angle_pid(45);
-  wait(2,sec);
-  turn_to_angle_pid(135);
-  wait(2,sec);
-  turn_to_angle_pid(180);
-  wait(2,sec);
-  //wait(60,sec);
+  chassis.drive_distance(72);
+  // chassis.turn_to_angle(180);
 }
+
+
+
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
 /*                              User Control Task                            */
@@ -235,7 +231,7 @@ void usercontrol(void) {
     Controller.ButtonB.pressed(score_loader_from_high_box);
     Controller.ButtonB.released(intake_stop);
     Controller.ButtonX.pressed(grab_stack);
-    Controller.ButtonY.pressed(store_grabber);
+    Controller.ButtonY.pressed(grabber_up);
     //color_sort();
     // ........................................................................
 

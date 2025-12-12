@@ -1,0 +1,42 @@
+
+int color_sort();
+
+// Intake methods
+void intake_block_low_box();
+void intake_block_high_box();
+void intake_stop();
+void eject();
+void start_color_sort();
+void stop_color_sort();
+
+// Scoring methods
+void score_low_from_low_box();
+void score_mid_from_low_box();
+void score_high_from_low_box();
+void score_loader_from_low_box();
+void score_low_from_high_box();
+void score_mid_from_high_box();
+void score_high_from_high_box();
+void score_loader_from_high_box();
+
+// Location specific methods
+void go_to_red_low_goal();//
+void go_to_blue_low_goal();//
+void go_to_blue_mid_goal();//
+void go_to_red_mid_goal();//
+void park_in_red();//
+void park_in_blue();//
+void park_in_middle();
+void go_to_RL_high_goal();//
+void go_to_BR_high_goal();//
+void go_to_BL_high_goal();//
+void go_to_RR_high_goal();//
+void go_to_RL_loader();//
+void go_to_BR_loader();//
+void go_to_BL_loader();//
+void go_to_RR_loader();//
+
+// Stack grabber methods
+void grab_stack();
+void grabber_up();
+void pick_up_stack();
