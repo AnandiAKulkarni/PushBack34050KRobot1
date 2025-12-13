@@ -180,8 +180,8 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  step_1();
-  // chassis.turn_to_angle(180);
+  grabber_up();
+  chassis.drive_distance(72);
 }
 
 
