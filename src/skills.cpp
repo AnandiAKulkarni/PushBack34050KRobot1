@@ -13,7 +13,8 @@ void step_1(){
   chassis.turn_to_angle(90);
   chassis.drive_distance(22,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
-  chassis.drive_distance(14);
+  chassis.drive_distance(15);
+  chassis.drive_distance(-1);
   wait(1,sec);
   chassis.drive_stop(hold);
   //grabber_up();
@@ -37,7 +38,7 @@ void step_1(){
   chassis.drive_distance(24,chassis.get_absolute_heading(),10,10);
   grabber_up();
   intake_stop();
-  chassis.drive_distance(16.5,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(17,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(6);
   chassis.turn_to_angle(-30);
@@ -55,7 +56,7 @@ void step_1(){
   // grabber_up();
   chassis.turn_to_angle(90);
   score_high_from_low_box(); //scores blue balls
-  chassis.drive_distance(13);
+  chassis.drive_distance(12);
   //score_high_from_low_box();
   //scores in high
 }
