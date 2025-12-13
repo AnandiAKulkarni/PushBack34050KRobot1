@@ -22,7 +22,7 @@ void grab_stack(){ //grabber goes down
   grabber.spin(forward,20,percent);
 }
 void grabber_up(){
-  grabber.spin(reverse,90,percent);
+  grabber.spin(reverse,60,percent);
   wait(.8,sec);
   grabber.spin(reverse,5,percent);
 }

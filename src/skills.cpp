@@ -55,7 +55,7 @@ void step_1(){
   // grabber_up();
   chassis.turn_to_angle(90);
   score_high_from_low_box(); //scores blue balls
-  chassis.drive_distance(15);
+  chassis.drive_distance(13);
   //score_high_from_low_box();
   //scores in high
 }
