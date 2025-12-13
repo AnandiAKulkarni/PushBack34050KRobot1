@@ -101,8 +101,8 @@ void score_high_from_high_box(){
 
 void score_loader_from_high_box(){
   Intake.spin(forward);
-  HighBox.spin(reverse);
-  BackRoller.spin(reverse);
+  HighBox.spin(reverse, 50, percent);
+  BackRoller.spin(reverse, 50, percent);
   FrontRoller.spin(forward, 50, percent);
   LoaderRoller.spin(forward);
 }

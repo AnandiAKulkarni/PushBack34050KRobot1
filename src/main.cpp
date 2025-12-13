@@ -180,7 +180,8 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  step_1();
+  chassis.set_heading(90);
+  step_2();
 }
 
 
