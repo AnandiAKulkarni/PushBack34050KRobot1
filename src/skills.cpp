@@ -66,7 +66,7 @@ void step_2(){
 grabber_up();
 chassis.drive_distance(-10);
 chassis.turn_to_angle(0);
-chassis.drive_distance(12);
+chassis.drive_distance(14);
 chassis.turn_to_angle(90);
 chassis.drive_distance(85, chassis.get_absolute_heading(),10,10);
 //robot is across the field
@@ -83,24 +83,37 @@ chassis.drive_distance(85, chassis.get_absolute_heading(),10,10);
 // //grabs stack in front of loader
 
 chassis.turn_to_angle(180);
-chassis.drive_distance(15);
+chassis.drive_distance(16);
 chassis.turn_to_angle(90);
-chassis.drive_distance(15);
+chassis.drive_distance(18);
 score_loader_from_high_box();
 wait(5, seconds);
+intake_stop();
 //scores red in one of the loaders
 
-// chassis.drive_distance(-26);
-// chassis.turn_to_angle(215);
-// chassis.drive_distance(30);
-// grab_stack();
-// intake_block_low_box();
-// //vex:: task color_sort= task(color_sort);
-// chassis.drive_distance(2);
-// chassis.drive_stop(hold);
-// intake_stop();
-// //color_sort.stop();
-// //picks up stack of 9
+chassis.drive_distance(-17);
+chassis.turn_to_angle(225);
+chassis.drive_distance(12);
+grab_stack();
+intake_block_low_box();
+//vex:: task color_sort= task(color_sort);
+chassis.drive_distance(20);
+chassis.drive_stop(hold);
+//intake_stop();
+grabber_up();
+chassis.drive_distance(10);
+intake_stop();
+
+
+
+//color_sort.stop();
+//picks up stack of 9
+
+
+score_low_from_low_box();
+
+
+
 
 }
 
