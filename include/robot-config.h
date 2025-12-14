@@ -22,7 +22,7 @@ extern motor grabber;
 // extern digital_out HighPiston;
 // //AI Vision
 extern aivision AISensor;
-extern gps GPSSensor;
+extern gps GPS;
 extern optical VisionSensor;
 
 

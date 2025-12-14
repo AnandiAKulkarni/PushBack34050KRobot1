@@ -38,7 +38,7 @@ motor grabber = motor(PORT4, ratio18_1, false);
 // vex::aivision AISensor(PORT11, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 optical VisionSensor = optical(PORT2);
 // //GPS
-gps GPSSensor = gps(PORT21,0.00, 0.00, mm, 180.00);
+gps GPS = gps(PORT11,0.00, -9.00, inches, 180.00);
 
 void vexcodeInit( void ) {
   // nothing to initialize

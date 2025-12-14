@@ -125,7 +125,7 @@ void pre_auton() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  grabber_up();
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
 
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -180,8 +180,12 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  vex::task colorSort = vex::task(color_sort);
-  goToGoal();
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  //always keep the above
+  while(true){
+  kalman_test();
+  wait(10,msec);
+  }
   
   
 }

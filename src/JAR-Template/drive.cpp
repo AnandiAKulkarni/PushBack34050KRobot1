@@ -513,13 +513,13 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
 }
 
 float Drive::get_kalman_x_pos(){
-  float gps_x = GPSSensor.xPosition(inches);
+  float gps_x = GPS.xPosition(inches);
   float odom_x = get_X_position();  // your existing odometry estimate
   return 0.3*gps_x + (0.7)* odom_x;//tune decimals 
 }
 
 float Drive::get_kalman_y_pos(){
-  float gps_y = GPSSensor.yPosition(inches);
+  float gps_y = GPS.yPosition(inches);
   float odom_y = get_Y_position();  // your existing odometry estimate
   return 0.3*gps_y + (0.7)* odom_y; // tune decimals
 }
