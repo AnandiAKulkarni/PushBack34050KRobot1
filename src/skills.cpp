@@ -52,26 +52,27 @@ chassis.drive_distance(85, chassis.get_absolute_heading(),9,9);
 chassis.turn_to_angle(180);
 chassis.drive_distance(15);
 chassis.turn_to_angle(90);
-chassis.drive_distance(19);
+chassis.drive_distance(20);
 score_loader_from_high_box();
 wait(5, seconds);
 intake_stop();
 //scores red in one of the loaders
 
-chassis.drive_distance(-17);
+chassis.drive_distance(-18);
 chassis.turn_to_angle(215);
 chassis.drive_distance(14);
 grab_stack();
 vex::task colorsorts2 = vex::task(color_sort);
 intake_block_low_box();
-chassis.drive_distance(10);
+chassis.drive_distance(15);
 chassis.drive_stop(hold);
 wait(1, sec);
 grabber_up();
 wait(0.5, sec);
-chassis.turn_to_angle(225);
-chassis.drive_distance(20);
+chassis.turn_to_angle(230);
+chassis.drive_distance(15);
 colorsorts2.stop();
+intake_stop();
 //picks up stack of 9
 score_low_from_low_box();
 wait(4, seconds);
@@ -79,9 +80,9 @@ wait(4, seconds);
 intake_stop();
 chassis.drive_distance(-22);
 chassis.turn_to_angle(90);
-chassis.drive_distance(35);
+chassis.drive_distance(33);
 chassis.turn_to_angle(-8);
-chassis.drive_distance(-35);
+chassis.drive_distance(-40);
 //robot is in park zone
 }
 
