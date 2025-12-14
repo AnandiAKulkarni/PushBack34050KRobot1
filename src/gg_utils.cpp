@@ -197,27 +197,24 @@ void go_to_blue_low_goal(){
   chassis.drive_distance(12); //tested
 }
 
-void start_color_sort() {
-  vex:: task color_sort_task = task(color_sort);
-}
-
 
 int color_sort(){
   while(true){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
-    intake_block_low_box();
-    wait(1, seconds);
-  }
-  else if ((VisionSensor.isNearObject() && VisionSensor.hue() > 350 && VisionSensor.hue() < 20)) {
-    intake_block_high_box();
-  }
-
-  else {
-    Intake.spin(forward);
+    Intake.spin(forward,80,percent);
+    LowBox.spin(forward,100,percent);
     BackRoller.spin(forward);
-    HighBox.spin(forward);
     FrontRoller.spin(forward);
-    LowBox.stop();
+    HighBox.spin(forward);
+    //wait(0.5,sec);
+
+  }
+  else {
+    Intake.spin(forward,100,percent);
+    LowBox.stop(coast);
+    BackRoller.spin(forward);
+    FrontRoller.spin(forward);
+    HighBox.spin(forward);
   }
   wait(10,msec);
 }
