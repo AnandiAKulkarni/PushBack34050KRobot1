@@ -60,15 +60,15 @@ intake_stop();
 
 chassis.drive_distance(-17);
 chassis.turn_to_angle(225);
-chassis.drive_distance(23);
+chassis.drive_distance(20);
 grab_stack();
 vex::task colorsorts2 = vex::task(color_sort);
 intake_block_low_box();
-chassis.drive_distance(25);
+chassis.drive_distance(2);
 chassis.drive_stop(hold);
+wait(0.5, sec);
 grabber_up();
-chassis.drive_distance(8);
-intake_stop();
+chassis.drive_distance(12);
 colorsorts2.stop();
 //picks up stack of 9
 score_low_from_low_box();
@@ -76,9 +76,9 @@ wait(4, seconds);
 //scores blue in low
 chassis.drive_distance(-30);
 chassis.turn_to_angle(90);
-chassis.drive_distance(38);
+chassis.drive_distance(32);
 chassis.turn_to_angle(0);
-chassis.drive_distance(20);
+chassis.drive_distance(-20);
 //robot is in park zone
 }
 
