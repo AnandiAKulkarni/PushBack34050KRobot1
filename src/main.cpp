@@ -180,9 +180,8 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  vex::task colorSort = vex::task(color_sort);
-  goToGoal();
-  
+  chassis.set_heading(90);
+  step_2();
   
 }
 
