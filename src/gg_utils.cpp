@@ -197,6 +197,11 @@ void go_to_blue_low_goal(){
   chassis.drive_distance(12); //tested
 }
 
+void go_to_pos(float x, float y, float heading){
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(heading);
+}
 
 int color_sort(){
   while(true){

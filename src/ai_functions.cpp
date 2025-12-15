@@ -55,7 +55,7 @@ double calculateBearing(double currX, double currY, double targetX, double targe
 // Method that moves to a given (x,y) position and a desired target theta to finish movement facing
 void moveToPosition(double target_x, double target_y, double target_theta = -1) {
     // Calculate the angle to turn to face the target
-    double initialHeading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
+    double initialHeading = calculateBearing(chassis.get_kalman_x_pos(), chassis.get_kalman_y_pos(), target_x, target_y);
     // Turn to face the target
     //turnTo(intialHeading, 3, 10);
     chassis.turn_to_angle(initialHeading,1.5);
@@ -63,7 +63,7 @@ void moveToPosition(double target_x, double target_y, double target_theta = -1) 
     // Move to the target, only 30% of total distance to account for error
     chassis.drive_distance(distance*0.3, initialHeading,4,4);
     // Recalculate the heading and distance to the target
-    double heading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
+    double heading = calculateBearing(chassis.get_kalman_x_pos(), chassis.get_kalman_y_pos(), target_x, target_y);
     //turnTo(heading, 3, 10);
     chassis.turn_to_angle(heading,3);
     distance = distanceTo(target_x, target_y);
@@ -71,7 +71,7 @@ void moveToPosition(double target_x, double target_y, double target_theta = -1) 
     chassis.drive_distance(distance, heading, 3, 3);
     // Turn to the final target heading if specified, otherwise use current heading
     if (target_theta == -1){
-        target_theta = GPS.heading();
+        target_theta = chassis.get_kalman_heading();
     }
     //turnTo(target_theta, 2, 10);
     chassis.turn_to_angle(target_theta,1.2);

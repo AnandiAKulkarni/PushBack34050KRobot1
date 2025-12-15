@@ -79,6 +79,8 @@ public:
   float boomerang_lead;
   float boomerang_setback;
 
+  float startHeading;
+
   Drive(enum::drive_setup drive_setup, motor_group DriveL, motor_group DriveR, int gyro_port, float wheel_diameter, float wheel_ratio, float gyro_scale, int DriveLF_port, int DriveRF_port, int DriveLB_port, int DriveRB_port, int ForwardTracker_port, float ForwardTracker_diameter, float ForwardTracker_center_distance, int SidewaysTracker_port, float SidewaysTracker_diameter, float SidewaysTracker_center_distance);
 
   void drive_with_voltage(float leftVoltage, float rightVoltage);
@@ -92,6 +94,11 @@ public:
   float get_kalman_x_pos();
 
   float get_kalman_y_pos();
+
+  float get_kalman_heading();
+
+  void setStartHeading(float sh);
+  float getStartHeading();
 
   void fast_turn(float angle);
   void turn_right();
