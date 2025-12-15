@@ -78,11 +78,9 @@ score_low_from_low_box();
 wait(4, seconds);
 //scores blue in low
 intake_stop();
-chassis.drive_distance(-22);
-chassis.turn_to_angle(90);
-chassis.drive_distance(33);
-chassis.turn_to_angle(-8);
-chassis.drive_distance(-45);
+chassis.drive_distance(-5);
+chassis.turn_to_angle(-80);
+chassis.drive_distance(-50);
 //robot is in park zone
 }
 
