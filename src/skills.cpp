@@ -70,7 +70,7 @@ wait(1, sec);
 grabber_up();
 wait(0.5, sec);
 chassis.turn_to_angle(230);
-chassis.drive_distance(15);
+chassis.drive_distance(16);
 colorsorts2.stop();
 intake_stop();
 //picks up stack of 9
@@ -82,7 +82,7 @@ chassis.drive_distance(-22);
 chassis.turn_to_angle(90);
 chassis.drive_distance(33);
 chassis.turn_to_angle(-8);
-chassis.drive_distance(-40);
+chassis.drive_distance(-45);
 //robot is in park zone
 }
 
