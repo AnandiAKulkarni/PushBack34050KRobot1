@@ -1,4 +1,5 @@
 #include "vex.h"
+#include "ai_functions.h"
 
 using namespace vex;
 competition Competition;
@@ -181,16 +182,12 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  chassis.startHeading = GPS.heading();
   //always keep the above
-  while(true){
+  //kalman_test();
+  go_to_pos(20,20,90);
   kalman_test();
-  wait(10,msec);
-  }
-  
-  
 }
-
-
 
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
