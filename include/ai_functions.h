@@ -9,7 +9,7 @@
 /*    Description:  Header for AI robot movement functions                    */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
-
+#pragma once
 #include <vex.h>
 #include <robot-config.h>
 

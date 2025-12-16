@@ -2,7 +2,10 @@
 #include "ai_functions.h"
 
 using namespace vex;
+
 competition Competition;
+ai::jetson  jetson_comms;
+
 
 /*---------------------------------------------------------------------------*/
 /*                             VEXcode Config                                */
@@ -185,8 +188,9 @@ void autonomous(void) {
   chassis.startHeading = GPS.heading();
   //always keep the above
   //kalman_test();
-  go_to_pos(20,20,90);
-  kalman_test();
+  // go_to_pos(20,20,90);
+  // kalman_test();
+  goToObject(BallBlue);
 }
 
 /*---------------------------------------------------------------------------*/

@@ -15,8 +15,8 @@
 #include "ai_functions.h"
 #include <string>
 #include <iostream>
+
 using namespace vex;
-using namespace std;
 
 
 // Calculates the distance to the coordinates from the current robot position
