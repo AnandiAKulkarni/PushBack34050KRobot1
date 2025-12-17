@@ -190,7 +190,8 @@ void autonomous(void) {
   //kalman_test();
   // go_to_pos(20,20,90);
   // kalman_test();
-  goToObject(BallBlue);
+  // goToObject(BallBlue);
+  grab_stack_test();
 }
 
 /*---------------------------------------------------------------------------*/
