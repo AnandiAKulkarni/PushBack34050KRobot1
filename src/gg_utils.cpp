@@ -217,7 +217,12 @@ int color_sort(){
   }
   else {
     Intake.spin(forward,100,percent);
-    LowBox.spin(forward,3,percent);
+    if((VisionSensor.isNearObject() && VisionSensor.hue() > 350 || VisionSensor.hue() < 20)){
+      LowBox.spin(reverse,60,percent);
+    } 
+    else{
+      LowBox.spin(forward,5,percent);
+    }
     BackRoller.spin(forward);
     FrontRoller.spin(forward);
     HighBox.spin(forward);

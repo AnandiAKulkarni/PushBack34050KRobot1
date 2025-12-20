@@ -18,11 +18,6 @@ competition Competition;
 ai::jetson  jetson_comms;
 
 
-// create instance of jetson class to receive location and other
-// data from the Jetson nano
-//
-ai::jetson  jetson_comms;
-
 /*---------------------------------------------------------------------------*/
 /*                             VEXcode Config                                */
 /*                                                                           */
@@ -155,14 +150,15 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
+  // grabber_up();
+  // chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
   vex::task colorSort = vex::task(color_sort);
-  pick_up_stack();
-  chassis.drive_distance(10);
-  wait(1,sec);
-  chassis.drive_stop(hold);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
+  // pick_up_stack();
+  // chassis.drive_distance(10);
+  // wait(1,sec);
+  // chassis.drive_stop(hold);
+  // chassis.turn_to_angle(-90);
+  // chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
   
   // // Calibrate GPS Sensor
   // GPSSensor.calibrate();
