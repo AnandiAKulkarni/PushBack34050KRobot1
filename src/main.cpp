@@ -15,6 +15,8 @@ using namespace vex;
 
 // A global instance of competition
 competition Competition;
+ai::jetson  jetson_comms;
+
 
 // create instance of jetson class to receive location and other
 // data from the Jetson nano
@@ -252,7 +254,7 @@ int main() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
 
   while(1) {
       // get last map data

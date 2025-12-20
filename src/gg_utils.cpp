@@ -22,7 +22,7 @@ void grab_stack(){ //grabber goes down
   grabber.spin(forward,20,percent);
 }
 void grabber_up(){
-  grabber.spin(reverse,90,percent);
+  grabber.spin(reverse,60,percent);
   wait(.8,sec);
   grabber.spin(reverse,5,percent);
 }
@@ -101,8 +101,8 @@ void score_high_from_high_box(){
 
 void score_loader_from_high_box(){
   Intake.spin(forward);
-  HighBox.spin(reverse);
-  BackRoller.spin(reverse);
+  HighBox.spin(reverse, 50, percent); 
+  BackRoller.spin(reverse, 50, percent);
   FrontRoller.spin(forward, 50, percent);
   LoaderRoller.spin(forward);
 }
@@ -197,21 +197,42 @@ void go_to_blue_low_goal(){
   chassis.drive_distance(12); //tested
 }
 
-void start_color_sort() {
-  vex:: task color_sort_task = task(color_sort);
+void go_to_pos(float x, float y, float heading){
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(heading);
 }
 
+<<<<<<< HEAD
 //auto intakes, make sure to not change intake during this
 int color_sort(){
   while(true){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
     Intake.spin(forward,100,percent);
+=======
+int color_sort(){
+  while(true){
+  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+    Intake.spin(forward,80,percent);
+>>>>>>> f772af7db32a31247f1489453953240e4d245113
     LowBox.spin(forward,100,percent);
     BackRoller.spin(forward);
     FrontRoller.spin(forward);
     HighBox.spin(forward);
+<<<<<<< HEAD
     wait(0.2,sec);
 
+=======
+    //wait(0.5,sec);
+
+  }
+  else {
+    Intake.spin(forward,100,percent);
+    LowBox.stop(coast);
+    BackRoller.spin(forward);
+    FrontRoller.spin(forward);
+    HighBox.spin(forward);
+>>>>>>> f772af7db32a31247f1489453953240e4d245113
   }
   else {
     Intake.spin(forward,100,percent);

@@ -493,7 +493,7 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
     prev_line_settled = line_settled;
 
     float drive_error = hypot(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos());
-    float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()))-get_absolute_heading());
+    float heading_error = reduce_negative_180_to_180(to_deg(atan2(X_position-get_kalman_x_pos(),Y_position-get_kalman_y_pos()))-get_kalman_heading());
     float drive_output = drivePID.compute(drive_error);
     float heading_scale_factor = cos(to_rad(heading_error));
     drive_output*=heading_scale_factor;
@@ -513,15 +513,21 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
 }
 
 float Drive::get_kalman_x_pos(){
-  float gps_x = GPSSensor.xPosition(inches);
-  float odom_x = get_X_position();  // your existing odometry estimate
-  return 0.3*gps_x + (0.7)* odom_x;//tune decimals 
+  float gps_x = GPS.xPosition(inches);
+  float odom_x = sin(chassis.startHeading)*get_Y_position() + cos(chassis.startHeading)*get_X_position();  // your existing odometry estimate
+  return 0.2*gps_x + (0.8)* odom_x;//tune decimals 
 }
 
 float Drive::get_kalman_y_pos(){
-  float gps_y = GPSSensor.yPosition(inches);
-  float odom_y = get_Y_position();  // your existing odometry estimate
-  return 0.3*gps_y + (0.7)* odom_y; // tune decimals
+  float gps_y = GPS.yPosition(inches);
+  float odom_y = cos(chassis.startHeading)*get_Y_position() + sin(chassis.startHeading)*get_X_position();  // your existing odometry estimate
+  return 0.2*gps_y + (0.8)* odom_y; // tune decimals
+}
+
+float Drive::get_kalman_heading(){
+  float gps_h = GPS.heading();
+  float odom_h = chassis.get_absolute_heading();  // your existing odometry estimate
+  return 0.1*gps_h + (0.9)* odom_h; // tune decimals
 }
 
 void Drive::fast_turn(float angle){

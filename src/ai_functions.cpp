@@ -15,13 +15,13 @@
 #include "ai_functions.h"
 #include <string>
 #include <iostream>
+
 using namespace vex;
-using namespace std;
 
 
 // Calculates the distance to the coordinates from the current robot position
 double distanceTo(double target_x, double target_y){
-    double distance = sqrt(pow((target_x - GPSSensor.xPosition(vex::distanceUnits::cm)), 2) + pow((target_y - GPSSensor.yPosition(vex::distanceUnits::cm)), 2));
+    double distance = sqrt(pow((target_x - GPS.xPosition(vex::distanceUnits::cm)), 2) + pow((target_y - GPS.yPosition(vex::distanceUnits::cm)), 2));
     return distance;
 }
 
@@ -54,29 +54,27 @@ double calculateBearing(double currX, double currY, double targetX, double targe
 
 // Method that moves to a given (x,y) position and a desired target theta to finish movement facing
 void moveToPosition(double target_x, double target_y, double target_theta = -1) {
-    // // Calculate the angle to turn to face the target
-    // double initialHeading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
-    // // Turn to face the target
-    // //turnTo(intialHeading, 3, 10);
-    // Drivetrain.turnToHeading(initialHeading, rotationUnits::deg, 10, velocityUnits::pct);
-    // double distance = distanceTo(target_x, target_y);
-    // // Move to the target, only 30% of total distance to account for error
-    // driveFor(initialHeading, distance*0.3, 30);
-
-    // // Recalculate the heading and distance to the target
-    // double heading = calculateBearing(GPS.xPosition(distanceUnits::cm), GPS.yPosition(distanceUnits::cm), target_x, target_y);
-    // //turnTo(heading, 3, 10);
-    // Drivetrain.turnToHeading(heading, rotationUnits::deg, 10, velocityUnits::pct);
-    // distance = distanceTo(target_x, target_y);
-    // // Move to the target, completing the remaining distance
-    // driveFor(heading, distance, 20);
-
-    // // Turn to the final target heading if specified, otherwise use current heading
-    // if (target_theta == -1){
-    //     target_theta = GPS.heading();
-    // }
-    // //turnTo(target_theta, 2, 10);
-    // Drivetrain.turnToHeading(target_theta, rotationUnits::deg, 10, velocityUnits::pct);
+    // Calculate the angle to turn to face the target
+    double initialHeading = calculateBearing(chassis.get_kalman_x_pos(), chassis.get_kalman_y_pos(), target_x, target_y);
+    // Turn to face the target
+    //turnTo(intialHeading, 3, 10);
+    chassis.turn_to_angle(initialHeading,1.5);
+    double distance = distanceTo(target_x, target_y);
+    // Move to the target, only 30% of total distance to account for error
+    chassis.drive_distance(distance*0.3, initialHeading,4,4);
+    // Recalculate the heading and distance to the target
+    double heading = calculateBearing(chassis.get_kalman_x_pos(), chassis.get_kalman_y_pos(), target_x, target_y);
+    //turnTo(heading, 3, 10);
+    chassis.turn_to_angle(heading,3);
+    distance = distanceTo(target_x, target_y);
+    // Move to the target, completing the remaining distance
+    chassis.drive_distance(distance, heading, 3, 3);
+    // Turn to the final target heading if specified, otherwise use current heading
+    if (target_theta == -1){
+        target_theta = chassis.get_kalman_heading();
+    }
+    //turnTo(target_theta, 2, 10);
+    chassis.turn_to_angle(target_theta,1.2);
 }
 
 // Function to find the target object based on type and return its record

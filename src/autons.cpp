@@ -11,8 +11,8 @@
 
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
-  chassis.set_drive_constants(10, 1.5, 0, 10, 0);
-  chassis.set_heading_constants(6, .4, 0.03, 1, 15);
+  chassis.set_drive_constants(10, 1.4, 0, 10, 0);
+  chassis.set_heading_constants(8, .4, 0.003, 1, 20);
   chassis.set_turn_constants(10, .35, 0.03, 3, 20);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
@@ -29,9 +29,9 @@ void kalman_test(){
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
     Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5,80, "GPS x: %f", GPSSensor.xPosition(inches));
-    Brain.Screen.printAt(5,100, "GPS y: %f", GPSSensor.yPosition(inches));
-    Brain.Screen.printAt(5,120, "GPS Heading: %f", GPSSensor.heading());
+    Brain.Screen.printAt(5,80, "GPS x: %f", GPS.xPosition(inches));
+    Brain.Screen.printAt(5,100, "GPS y: %f", GPS.yPosition(inches));
+    Brain.Screen.printAt(5,120, "GPS Heading: %f", GPS.heading());
     task::sleep(20);
   }
 }

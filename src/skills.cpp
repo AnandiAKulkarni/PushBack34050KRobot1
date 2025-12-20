@@ -10,11 +10,13 @@ void step_1(){
   //first stack, 9 blocks
   vex::task colorSort = vex::task(color_sort);
   grabber_up();
-  chassis.drive_distance(-25); //leaves park zone
+  chassis.drive_distance(-27); //leaves park zone
   chassis.turn_to_angle(90);
-  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(22,chassis.get_absolute_heading(),6,6);
+  vex::task colorsorts1 = vex::task(color_sort);
   pick_up_stack();
-  chassis.drive_distance(10);
+  chassis.drive_distance(15);
+  chassis.drive_distance(-1);
   wait(1,sec);
   chassis.drive_stop(hold);
   //grabber_up();
@@ -34,13 +36,7 @@ void step_1(){
   
   //second stack, 9 blocks
   chassis.turn_to_angle(0);
-  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
-  grabber_up();
-  chassis.drive_distance(15,chassis.get_absolute_heading(),6,6);
-  pick_up_stack();
-  chassis.drive_distance(4);
-  chassis.turn_to_angle(-45);
-  chassis.drive_distance(35);
+  chassis.drive_distance(24,chassis.get_absolute_heading(),10,10);
   grabber_up();
   //chassis.turn_to_angle(-135);
   colorSort.stop();
@@ -53,8 +49,8 @@ void step_1(){
   // //chassis.drive_distance(-3);
   // grabber_up();
   chassis.turn_to_angle(90);
-  chassis.drive_distance(18);
-  score_high_from_low_box();
+  score_high_from_low_box(); //scores blue balls
+  chassis.drive_distance(12);
   //scores in high
 }
 
@@ -63,45 +59,45 @@ void step_2(){
 grabber_up();
 chassis.drive_distance(-10);
 chassis.turn_to_angle(0);
-chassis.drive_distance(15);
+chassis.drive_distance(14);
 chassis.turn_to_angle(90);
-chassis.drive_distance(75, chassis.get_absolute_heading(), 6, 6);
+chassis.drive_distance(85, chassis.get_absolute_heading(),9,9);
 //robot is across the field
 
 chassis.turn_to_angle(180);
-//chassis.drive_distance(5);
-grab_stack();
-intake_block_low_box();
-//vex:: task color_sort= task(color_sort);
-chassis.drive_distance(2);
-chassis.drive_stop(hold);
-intake_stop();
-//color_sort.stop();
-//grabs stack in front of loader
-
-chassis.drive_distance(5);
+chassis.drive_distance(15);
 chassis.turn_to_angle(90);
 chassis.drive_distance(20);
 score_loader_from_high_box();
 wait(5, seconds);
+intake_stop();
 //scores red in one of the loaders
 
-chassis.drive_distance(-26);
+chassis.drive_distance(-18);
 chassis.turn_to_angle(215);
-chassis.drive_distance(30);
+chassis.drive_distance(14);
 grab_stack();
+vex::task colorsorts2 = vex::task(color_sort);
 intake_block_low_box();
-//vex:: task color_sort= task(color_sort);
-chassis.drive_distance(2);
+chassis.drive_distance(15);
 chassis.drive_stop(hold);
+wait(1, sec);
+grabber_up();
+wait(0.5, sec);
+chassis.turn_to_angle(230);
+chassis.drive_distance(16);
+colorsorts2.stop();
 intake_stop();
-//color_sort.stop();
 //picks up stack of 9
-
+score_low_from_low_box();
+wait(4, seconds);
+//scores blue in low
+intake_stop();
+chassis.drive_distance(-5);
+chassis.turn_to_angle(-80);
+chassis.drive_distance(-50);
+//robot is in park zone
 }
-
-
-
 
 //ORIGINAL SKILLS PATH
 

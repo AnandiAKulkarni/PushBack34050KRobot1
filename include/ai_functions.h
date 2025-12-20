@@ -9,7 +9,7 @@
 /*    Description:  Header for AI robot movement functions                    */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
-
+#pragma once
 #include <vex.h>
 #include <robot-config.h>
 
@@ -32,6 +32,10 @@ DETECTION_OBJECT findTarget(OBJECT type);
 // Drives to the closest specified object
 void goToObject(OBJECT type);
 
+<<<<<<< HEAD
 double distFromStack();
 
 void goToGoal();
+=======
+void goToGoal();
+>>>>>>> f772af7db32a31247f1489453953240e4d245113

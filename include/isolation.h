@@ -1,1 +1,3 @@
-void auton_1();
+void isolation_red();
+void isolation_red_distance_test();
+void grab_stack_test();
