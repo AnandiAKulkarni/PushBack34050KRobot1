@@ -203,36 +203,17 @@ void go_to_pos(float x, float y, float heading){
   chassis.turn_to_angle(heading);
 }
 
-<<<<<<< HEAD
 //auto intakes, make sure to not change intake during this
 int color_sort(){
   while(true){
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
     Intake.spin(forward,100,percent);
-=======
-int color_sort(){
-  while(true){
-  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
-    Intake.spin(forward,80,percent);
->>>>>>> f772af7db32a31247f1489453953240e4d245113
     LowBox.spin(forward,100,percent);
     BackRoller.spin(forward);
     FrontRoller.spin(forward);
     HighBox.spin(forward);
-<<<<<<< HEAD
     wait(0.2,sec);
 
-=======
-    //wait(0.5,sec);
-
-  }
-  else {
-    Intake.spin(forward,100,percent);
-    LowBox.stop(coast);
-    BackRoller.spin(forward);
-    FrontRoller.spin(forward);
-    HighBox.spin(forward);
->>>>>>> f772af7db32a31247f1489453953240e4d245113
   }
   else {
     Intake.spin(forward,100,percent);

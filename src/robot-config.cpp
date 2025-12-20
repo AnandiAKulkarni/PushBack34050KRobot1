@@ -39,7 +39,6 @@ motor grabber = motor(PORT4, ratio18_1, false);
 optical VisionSensor = optical(PORT2);
 // //GPS
 gps GPSSensor = gps(PORT21,0.00, 0.00, mm, 180.00);
-gps GPS1 = gps(PORT1, 0.00, -190.00, mm, 180);
 
 void vexcodeInit( void ) {
   // nothing to initialize

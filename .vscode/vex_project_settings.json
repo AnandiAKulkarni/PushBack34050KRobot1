@@ -1,12 +1,7 @@
 {
 	"project": {
-<<<<<<< HEAD
-		"name": "Skills",
-		"slot": 1,
-=======
 		"name": "AICode",
 		"slot": 3,
->>>>>>> f772af7db32a31247f1489453953240e4d245113
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",
 		"creationDate": "Sat, 28 Jun 2025 03:44:11 GMT",
