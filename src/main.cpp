@@ -1,7 +1,25 @@
-#include "vex.h"
+/*----------------------------------------------------------------------------*/
+/*                                                                            */
+/*    Module:       main.cpp                                                  */
+/*    Author:       james                                                     */
+/*    Created:      Mon Aug 31 2020                                           */
+/*    Description:  V5 project                                                */
+/*                                                                            */
+/*----------------------------------------------------------------------------*/
+
+// ---- START VEXCODE CONFIGURED DEVICES ----
+// ---- END VEXCODE CONFIGURED DEVICES ----
+#include "ai_functions.h"
 
 using namespace vex;
+
+// A global instance of competition
 competition Competition;
+
+// create instance of jetson class to receive location and other
+// data from the Jetson nano
+//
+ai::jetson  jetson_comms;
 
 /*---------------------------------------------------------------------------*/
 /*                             VEXcode Config                                */
@@ -105,18 +123,127 @@ PORT3,     -PORT4,
 
 );
 
-int current_auton_selection = 0;
-bool auto_started = false;
 
-/**
- * Function before autonomous. It prints the current auton number on the screen
- * and tapping the screen cycles the selected auton by 1. Add anything else you
- * may need, like resetting pneumatic components. You can rename these autons to
- * be more descriptive, if you like.
- */
+/*----------------------------------------------------------------------------*/
+// Create a robot_link on PORT1 using the unique name robot_32456_1
+// The unique name should probably incorporate the team number
+// and be at least 12 characters so as to generate a good hash
+//
+// The Demo is symetrical, we send the same data and display the same status on both
+// manager and worker robots
+// Comment out the following definition to build for the worker robot
+#define  MANAGER_ROBOT    1
 
-void pre_auton() {
-  // Initializing Robot Configuration. DO NOT REMOVE!
+#if defined(MANAGER_ROBOT)
+#pragma message("building for the manager")
+ai::robot_link       link( PORT15, "robot_32456_1", linkType::manager );
+#else
+#pragma message("building for the worker")
+ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
+#endif
+
+/*---------------------------------------------------------------------------*/
+/*                                                                           */
+/*                          Auto_Isolation Task                              */
+/*                                                                           */
+/*  This task is used to control your robot during the autonomous isolation  */
+/*  phase of a VEX AI Competition.                                           */
+/*                                                                           */
+/*  You must modify the code to add your own robot specific commands here.   */
+/*---------------------------------------------------------------------------*/
+
+void auto_Isolation(void) {
+  chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
+  vex::task colorSort = vex::task(color_sort);
+  pick_up_stack();
+  chassis.drive_distance(10);
+  wait(1,sec);
+  chassis.drive_stop(hold);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
+  
+  // // Calibrate GPS Sensor
+  // GPSSensor.calibrate();
+  // // Optional wait to allow for calibration
+  // waitUntil(!(GPSSensor.isCalibrating()));
+
+  // goToObject(OBJECT::BallBlue);
+  // intake_block_low_box();
+  // goToGoal();
+  // chassis.drive_distance(50);
+  // intake_block_low_box();
+  // // Back off from the goal
+  // chassis.drive_distance(30);
+
+}
+
+
+/*---------------------------------------------------------------------------*/
+/*                                                                           */
+/*                        Auto_Interaction Task                              */
+/*                                                                           */
+/*  This task is used to control your robot during the autonomous interaction*/
+/*  phase of a VEX AI Competition.                                           */
+/*                                                                           */
+/*  You must modify the code to add your own robot specific commands here.   */
+/*---------------------------------------------------------------------------*/
+
+
+void auto_Interaction(void) {
+  // Add functions for interaction phase
+}
+
+
+/*---------------------------------------------------------------------------*/
+/*                                                                           */
+/*                          AutonomousMain Task                              */
+/*                                                                           */
+/*  This task is used to control your robot during the autonomous phase of   */
+/*  a VEX Competition.                                                       */
+/*                                                                           */
+/*---------------------------------------------------------------------------*/
+
+bool firstAutoFlag = true;
+
+void autonomousMain(void) {
+  // ..........................................................................
+  // The first time we enter this function we will launch our Isolation routine
+  // When the field goes disabled after the isolation period this task will die
+  // When the field goes enabled for the second time this task will start again
+  // and we will enter the interaction period. 
+  // ..........................................................................
+
+  if(firstAutoFlag)
+    auto_Isolation();
+  else 
+    auto_Interaction();
+
+  firstAutoFlag = false;
+}
+
+int main() {
+
+  // local storage for latest data from the Jetson Nano
+  static AI_RECORD local_map;
+
+  // Run at about 15Hz
+  int32_t loop_time = 33;
+
+  // start the status update display
+  //thread t1(dashboardTask);
+
+  // Set up callbacks for autonomous and driver control periods.
+  Competition.autonomous(autonomousMain);
+
+  // print through the controller to the terminal (vexos 1.0.12 is needed)
+  // As USB is tied up with Jetson communications we cannot use
+  // printf for debug.  If the controller is connected
+  // then this can be used as a direct connection to USB on the controller
+  // when using VEXcode.
+  //
+  //FILE *fp = fopen("/dev/serial2","wb");
+  this_thread::sleep_for(loop_time);
+
   vexcodeInit();
   default_constants();
   Intake.setVelocity(90, percent);
@@ -125,140 +252,24 @@ void pre_auton() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  grabber_up();
+  chassis.set_coordinates(GPSSensor.xPosition(inches), GPSSensor.yPosition(inches), GPSSensor.heading());
 
-  while(!auto_started){
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5, 20, "JAR Template v1.2.0");
-    Brain.Screen.printAt(5, 40, "Battery Percentage:");
-    Brain.Screen.printAt(5, 60, "%d", Brain.Battery.capacity());
-    Brain.Screen.printAt(5, 80, "Chassis Heading Reading:");
-    Brain.Screen.printAt(5, 100, "%f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5, 120, "Selected Auton:");
-    switch(current_auton_selection){
-      case 0:
-        Brain.Screen.printAt(5, 140, "Auton 1");
-        break;
-      case 1:
-        Brain.Screen.printAt(5, 140, "Auton 2");
-        break;
-      case 2:
-        Brain.Screen.printAt(5, 140, "Auton 3");
-        break;
-      case 3:
-        Brain.Screen.printAt(5, 140, "Auton 4");
-        break;
-      case 4:
-        Brain.Screen.printAt(5, 140, "Auton 5");
-        break;
-      case 5:
-        Brain.Screen.printAt(5, 140, "Auton 6");
-        break;
-      case 6:
-        Brain.Screen.printAt(5, 140, "Auton 7");
-        break;
-      case 7:
-        Brain.Screen.printAt(5, 140, "Auton 8");
-        break;
-    }
-    if(Brain.Screen.pressing()){
-      while(Brain.Screen.pressing()) {}
-      current_auton_selection ++;
-    } else if (current_auton_selection == 8){
-      current_auton_selection = 0;
-    }
-    task::sleep(10);
+  while(1) {
+      // get last map data
+      //jetson_comms.get_data( &local_map );
+      Brain.Screen.clearScreen();
+      Brain.Screen.print(distFromStack());
+      wait(1,sec);
+      // set our location to be sent to partner robot
+      link.set_remote_location( local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
+
+      //fprintf(fp, "%.2f %.2f %.2f\n", local_map.pos.x, local_map.pos.y, local_map.pos.az);
+
+      // request new data    
+      // NOTE: This request should only happen in a single task.    
+      jetson_comms.request_map();
+
+      // Allow other tasks to run
+      this_thread::sleep_for(loop_time);
   }
 }
-
-/**
- * Auton function, which runs the selected auton. Case 0 is the default,
- * and will run in the brain screen goes untouched during preauton. Replace
- * drive_test(), for example, with your own auton function you created in
- * autons.cpp and declared in autons.h.
- */
-
-void autonomous(void) {
-  auto_started = true;
-  chassis.drive_distance(72);
-  // chassis.turn_to_angle(180);
-}
-
-
-
-/*---------------------------------------------------------------------------*/
-/*                                                                           */
-/*                              User Control Task                            */
-/*                                                                           */
-/*  This task is used to control your robot during the user control phase of */
-/*  a VEX Competition.                                                       */
-/*                                                                           */
-/*  You must modify the code to add your own robot specific commands here.   */
-/*---------------------------------------------------------------------------*/
-
-void usercontrol(void) {
-  // User control code here, inside the loop
-  Intake.setVelocity(90, percent);
-  BackRoller.setVelocity(90, percent);
-  FrontRoller.setVelocity(90, percent);
-  LowBox.setVelocity(90, percent);
-  HighBox.setVelocity(90, percent);
-  LoaderRoller.setVelocity(90, percent);
-  while (1) {
-    // This is the main execution loop for the user control program.
-    // Each time through the loop your program should update motor + servo
-    // values based on feedback from the joysticks.
-
-    // ........................................................................
-    Controller.ButtonL1.pressed(intake_block_low_box);
-    Controller.ButtonL1.released(intake_stop);
-    Controller.ButtonL2.pressed(intake_block_high_box);
-    Controller.ButtonL2.released(intake_stop);
-    Controller.ButtonR1.pressed(score_low_from_low_box);
-    Controller.ButtonR1.released(intake_stop);
-    Controller.ButtonR2.pressed(score_low_from_high_box);
-    Controller.ButtonR2.released(intake_stop);
-    Controller.ButtonUp.pressed(score_mid_from_low_box);
-    Controller.ButtonUp.released(intake_stop);
-    Controller.ButtonDown.pressed(score_mid_from_high_box);
-    Controller.ButtonDown.released(intake_stop);
-    Controller.ButtonLeft.pressed(score_high_from_low_box);
-    Controller.ButtonLeft.released(intake_stop);
-    Controller.ButtonRight.pressed(score_high_from_high_box);
-    Controller.ButtonRight.released(intake_stop);
-    Controller.ButtonA.pressed(score_loader_from_low_box);
-    Controller.ButtonA.released(intake_stop);
-    Controller.ButtonB.pressed(score_loader_from_high_box);
-    Controller.ButtonB.released(intake_stop);
-    Controller.ButtonX.pressed(grab_stack);
-    Controller.ButtonY.pressed(grabber_up);
-    //color_sort();
-    // ........................................................................
-
-    //Replace this line with chassis.control_tank(); for tank drive 
-    //or chassis.control_holonomic(); for holo drive.
-    chassis.control_tank();
-
-    wait(20, msec); // Sleep the task for a short amount of time to
-                    // prevent wasted resources.
-  }
-}
-
-//
-// Main will set up the competition functions and callbacks.
-//
-int main() {
-  // Set up callbacks for autonomous and driver control periods.
-  Competition.autonomous(autonomous);
-  Competition.drivercontrol(usercontrol);
-
-  // Run the pre-autonomous function.
-  pre_auton();
-
-  // Prevent main from exiting with an infinite loop.
-  while (true) {
-    wait(100, msec);
-  }
-}
-
-//testing

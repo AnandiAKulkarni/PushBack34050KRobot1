@@ -8,6 +8,7 @@ extern const float skills_drive_settle_time = 150;
 
 void step_1(){
   //first stack, 9 blocks
+  vex::task colorSort = vex::task(color_sort);
   grabber_up();
   chassis.drive_distance(-25); //leaves park zone
   chassis.turn_to_angle(90);
@@ -16,9 +17,7 @@ void step_1(){
   chassis.drive_distance(10);
   wait(1,sec);
   chassis.drive_stop(hold);
-  intake_stop();
   //grabber_up();
-  //color_sort.stop();
   
   // //third stack, 9 blocks
   // chassis.drive_distance(-8);
@@ -43,9 +42,8 @@ void step_1(){
   chassis.turn_to_angle(-45);
   chassis.drive_distance(35);
   grabber_up();
-  intake_stop();
   //chassis.turn_to_angle(-135);
-
+  colorSort.stop();
   // //fourth stack, 3 blocks
   // chassis.drive_distance(12);
   // chassis.drive_distance(16,-45,6,6);

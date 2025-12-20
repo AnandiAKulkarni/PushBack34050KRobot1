@@ -111,6 +111,32 @@ void goToObject(OBJECT type){
     moveToPosition(target.mapLocation.x*100, target.mapLocation.y*100);
 }
 
+double distFromStack() {  
+    static AI_RECORD local_map;
+    jetson_comms.get_data(&local_map);
+    DETECTION_OBJECT nearestHighBlock = local_map.detections[0];
+    for(int i = 0; i < local_map.detectionCount; i++) {
+        int counter = 0;
+        double currentX = local_map.detections[i].mapLocation.x;
+        double currentY = local_map.detections[i].mapLocation.y;
+        for(int j = 0; j < local_map.detectionCount; j++) {
+            if(currentX >= local_map.detections[j].mapLocation.x-0.05 && currentX <= local_map.detections[j].mapLocation.x+0.05 &&
+                currentY >= local_map.detections[j].mapLocation.y-0.05 && currentY <= local_map.detections[j].mapLocation.y+0.05 && j != i){
+                counter++;
+                if(local_map.detections[j].mapLocation.z > nearestHighBlock.mapLocation.z && local_map.detections[j].depth < nearestHighBlock.depth){
+                    nearestHighBlock = local_map.detections[j];
+                }
+                if(counter >= 2){
+                   return nearestHighBlock.depth;
+                }
+            }
+        }
+
+    }
+   return -1;
+}
+
+
 void goToGoal() {
     int closestGoalX = 0;
     int closestGoalY = 0;

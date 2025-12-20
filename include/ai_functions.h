@@ -32,4 +32,6 @@ DETECTION_OBJECT findTarget(OBJECT type);
 // Drives to the closest specified object
 void goToObject(OBJECT type);
 
+double distFromStack();
+
 void goToGoal();
