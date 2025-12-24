@@ -8,12 +8,13 @@ extern const float skills_drive_settle_time = 150;
 
 void step_1(){
   //first stack, 9 blocks
-  vex::task colorSort = vex::task(color_sort);
+  //vex::task colorSort = vex::task(color_sort);
   grabber_up();
   chassis.drive_distance(-27); //leaves park zone
   chassis.turn_to_angle(90);
-  chassis.drive_distance(22,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(23,chassis.get_absolute_heading(),6,6);
   vex::task colorsorts1 = vex::task(color_sort);
+  colorsorts1.resume();
   pick_up_stack();
   chassis.drive_distance(15);
   chassis.drive_distance(-1);
@@ -38,8 +39,13 @@ void step_1(){
   chassis.turn_to_angle(0);
   chassis.drive_distance(24,chassis.get_absolute_heading(),10,10);
   grabber_up();
-  //chassis.turn_to_angle(-135);
-  colorSort.stop();
+  colorsorts1.stop();
+  chassis.drive_distance(16.5,chassis.get_absolute_heading(),6,6);
+  grab_stack();
+  colorsorts1.resume();
+  chassis.drive_distance(6);
+  chassis.turn_to_angle(-30);
+  chassis.drive_distance(34);
   // //fourth stack, 3 blocks
   // chassis.drive_distance(12);
   // chassis.drive_distance(16,-45,6,6);
@@ -49,6 +55,7 @@ void step_1(){
   // //chassis.drive_distance(-3);
   // grabber_up();
   chassis.turn_to_angle(90);
+  colorsorts1.stop();
   score_high_from_low_box(); //scores blue balls
   chassis.drive_distance(12);
   //scores in high
@@ -59,7 +66,7 @@ void step_2(){
 grabber_up();
 chassis.drive_distance(-10);
 chassis.turn_to_angle(0);
-chassis.drive_distance(14);
+chassis.drive_distance(15);
 chassis.turn_to_angle(90);
 chassis.drive_distance(85, chassis.get_absolute_heading(),9,9);
 //robot is across the field
@@ -78,7 +85,7 @@ chassis.turn_to_angle(215);
 chassis.drive_distance(14);
 grab_stack();
 vex::task colorsorts2 = vex::task(color_sort);
-intake_block_low_box();
+colorsorts2.resume();
 chassis.drive_distance(15);
 chassis.drive_stop(hold);
 wait(1, sec);
@@ -87,7 +94,6 @@ wait(0.5, sec);
 chassis.turn_to_angle(230);
 chassis.drive_distance(16);
 colorsorts2.stop();
-intake_stop();
 //picks up stack of 9
 score_low_from_low_box();
 wait(4, seconds);
