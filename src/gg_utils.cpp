@@ -1,5 +1,10 @@
 #include "vex.h"
 #include "ai_functions.h"
+const float MAP_LOADER_Y_ABS = 48;
+const float MAP_HG_Y_ABS = 48;
+const float MAP_LOADER_x_ABS = 55;
+const float MAP_HG_X_ABS = 36;
+
 
 /**
  * Sets constants to be more effective for odom movements.
@@ -124,55 +129,55 @@ void park_in_red(){
 
 void park_in_blue(){
   odom_constants();
-  go_to_pos(40,0,270);
+  go_to_pos(40,0,90);
   chassis.drive_distance(-30);
 }
 
 void go_to_BL_loader(){
   odom_constants();
-  go_to_pos(55,-48,90);
+  go_to_pos(MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS,90);
   chassis.drive_distance(4.5);
 }
 
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-55,48,270);
+  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS,270);
   chassis.drive_distance(4.5);
 }
 
 void go_to_RL_loader(){
   odom_constants();
-  go_to_pos(-55, 48, 270);
+  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS,270);
   chassis.drive_distance(4.5);
 }
 
 void go_to_BR_loader(){
   odom_constants();
-  go_to_pos(55,48,90);
+  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS,90);
   chassis.drive_distance(4.5);
 }
 
 void go_to_BR_high_goal(){
   odom_constants();
-  go_to_pos(36,48,270);
+  go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
   chassis.drive_distance(2);
 }
 
 void go_to_BL_high_goal(){
   odom_constants();
-  go_to_pos(36,-48,270);
+  go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
   chassis.drive_distance(2);
 }
 
 void go_to_RR_high_goal(){
   odom_constants();
-  go_to_pos(-36,-48,90);
+  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
   chassis.drive_distance(2);
 }
 
 void go_to_RL_high_goal(){
   odom_constants();
-  go_to_pos(-36,48,90);
+  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
   chassis.drive_distance(2);
 }
 

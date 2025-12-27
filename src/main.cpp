@@ -149,9 +149,9 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  grabber_up();
- chassis.set_coordinates(24,24,0);
- go_to_BR_high_goal();
+ grabber_up();
+ chassis.set_coordinates(36,-24,0);
+ go_to_BL_loader();
 }
 
 
@@ -184,8 +184,6 @@ void auto_Interaction(void) {
 bool firstAutoFlag = true;
 
 void autonomousMain(void) {
-  step_1();
-  step_2();
   // ..........................................................................
   // The first time we enter this function we will launch our Isolation routine
   // When the field goes disabled after the isolation period this task will die
