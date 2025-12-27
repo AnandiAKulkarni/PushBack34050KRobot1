@@ -1,5 +1,4 @@
-/*----------------------------------------------------------------------------*/
-/*                                                                            */
+/*----------------------------------------------------------------------------*//*                                                                            */
 /*    Module:       main.cpp                                                  */
 /*    Author:       james                                                     */
 /*    Created:      Mon Aug 31 2020                                           */
@@ -150,29 +149,9 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  // grabber_up();
-  // chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
-  vex::task colorSort = vex::task(color_sort);
-  // pick_up_stack();
-  // chassis.drive_distance(10);
-  // wait(1,sec);
-  // chassis.drive_stop(hold);
-  // chassis.turn_to_angle(-90);
-  // chassis.drive_distance(24,chassis.get_absolute_heading(),6,6);
-  
-  // // Calibrate GPS Sensor
-  // GPSSensor.calibrate();
-  // // Optional wait to allow for calibration
-  // waitUntil(!(GPSSensor.isCalibrating()));
-
-  // goToObject(OBJECT::BallBlue);
-  // intake_block_low_box();
-  // goToGoal();
-  // chassis.drive_distance(50);
-  // intake_block_low_box();
-  // // Back off from the goal
-  // chassis.drive_distance(30);
-
+  grabber_up();
+ chassis.set_coordinates(24,24,0);
+ go_to_BR_high_goal();
 }
 
 
@@ -188,6 +167,7 @@ void auto_Isolation(void) {
 
 
 void auto_Interaction(void) {
+  //chassis.set_coordinates(GPS.xPosition(), GPS.yPosition(), GPS.heading());
   // Add functions for interaction phase
 }
 
@@ -250,14 +230,10 @@ int main() {
   LowBox.setVelocity(90, percent);
   HighBox.setVelocity(90, percent);
   LoaderRoller.setVelocity(90, percent);
-  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
 
   while(1) {
       // get last map data
       //jetson_comms.get_data( &local_map );
-      Brain.Screen.clearScreen();
-      Brain.Screen.print(distFromStack());
-      wait(1,sec);
       // set our location to be sent to partner robot
       link.set_remote_location( local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
 

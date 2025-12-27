@@ -40,3 +40,4 @@ void go_to_pos(float x, float y, float heading);
 void grab_stack();
 void grabber_up();
 void pick_up_stack();
+void grabber_test();

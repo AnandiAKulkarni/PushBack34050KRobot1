@@ -117,84 +117,98 @@ void eject(){
 //Go to location functions 
 
 void park_in_red(){
-
+  odom_constants();
+  go_to_pos(-40,0,90);
+  chassis.drive_distance(-30);
 }
 
 void park_in_blue(){
-
+  odom_constants();
+  go_to_pos(40,0,270);
+  chassis.drive_distance(-30);
 }
 
 void go_to_BL_loader(){
-  moveToPosition(1710, -1200, 90);
+  odom_constants();
+  go_to_pos(55,-48,90);
+  chassis.drive_distance(4.5);
 }
 
 void go_to_RR_loader(){
-  moveToPosition(-1710, -1200, 270);
+  odom_constants();
+  go_to_pos(-55,48,270);
+  chassis.drive_distance(4.5);
 }
 
 void go_to_RL_loader(){
-  moveToPosition(-1710, 1200, 270);
+  odom_constants();
+  go_to_pos(-55, 48, 270);
+  chassis.drive_distance(4.5);
 }
 
 void go_to_BR_loader(){
-  moveToPosition(1710, 1200, 90);
+  odom_constants();
+  go_to_pos(55,48,90);
+  chassis.drive_distance(4.5);
 }
 
 void go_to_BR_high_goal(){
-  chassis.turn_to_point(650, 1200);
-  chassis.drive_to_point(650, 1200);
-  goToGoal();
+  odom_constants();
+  go_to_pos(36,48,270);
+  chassis.drive_distance(2);
 }
 
 void go_to_BL_high_goal(){
-  chassis.turn_to_point(650, -1200);
-  chassis.drive_to_point(650,-1200);
-  goToGoal();
+  odom_constants();
+  go_to_pos(36,-48,270);
+  chassis.drive_distance(2);
 }
 
 void go_to_RR_high_goal(){
-  chassis.turn_to_point(650, 1200);
-  chassis.drive_to_point(650,1200);
-  goToGoal();
+  odom_constants();
+  go_to_pos(-36,-48,90);
+  chassis.drive_distance(2);
 }
 
 void go_to_RL_high_goal(){
-  chassis.turn_to_point(-650, 1200);
-  chassis.drive_to_point(-650,1200);
-  goToGoal();
+  odom_constants();
+  go_to_pos(-36,48,90);
+  chassis.drive_distance(2);
 }
+
 void go_to_red_mid_goal(){
   odom_constants();
-//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  // chassis.turn_to_point(24, 24);
-  chassis.drive_to_point(-18,-24);
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(14); 
-  goToGoal();
+  go_to_pos(-24,24,135);
+  chassis.drive_distance(13);
 }
 
 void go_to_blue_mid_goal(){
   odom_constants();
-//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  chassis.drive_to_point(18,24);
-  chassis.turn_to_angle(225);
-  chassis.drive_distance(14);
+  go_to_pos(24,-24,315);
+  chassis.drive_distance(13);
 }
 
 void go_to_red_low_goal(){
   odom_constants();
-//chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  chassis.drive_to_point(-24, 24);//values to tune for kalman
-  chassis.turn_to_angle(135); //+180 GPS Heading
-  chassis.drive_distance(12); //tested one
+  go_to_pos(-24,-24,45);
+  chassis.drive_distance(13); //tested
   
 }
+
 void go_to_blue_low_goal(){
   odom_constants();
-// chassis.set_coordinates(chassis.get_X_position(), chassis.get_Y_position(), chassis.get_absolute_heading());
-  chassis.drive_to_point(24,-24);//values to tune for kalman
-  chassis.turn_to_angle(315);//+180 GPS Heading
-  chassis.drive_distance(12); //tested
+  go_to_pos(24,24,225);
+  chassis.drive_distance(13);
+}
+
+void grabber_test(){
+  grabber_up();
+  chassis.drive_distance(16);
+  chassis.drive_distance(4,chassis.get_absolute_heading(),4,4);
+  grab_stack();
+  chassis.drive_distance(10);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(10);
 }
 
 void go_to_pos(float x, float y, float heading){

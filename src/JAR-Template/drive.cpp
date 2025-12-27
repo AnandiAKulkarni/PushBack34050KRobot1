@@ -515,13 +515,13 @@ void Drive::drive_to_point(float X_position, float Y_position, float drive_min_v
 float Drive::get_kalman_x_pos(){
   float gps_x = GPS.xPosition(inches);
   float odom_x = sin(chassis.startHeading)*get_Y_position() + cos(chassis.startHeading)*get_X_position();  // your existing odometry estimate
-  return 0.2*gps_x + (0.8)* odom_x;//tune decimals 
+  return 0*gps_x + (1)* odom_x;//tune decimals 
 }
 
 float Drive::get_kalman_y_pos(){
   float gps_y = GPS.yPosition(inches);
   float odom_y = cos(chassis.startHeading)*get_Y_position() + sin(chassis.startHeading)*get_X_position();  // your existing odometry estimate
-  return 0.2*gps_y + (0.8)* odom_y; // tune decimals
+  return 0*gps_y + (1)* odom_y; // tune decimals
 }
 
 float Drive::get_kalman_heading(){
