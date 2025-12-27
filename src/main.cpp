@@ -184,6 +184,8 @@ void auto_Interaction(void) {
 bool firstAutoFlag = true;
 
 void autonomousMain(void) {
+  step_1();
+  step_2();
   // ..........................................................................
   // The first time we enter this function we will launch our Isolation routine
   // When the field goes disabled after the isolation period this task will die
