@@ -41,3 +41,5 @@ void grab_stack();
 void grabber_up();
 void pick_up_stack();
 void grabber_test();
+void set_robot_dist_pos();
+void odom_constants();

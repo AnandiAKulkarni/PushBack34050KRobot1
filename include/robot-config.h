@@ -25,12 +25,8 @@ extern aivision AISensor;
 extern gps GPS;
 extern optical VisionSensor;
 
-
-//To set up a motor called LeftFront here, you'd use
-//extern motor LeftFront;
-
-//Add your devices below, and don't forget to do the same in robot-config.cpp:
-
-
+extern distance FrontDistance;
+extern distance LeftDistance;
+extern distance RightDistance;
 
 void  vexcodeInit( void );

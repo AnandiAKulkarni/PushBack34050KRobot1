@@ -4,43 +4,41 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
+void go_to_stack_1() {
+  odom_constants();
+  go_to_pos(33,33,225);
+  chassis.drive_distance(1.5,chassis.get_absolute_heading(),3,6);
+}
+
+void go_to_stack_2() {
+  odom_constants();
+  go_to_pos(33,-33,315);
+  chassis.drive_distance(1.5,chassis.get_absolute_heading(),3,6);
+}
+
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
   //first stack, 9 blocks
   //vex::task colorSort = vex::task(color_sort);
+  // chassis.set_heading(180);
   grabber_up();
-  chassis.drive_distance(-27); //leaves park zone
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(23,chassis.get_absolute_heading(),6,6);
+  // chassis.drive_distance(-27); //leaves park zone
+  // chassis.turn_to_angle(180);
+  // //chassis.set_coordinates(); //put in correct coordinates here
+  // set_robot_dist_pos();
+  chassis.set_coordinates(48,48,180);
+  go_to_stack_1();
   vex::task colorsorts1 = vex::task(color_sort);
-  colorsorts1.resume();
   pick_up_stack();
   chassis.drive_distance(15);
   chassis.drive_distance(-1);
-  wait(1,sec);
-  chassis.drive_stop(hold);
-  //grabber_up();
-  
-  // //third stack, 9 blocks
-  // chassis.drive_distance(-8);
-  // chassis.turn_to_angle(0);
-  // chassis.drive_distance();
-  // chassis.turn_to_angle(90);
-  // chassis.drive_distance(18);
-  // pick_up_stack();
-  // chassis.drive_distance(12);
-  // //vex:: task color_sort= task(color_sort);
-  // wait(2,sec);
-  // chassis.turn_to_angle(0);
-  // //color_sort.stop();
-  
   //second stack, 9 blocks
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(24,chassis.get_absolute_heading(),10,10);
+  chassis.turn_to_angle(140);
+  chassis.drive_distance(20);
   grabber_up();
   colorsorts1.stop();
-  chassis.drive_distance(16.5,chassis.get_absolute_heading(),6,6);
+  go_to_stack_2();
   grab_stack();
   colorsorts1.resume();
   chassis.drive_distance(6);
