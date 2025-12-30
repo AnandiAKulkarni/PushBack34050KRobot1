@@ -6,56 +6,43 @@ extern const float skills_drive_settle_time = 150;
 
 void go_to_stack_1() {
   odom_constants();
-  go_to_pos(33,33,225);
-  chassis.drive_distance(1.5,chassis.get_absolute_heading(),3,6);
+  go_to_pos(36,36,225);
+  chassis.drive_distance(5,chassis.get_absolute_heading(),3,6);
 }
 
 void go_to_stack_2() {
   odom_constants();
-  go_to_pos(33,-33,315);
-  chassis.drive_distance(1.5,chassis.get_absolute_heading(),3,6);
+  go_to_pos(36,-36,315);
+  chassis.drive_distance(5,chassis.get_absolute_heading(),3,6);
 }
 
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
-  //first stack, 9 blocks
-  //vex::task colorSort = vex::task(color_sort);
-  // chassis.set_heading(180);
-  grabber_up();
   // chassis.drive_distance(-27); //leaves park zone
   // chassis.turn_to_angle(180);
   // //chassis.set_coordinates(); //put in correct coordinates here
   // set_robot_dist_pos();
+  grabber_up();
   chassis.set_coordinates(48,48,180);
   go_to_stack_1();
   vex::task colorsorts1 = vex::task(color_sort);
   pick_up_stack();
-  chassis.drive_distance(15);
+  chassis.drive_distance(10);
   chassis.drive_distance(-1);
   //second stack, 9 blocks
-  chassis.turn_to_angle(140);
-  chassis.drive_distance(20);
+  chassis.turn_to_angle(150,6);
+  chassis.drive_distance(50);
   grabber_up();
-  colorsorts1.stop();
   go_to_stack_2();
   grab_stack();
-  colorsorts1.resume();
   chassis.drive_distance(6);
-  chassis.turn_to_angle(-30);
+  chassis.turn_to_angle(-30,6);
   chassis.drive_distance(34);
-  // //fourth stack, 3 blocks
-  // chassis.drive_distance(12);
-  // chassis.drive_distance(16,-45,6,6);
-  // pick_up_stack();
-  // chassis.drive_distance(8);
-  // wait(1,sec);
-  // //chassis.drive_distance(-3);
-  // grabber_up();
   chassis.turn_to_angle(90);
-  colorsorts1.stop();
-  score_high_from_low_box(); //scores blue balls
+  //score_high_from_low_box(); //scores blue balls
   chassis.drive_distance(12);
+  colorsorts1.stop();
   //scores in high
 }
 

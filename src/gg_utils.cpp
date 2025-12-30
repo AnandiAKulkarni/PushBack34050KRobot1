@@ -27,7 +27,7 @@ void odom_constants(){
 
 void grab_stack(){ //grabber goes down
   grabber.spin(forward,90,percent);
-  wait(.8,sec);
+  chassis.drive_distance(5,chassis.get_absolute_heading(), 2.5, 2.5);
   grabber.spin(forward,20,percent);
 }
 void grabber_up(){
