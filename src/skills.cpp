@@ -19,12 +19,13 @@ void go_to_stack_2() {
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
-  // chassis.drive_distance(-27); //leaves park zone
-  // chassis.turn_to_angle(180);
-  // //chassis.set_coordinates(); //put in correct coordinates here
-  // set_robot_dist_pos();
   grabber_up();
-  chassis.set_coordinates(48,48,180);
+  chassis.set_heading(90);
+  chassis.drive_distance(-24);
+  chassis.turn_to_angle(90);
+  chassis.set_coordinates(42,0,chassis.get_absolute_heading());
+  set_robot_dist_pos();
+  wait(0.1,seconds);
   go_to_stack_1();
   vex::task colorsorts1 = vex::task(color_sort);
   pick_up_stack();
@@ -36,18 +37,13 @@ void step_1(){
   grabber_up();
   go_to_stack_2();
   grab_stack();
-  chassis.drive_distance(6);
-  chassis.turn_to_angle(-30,6);
-  chassis.drive_distance(34);
-  chassis.turn_to_angle(90);
-  //score_high_from_low_box(); //scores blue balls
-  chassis.drive_distance(12);
-  colorsorts1.stop();
-  //scores in high
+  chassis.drive_distance(10);
 }
 
 //Robot loads both loaders on the side with the red parkzone
 void step_2(){
+  chassis.drive_distance(-40,chassis.get_absolute_heading(),6,6);
+  
 grabber_up();
 chassis.drive_distance(-10);
 chassis.turn_to_angle(0);
