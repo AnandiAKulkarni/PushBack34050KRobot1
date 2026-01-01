@@ -55,8 +55,8 @@ void step_2(){
   grabber_up();
   colorsorts2a.stop();
   chassis.turn_to_angle(180);
+  score_high_from_low_box_slow(); //slow ver to bring blocks up on the way
   go_to_BL_high_goal();
-  score_high_from_low_box();
   wait(7,sec); //scored in high
   chassis.drive_distance(-6);
   intake_stop();
@@ -79,11 +79,12 @@ void step_2(){
 void step_3(){
   chassis.drive_distance(-10);
   vex::task colorsorts3 = vex::task(color_sort);
-  go_to_stack_3();
+  go_to_stack_3(); //across field
   grab_stack();
   chassis.turn_to_angle(-20,6);
   chassis.drive_distance(60);
   set_robot_dist_pos();
+  grabber_up();
   wait(0.1,seconds);
   go_to_RL_loader();
   colorsorts3.stop();

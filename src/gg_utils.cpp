@@ -80,6 +80,15 @@ void score_high_from_low_box(){
   HighBox.spin(reverse,50,percent);
 }
 
+void score_high_from_low_box_slow(){
+  Intake.spin(forward, 50, percent);//slower version when on the way to goal
+  LowBox.spin(reverse, 50, percent);
+  FrontRoller.spin(forward,  50, percent);
+  LoaderRoller.spin(reverse, 50, percent);
+  BackRoller.spin(forward, 50, percent);
+  HighBox.spin(reverse,45,percent);
+}
+
 void score_loader_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse);
@@ -366,13 +375,13 @@ void set_robot_dist_pos() {
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
-    Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+   // Brain.Screen.clearScreen();
+   // Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+   // Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
     Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
-    Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
-    Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
-    Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
+    //Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
+   // Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
+   // Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
 }

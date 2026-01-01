@@ -13,6 +13,7 @@ void stop_color_sort();
 void score_low_from_low_box();
 void score_mid_from_low_box();
 void score_high_from_low_box();
+void score_high_from_low_box_slow();
 void score_loader_from_low_box();
 void score_low_from_high_box();
 void score_mid_from_high_box();
