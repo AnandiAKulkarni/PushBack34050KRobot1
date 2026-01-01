@@ -55,8 +55,6 @@ void step_2(){
   grabber_up();
   colorsorts2a.stop();
   chassis.turn_to_angle(180);
-  set_robot_dist_pos();
-  wait(0.1, seconds);
   go_to_BL_high_goal();
   score_high_from_low_box();
   wait(7,sec); //scored in high
@@ -69,6 +67,8 @@ void step_2(){
   chassis.drive_distance(12);
   chassis.turn_to_angle(270);
   chassis.drive_distance(75);
+  set_robot_dist_pos();
+  wait(0.1, seconds);
   go_to_RR_loader();
   colorsorts2b.stop();
   score_loader_from_high_box();
@@ -83,6 +83,8 @@ void step_3(){
   grab_stack();
   chassis.turn_to_angle(-20,6);
   chassis.drive_distance(60);
+  set_robot_dist_pos();
+  wait(0.1,seconds);
   go_to_RL_loader();
   colorsorts3.stop();
   score_loader_from_high_box();
@@ -93,7 +95,6 @@ void step_3(){
 }
 
 //ORIGINAL SKILLS PATH
-
 //   chassis.turn_to_angle(0);
 //   chassis.drive_distance(20);
 //   score_loader_from_low_box();
