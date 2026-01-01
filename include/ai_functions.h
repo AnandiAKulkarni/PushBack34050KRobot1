@@ -18,6 +18,13 @@ enum OBJECT {
     BallRed
 };
 
+
+enum STATUS {
+    True,
+    False,
+    Unknown
+};
+
 using namespace vex;
 
 // Calculates the distance to a given target (x, y)
@@ -33,5 +40,7 @@ DETECTION_OBJECT findTarget(OBJECT type);
 void goToObject(OBJECT type);
 
 double distFromStack();
+
+STATUS isFilledLoader();
 
 void goToGoal();

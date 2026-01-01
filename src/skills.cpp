@@ -1,4 +1,5 @@
 #include "vex.h"
+#include "ai_functions.h"
 
 extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
@@ -71,6 +72,9 @@ void step_2(){
   chassis.drive_distance(75);
   set_robot_dist_pos();
   wait(0.1, seconds);
+  // get value for isFilledLoader.
+  // If unknown, check once more
+  // based on the variable go to the correct loader or long goal
   go_to_RR_loader();
   colorsorts2b.stop();
   score_loader_from_high_box();
@@ -95,7 +99,7 @@ void step_3(){
   score_loader_from_high_box();
   wait(5,sec);
   intake_stop();
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-30);
   park_in_red();
 }
 
