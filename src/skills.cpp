@@ -79,12 +79,14 @@ void step_2(){
 }
 
 void step_3(){
+  grabber_up();
+  chassis.set_coordinates(-56,-48, 270); //just for when testing step 3
   chassis.drive_distance(-10);
   vex::task colorsorts3 = vex::task(color_sort);
   go_to_stack_3(); //across field
   grab_stack();
-  chassis.turn_to_angle(-20,6);
-  chassis.drive_distance(60);
+  chassis.turn_to_angle(-10,8);
+  chassis.drive_distance(55);
   set_robot_dist_pos();
   grabber_up();
   wait(0.1,seconds);

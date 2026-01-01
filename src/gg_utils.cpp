@@ -139,13 +139,13 @@ void eject(){
 void park_in_red(){
   odom_constants();
   go_to_pos(-40,0,90);
-  chassis.drive_distance(-30);
+  chassis.drive_distance(-35);
 }
 
 void park_in_blue(){
   odom_constants();
   go_to_pos(40,0,90);
-  chassis.drive_distance(-30);
+  chassis.drive_distance(-35);
 }
 
 void go_to_BL_loader(){

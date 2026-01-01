@@ -149,9 +149,9 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  step_1();
-  step_2();
- // step_3();
+  //step_1();
+  //step_2();
+  step_3();
 
 }
 
