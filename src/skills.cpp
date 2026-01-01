@@ -72,14 +72,19 @@ void step_2(){
   chassis.drive_distance(75);
   set_robot_dist_pos();
   wait(0.1, seconds);
-  // get value for isFilledLoader.
-  // If unknown, check once more
-  // based on the variable go to the correct loader or long goal
-  go_to_RR_loader();
-  colorsorts2b.stop();
-  score_loader_from_high_box();
-  wait(5,sec);
-  intake_stop();
+  STATUS shouldLoadGoal = isFilledLoader();
+  if (shouldLoadGoal == Unknown) { //double check
+   shouldLoadGoal =  isFilledLoader();
+  } 
+  if (shouldLoadGoal == True) { //loader is full, move on
+   // Go to Red left long goal
+  } else { //loader is empty, so fill it
+    go_to_RR_loader();
+    colorsorts2b.stop();
+    score_loader_from_high_box();
+    wait(5,sec);
+    intake_stop();
+  }
 }
 
 void step_3(){
