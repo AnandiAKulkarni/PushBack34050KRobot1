@@ -16,6 +16,12 @@ void go_to_stack_2() {
   chassis.drive_distance(5,chassis.get_absolute_heading(),3,6);
 }
 
+void go_to_stack_3() {
+  odom_constants();
+  go_to_pos(-36,-36,45);
+  chassis.drive_distance(5,chassis.get_absolute_heading(),3,6);
+}
+
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
 
 void step_1(){
@@ -26,8 +32,8 @@ void step_1(){
   chassis.set_coordinates(42,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
   wait(0.1,seconds);
-  go_to_stack_1();
   vex::task colorsorts1 = vex::task(color_sort);
+  go_to_stack_1();
   pick_up_stack();
   chassis.drive_distance(10);
   chassis.drive_distance(-1);
@@ -43,26 +49,47 @@ void step_1(){
 
 //Robot loads both loaders on the side with the red parkzone
 void step_2(){
-  vex::task colorsorts2 = vex::task(color_sort);
-  chassis.drive_distance(-40,chassis.get_absolute_heading(),6,6);
+  vex::task colorsorts2a = vex::task(color_sort);
+  chassis.turn_to_angle(140,5);
+  chassis.drive_distance(32,chassis.get_absolute_heading(),8,8);
   grabber_up();
-  colorsorts2.stop();
+  colorsorts2a.stop();
+  chassis.turn_to_angle(180);
+  set_robot_dist_pos();
+  wait(5, seconds);
   go_to_BL_high_goal();
   score_high_from_low_box();
-  wait(9,sec);
+  wait(7,sec);
   chassis.drive_distance(-6);
   intake_stop();
-  colorsorts2.resume();
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(8);
   set_robot_dist_pos();
   wait(0.1,seconds);
+  vex::task colorsorts2b = vex::task(color_sort);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(12);
   chassis.turn_to_angle(270);
   chassis.drive_distance(75);
   go_to_RR_loader();
-  colorsorts2.stop();
+  colorsorts2b.stop();
   score_loader_from_high_box();
-  wait(6,sec);
+  wait(0.1,sec);
+  intake_stop();
+}
+
+void step_3(){
+  chassis.drive_distance(-10);
+  vex::task colorsorts3 = vex::task(color_sort);
+  go_to_stack_3();
+  grab_stack();
+  chassis.turn_to_angle(-20,6);
+  chassis.drive_distance(60);
+  go_to_RL_loader();
+  colorsorts3.stop();
+  score_loader_from_high_box();
+  wait(5,sec);
+  intake_stop();
+  chassis.drive_distance(-20);
+  park_in_red();
 }
 
 //ORIGINAL SKILLS PATH

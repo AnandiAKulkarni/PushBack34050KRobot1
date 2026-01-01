@@ -67,7 +67,7 @@ motor_group(RightFront, RightBackBottom, RightBackTop),
 PORT5,
 
 //Input your wheel diameter. (4" omnis are actually closer to 4.125"):
-3.2,
+3.22,
 
 //External ratio, must be in decimal, in the format of input teeth/output teeth.
 //If your motor has an 84-tooth gear and your wheel has a 60-tooth gear, this value will be 1.4.
@@ -150,7 +150,8 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 
 void auto_Isolation(void) {
   step_1();
-//  step_2();
+  step_2();
+
 }
 
 
@@ -280,12 +281,6 @@ int main() {
 
   vexcodeInit();
   default_constants();
-  Intake.setVelocity(90, percent);
-  BackRoller.setVelocity(90, percent);
-  FrontRoller.setVelocity(90, percent);
-  LowBox.setVelocity(90, percent);
-  HighBox.setVelocity(90, percent);
-  LoaderRoller.setVelocity(90, percent);
 
   while(1) {
       // get last map data

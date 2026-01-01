@@ -40,9 +40,16 @@ optical VisionSensor = optical(PORT2);
 // //GPS
 gps GPS = gps(PORT11,0.00, -7.00, inches, 180.00);
 distance FrontDistance = distance(PORT1);
-distance LeftDistance = distance(PORT3);
+distance LeftDistance = distance(PORT21);
 distance RightDistance = distance(PORT17);
+inertial InertialSensor = inertial(PORT5);
 
 void vexcodeInit( void ) {
-  // nothing to initialize
+  Intake.setVelocity(90, percent);
+  BackRoller.setVelocity(90, percent);
+  FrontRoller.setVelocity(90, percent);
+  LowBox.setVelocity(90, percent);
+  HighBox.setVelocity(90, percent);
+  LoaderRoller.setVelocity(90, percent);
+  InertialSensor.calibrate();
 }

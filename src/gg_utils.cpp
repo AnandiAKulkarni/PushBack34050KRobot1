@@ -76,6 +76,8 @@ void score_high_from_low_box(){
   LowBox.spin(reverse); 
   FrontRoller.spin(forward);
   LoaderRoller.spin(reverse);
+  BackRoller.spin(forward);
+  HighBox.spin(reverse,50,percent);
 }
 
 void score_loader_from_low_box(){
@@ -139,25 +141,25 @@ void park_in_blue(){
 
 void go_to_BL_loader(){
   odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS,90);
+  go_to_pos(MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS+0.5,90);
   chassis.drive_distance(4.5);
 }
 
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS,270);
+  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS+0.5,270);
   chassis.drive_distance(4.5);
 }
 
 void go_to_RL_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS,270);
+  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-0.5,270);
   chassis.drive_distance(4.5);
 }
 
 void go_to_BR_loader(){
   odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS,90);
+  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
   chassis.drive_distance(4.5);
 }
 
@@ -170,7 +172,7 @@ void go_to_BR_high_goal(){
 void go_to_BL_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
-  chassis.drive_distance(2);
+  chassis.drive_distance(3.5);
 }
 
 void go_to_RR_high_goal(){
@@ -255,7 +257,8 @@ int color_sort(){
 }
   return 0;
 }
-  void pick_up_stack(){
+  
+void pick_up_stack(){
   //intake_block_low_box();
   grab_stack();
   //vex:: task color_sort= task(color_sort);
@@ -357,10 +360,10 @@ void set_robot_dist_pos() {
     // Only update if we got valid readings for that axis
     //if (countX > 0) chassis.odom.X_position = sumX / countX;
     //if (countY > 0) chassis.odom.Y_position = sumY / countY;
-    if(countX > 0 && sumX / countX > chassis.get_X_position()-3 && sumX / countX < chassis.get_X_position()+3) {
+    if(countX > 0 && sumX / countX > chassis.get_X_position()-5 && sumX / countX < chassis.get_X_position()+5) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
-    if(countY > 0 && sumY / countY > chassis.get_Y_position()-3 && sumY / countY < chassis.get_Y_position()+3) {
+    if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
     Brain.Screen.clearScreen();
@@ -369,7 +372,7 @@ void set_robot_dist_pos() {
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
     Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
-    Brain.Screen.printAt(5,120, "count x: %f", countX);
-    Brain.Screen.printAt(5,140, "count y: %f", countY);
-    Brain.Screen.printAt(5,160, "Cardinal: %f", cardinal);
+    Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
 }
