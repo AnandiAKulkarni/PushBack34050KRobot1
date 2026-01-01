@@ -56,10 +56,10 @@ void step_2(){
   colorsorts2a.stop();
   chassis.turn_to_angle(180);
   set_robot_dist_pos();
-  wait(5, seconds);
+  wait(0.1, seconds);
   go_to_BL_high_goal();
   score_high_from_low_box();
-  wait(7,sec);
+  wait(7,sec); //scored in high
   chassis.drive_distance(-6);
   intake_stop();
   set_robot_dist_pos();
@@ -72,7 +72,7 @@ void step_2(){
   go_to_RR_loader();
   colorsorts2b.stop();
   score_loader_from_high_box();
-  wait(0.1,sec);
+  wait(5,sec);
   intake_stop();
 }
 
