@@ -81,12 +81,12 @@ void score_high_from_low_box(){
 }
 
 void score_high_from_low_box_slow(){
-  Intake.spin(forward, 50, percent);//slower version when on the way to goal
-  LowBox.spin(reverse, 50, percent);
-  FrontRoller.spin(forward,  50, percent);
-  LoaderRoller.spin(reverse, 50, percent);
-  BackRoller.spin(forward, 50, percent);
-  HighBox.spin(reverse,45,percent);
+  Intake.spin(forward, 40, percent);//slower version when on the way to goal
+  LowBox.spin(reverse, 40, percent);
+  FrontRoller.spin(forward,  40, percent);
+  LoaderRoller.spin(reverse, 40, percent);
+  BackRoller.spin(forward, 40, percent);
+  HighBox.spin(reverse,35,percent);
 }
 
 void score_loader_from_low_box(){
@@ -175,25 +175,25 @@ void go_to_BR_loader(){
 void go_to_BR_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
-  chassis.drive_distance(2);
+  chassis.drive_distance(5); //used to be 2
 }
 
 void go_to_BL_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
-  chassis.drive_distance(3.5);
+  chassis.drive_distance(5); //used to be 3.5
 }
 
 void go_to_RR_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
-  chassis.drive_distance(2);
+  chassis.drive_distance(5); //used to be 2
 }
 
 void go_to_RL_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
-  chassis.drive_distance(2);
+  chassis.drive_distance(5); //used to be 2
 }
 
 void go_to_red_mid_goal(){

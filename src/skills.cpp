@@ -27,11 +27,12 @@ void go_to_stack_3() {
 void step_1(){
   grabber_up();
   chassis.set_heading(90);
-  chassis.drive_distance(-24);
+  chassis.drive_distance(-30);
   chassis.turn_to_angle(90);
-  chassis.set_coordinates(42,0,chassis.get_absolute_heading());
+  chassis.set_coordinates(36,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
   wait(0.1,seconds);
+  chassis.drive_distance(6);
   vex::task colorsorts1 = vex::task(color_sort);
   go_to_stack_1();
   pick_up_stack();
@@ -57,6 +58,7 @@ void step_2(){
   chassis.turn_to_angle(180);
   score_high_from_low_box_slow(); //slow ver to bring blocks up on the way
   go_to_BL_high_goal();
+  score_high_from_low_box();
   wait(7,sec); //scored in high
   chassis.drive_distance(-6);
   intake_stop();
