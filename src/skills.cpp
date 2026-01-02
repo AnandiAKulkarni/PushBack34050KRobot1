@@ -56,7 +56,7 @@ void step_2(){
   chassis.drive_distance(32,chassis.get_absolute_heading(),8,8);
   grabber_up();
   colorsorts2a.stop();
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(270);
   score_high_from_low_box_slow(); //slow ver to bring blocks up on the way
   go_to_BL_high_goal();
   score_high_from_low_box();
@@ -69,15 +69,21 @@ void step_2(){
   chassis.turn_to_angle(180);
   chassis.drive_distance(12);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(75);
+  chassis.drive_distance(75, chassis.get_absolute_heading(),8,8);
   set_robot_dist_pos();
   wait(0.1, seconds);
   STATUS shouldLoadGoal = isFilledLoader();
   if (shouldLoadGoal == Unknown) { //double check
    shouldLoadGoal =  isFilledLoader();
   } 
-  if (shouldLoadGoal == True) { //loader is full, move on
-   // Go to Red left long goal
+  if (shouldLoadGoal == True) { //loader is full, move on to long goal
+    chassis.drive_distance(10);
+    colorsorts2b.stop();
+    chassis.turn_to_angle(180);
+    chassis.drive_distance(-10);
+    set_robot_dist_pos();
+    go_to_RL_high_goal();
+    score_high_from_high_box();
   } else { //loader is empty, so fill it
     go_to_RR_loader();
     colorsorts2b.stop();
@@ -89,7 +95,6 @@ void step_2(){
 
 void step_3(){
   grabber_up();
-  chassis.set_coordinates(-56,-48, 270); //just for when testing step 3
   chassis.drive_distance(-10);
   vex::task colorsorts3 = vex::task(color_sort);
   go_to_stack_3(); //across field
@@ -104,8 +109,10 @@ void step_3(){
   score_loader_from_high_box();
   wait(5,sec);
   intake_stop();
-  chassis.drive_distance(-30);
-  park_in_red();
+  chassis.drive_distance(-32);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(-35);
+  //park_in_red();
 }
 
 //ORIGINAL SKILLS PATH

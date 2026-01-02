@@ -149,60 +149,8 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  grabber_up();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();  
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen(); 
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  grabber_up();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  grabber_up();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  grabber_up();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  grabber_up();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-  grabber_up();
-  Brain.Screen.printAt(5,80, "isFilledLoader: %d", isFilledLoader());
-  wait(3,sec);
-  Brain.Screen.clearScreen();
-
-  //step_1();
-  //step_2();
+  step_1();
+  step_2();
   //step_3();
 
 }
