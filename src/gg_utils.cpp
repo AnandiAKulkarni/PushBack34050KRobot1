@@ -89,6 +89,7 @@ void score_high_from_low_box_slow(){
   HighBox.spin(reverse,30,percent);
 }
 
+
 void score_loader_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse);
@@ -135,6 +136,13 @@ void eject(){
 
 
 //Go to location functions 
+
+bool robot_in_range(float x, float y, float dist){
+  if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
+    return true;
+  }
+  return false;
+}
 
 void park_in_red(){
   odom_constants();
@@ -375,7 +383,7 @@ void set_robot_dist_pos() {
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
-   // Brain.Screen.clearScreen();
+// Brain.Screen.clearScreen();
    // Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
    // Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
