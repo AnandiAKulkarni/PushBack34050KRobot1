@@ -151,8 +151,7 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 void auto_Isolation(void) {
   step_1();
   step_2();
-  //step_3();
-
+  step_3();
 }
 
 
@@ -170,6 +169,27 @@ void auto_Isolation(void) {
 void auto_Interaction(void) {
   //chassis.set_coordinates(GPS.xPosition(), GPS.yPosition(), GPS.heading());
   // Add functions for interaction phase
+  chassis.set_coordinates(GPS.xPosition(), GPS.yPosition(), GPS.heading());
+  set_robot_dist_pos();
+  wait(0.1,sec);
+  if(!(robot_in_range(-35,-48,4))) {
+    go_to_RR_high_goal();
+  }
+  //get rid of remaining balls
+  chassis.turn_to_angle(90);
+  for(int i = 1; i > 0; i++) {
+    score_high_from_high_box();
+    wait(2,sec);
+    intake_stop();
+    LowBox.spin(forward,20,percent);
+    HighBox.spin(forward,20,percent);
+    chassis.drive_distance(-5,chassis.get_absolute_heading(),12,12);
+    chassis.turn_to_angle(270,12,5,200,1300);
+    chassis.drive_distance(-4);
+    
+
+
+  }
 }
 
 
