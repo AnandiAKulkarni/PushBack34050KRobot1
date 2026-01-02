@@ -53,7 +53,7 @@ void step_1(){
 void step_2(){
   vex::task colorsorts2a = vex::task(color_sort);
   chassis.turn_to_angle(140,5);
-  chassis.drive_distance(32,chassis.get_absolute_heading(),8,8);
+  chassis.drive_distance(30,chassis.get_absolute_heading(),8,8);
   grabber_up();
   colorsorts2a.stop();
   chassis.turn_to_angle(270);
