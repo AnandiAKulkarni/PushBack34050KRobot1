@@ -3,7 +3,7 @@
 const float MAP_LOADER_Y_ABS = 48;
 const float MAP_HG_Y_ABS = 48;
 const float MAP_LOADER_x_ABS = 55;
-const float MAP_HG_X_ABS = 36;
+const float MAP_HG_X_ABS = 33; //vex official value is 36
 const float FRONT_SENSOR_OFFSET = 6; 
 const float LEFT_SENSOR_OFFSET  = 4.25;
 const float RIGHT_SENSOR_OFFSET = 4.25;
