@@ -81,12 +81,12 @@ void score_high_from_low_box(){
 }
 
 void score_high_from_low_box_slow(){
-  Intake.spin(forward, 30, percent);//slower version when on the way to goal
-  LowBox.spin(reverse, 30, percent);
-  FrontRoller.spin(forward,  30, percent);
-  LoaderRoller.spin(reverse, 30, percent);
-  BackRoller.spin(forward, 30, percent);
-  HighBox.spin(reverse, 25, percent);
+  Intake.spin(forward, 35, percent);//slower version when on the way to goal
+  LowBox.spin(reverse, 35, percent);
+  FrontRoller.spin(forward,  35, percent);
+  LoaderRoller.spin(reverse, 35, percent);
+  BackRoller.spin(forward, 35, percent);
+  HighBox.spin(reverse, 30, percent);
 }
 
 
