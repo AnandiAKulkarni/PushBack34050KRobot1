@@ -28,12 +28,12 @@ void go_to_stack_3() {
 void step_1(){
   grabber_up();
   chassis.set_heading(90);
-  chassis.drive_distance(-30);
+  chassis.drive_distance(-34);
   chassis.turn_to_angle(90);
   chassis.set_coordinates(36,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
   wait(0.1,seconds);
-  chassis.drive_distance(8);
+  chassis.drive_distance(10);
   chassis.turn_to_angle(0);
   vex::task colorsorts1 = vex::task(color_sort);
   go_to_stack_1();
@@ -59,6 +59,7 @@ void step_2(){
   colorsorts2a.stop();
   chassis.turn_to_angle(180);
   set_robot_dist_pos();
+  wait(60,sec);
   chassis.turn_to_angle(270);
   chassis.drive_distance(-8);
   score_high_from_low_box_slow(); //slow ver to bring blocks up on the way

@@ -151,7 +151,7 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 void auto_Isolation(void) {
   step_1();
   step_2();
-  step_3();
+  // step_3();
 }
 
 
@@ -186,9 +186,6 @@ void auto_Interaction(void) {
     chassis.drive_distance(-5,chassis.get_absolute_heading(),12,12);
     chassis.turn_to_angle(270,12,5,200,1300);
     chassis.drive_distance(-4);
-    
-
-
   }
 }
 
