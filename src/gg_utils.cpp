@@ -1,7 +1,7 @@
 #include "vex.h"
 #include "ai_functions.h"
 const float MAP_LOADER_Y_ABS = 48;
-const float MAP_HG_Y_ABS = 45; //vex official value is 48
+const float MAP_HG_Y_ABS = 48; //vex official value is 48
 const float MAP_LOADER_x_ABS = 55;
 const float MAP_HG_X_ABS = 36;
 const float FRONT_SENSOR_OFFSET = 6; 

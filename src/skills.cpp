@@ -33,7 +33,8 @@ void step_1(){
   chassis.set_coordinates(36,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
   wait(0.1,seconds);
-  chassis.drive_distance(6);
+  chassis.drive_distance(8);
+  chassis.turn_to_angle(0);
   vex::task colorsorts1 = vex::task(color_sort);
   go_to_stack_1();
   pick_up_stack();
@@ -70,7 +71,7 @@ void step_2(){
   wait(0.1,seconds);
   vex::task colorsorts2b = vex::task(color_sort);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(12);
+  chassis.drive_distance(14);
   chassis.turn_to_angle(270);
   chassis.drive_distance(75, chassis.get_absolute_heading(),8,8);
   set_robot_dist_pos();
