@@ -20,7 +20,7 @@ void go_to_stack_2() {
 void go_to_stack_3() {
   odom_constants();
   go_to_pos(-36,-36,45);
-  chassis.drive_distance(5,chassis.get_absolute_heading(),3,6);
+  chassis.drive_distance(4,chassis.get_absolute_heading(),3,6); //distance 4 used to be 5 
 }
 
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
@@ -52,11 +52,14 @@ void step_1(){
 //Robot loads both loaders on the side with the red parkzone
 void step_2(){
   vex::task colorsorts2a = vex::task(color_sort);
-  chassis.turn_to_angle(140,5);
+  chassis.turn_to_angle(135,5);
   chassis.drive_distance(30,chassis.get_absolute_heading(),8,8);
   grabber_up();
   colorsorts2a.stop();
+  chassis.turn_to_angle(180);
+  set_robot_dist_pos();
   chassis.turn_to_angle(270);
+  chassis.drive_distance(-8);
   score_high_from_low_box_slow(); //slow ver to bring blocks up on the way
   go_to_BL_high_goal();
   score_high_from_low_box();
@@ -95,24 +98,22 @@ void step_2(){
 
 void step_3(){
   grabber_up();
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-5);
+  set_robot_dist_pos();
+  go_to_RR_high_goal(); //score remaining blue blocks in high goal
+  wait(4,sec);
+  chassis.drive_distance(-5);
   vex::task colorsorts3 = vex::task(color_sort);
   go_to_stack_3(); //across field
-  grab_stack();
-  chassis.turn_to_angle(-10,8);
-  chassis.drive_distance(55);
-  set_robot_dist_pos();
-  grabber_up();
-  wait(0.1,seconds);
-  go_to_RL_loader();
-  colorsorts3.stop();
-  score_loader_from_high_box();
-  wait(5,sec);
-  intake_stop();
-  chassis.drive_distance(-32);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(-35);
-  //park_in_red();
+  score_low_from_low_box(); //knock stack onto bullseye
+  wait(1,sec);
+  chassis.drive_distance(-6);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(42);
+  chassis.turn_to_angle(45); //go to stack 4
+  score_low_from_high_box(); //score remaining red blocks in bullseye
+  wait(2,sec);
+  park_in_red();
 }
 
 //ORIGINAL SKILLS PATH
