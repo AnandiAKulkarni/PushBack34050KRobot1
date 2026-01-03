@@ -20,7 +20,7 @@ void go_to_stack_2() {
 void go_to_stack_3() {
   odom_constants();
   go_to_pos(-36,-36,45);
-  chassis.drive_distance(4,chassis.get_absolute_heading(),3,6); //distance 4 used to be 5 
+  chassis.drive_distance(5,chassis.get_absolute_heading(),3,6); 
 }
 
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
@@ -97,102 +97,27 @@ void step_2(){
 }
 
 void step_3(){
+  //starts at loader
   grabber_up();
+  //chassis.set_coordinates(-55,-48, 270 );
   chassis.drive_distance(-5);
   set_robot_dist_pos();
+  score_high_from_low_box_slow();
   go_to_RR_high_goal(); //score remaining blue blocks in high goal
+  score_high_from_low_box();
   wait(4,sec);
   chassis.drive_distance(-5);
-  vex::task colorsorts3 = vex::task(color_sort);
   go_to_stack_3(); //across field
+  chassis.drive_distance(8);
   score_low_from_low_box(); //knock stack onto bullseye
-  wait(1,sec);
-  chassis.drive_distance(-6);
+  wait(0.5,sec);
+  chassis.drive_distance(-8);
   chassis.turn_to_angle(0);
   chassis.drive_distance(42);
   chassis.turn_to_angle(45); //go to stack 4
+  chassis.drive_distance(8);
   score_low_from_high_box(); //score remaining red blocks in bullseye
+  chassis.drive_distance(2);
   wait(2,sec);
   park_in_red();
 }
-
-//ORIGINAL SKILLS PATH
-//   chassis.turn_to_angle(0);
-//   chassis.drive_distance(20);
-//   score_loader_from_low_box();
-//   wait(5,seconds);
-// // scores in the closest loader
-
-//   chassis.drive_distance(-20);
-//   chassis.turn_to_angle(270);
-//   chassis.drive_distance(48);
-//   chassis.turn_to_angle(0);
-//   chassis.drive_distance(20);
-//   score_loader_from_low_box();
-//   wait(5,seconds);
-//   //goes to the other loader and scores there
-// }
-
-// void step_3(){
-//   chassis.turn_to_angle(180);
-//   chassis.drive_distance(44);
-//   score_high_from_high_box();
-//   wait(5,seconds);
-// //scores in red high
-
-//   chassis.drive_distance(-15);
-//   chassis.turn_to_angle(225);
-//   chassis.drive_distance(15);
-//   chassis.turn_to_angle(180);
-//   chassis.drive_distance(72);
-//   chassis.turn_to_angle(95);
-//   chassis.drive_distance(20);
-// //goes to red side and picks up a 3 block stack
-
-//   chassis.turn_to_angle(45);
-//   chassis.drive_distance(30);
-// //picks up a 9 block stack
-
-//   chassis.turn_to_angle(90);
-//   chassis.drive_distance(48);
-// //picks up a 9 block stack
-
-//   chassis.turn_to_angle(135);
-//   chassis.drive_distance(30);
-// //picks up a 3 block stack
-
-// }
-
-// void step_4(){
-//   chassis.turn_to_angle(90);
-//   chassis.drive_distance(20);
-//   score_loader_from_high_box();
-//   wait(5,seconds);
-// //loads one of the red side loaders
-
-//   chassis.drive_distance(-20);
-//   chassis.turn_to_angle(0);
-//   chassis.drive_distance(44);
-//   score_high_from_high_box();
-//   wait(5,seconds);
-// //scores into the blue high goal
-
-//   chassis.drive_distance(-24);
-//   chassis.turn_to_angle(270);
-//   chassis.drive_distance(96);
-//   chassis.turn_to_angle(180);
-//   chassis.drive_distance(20);
-//   score_loader_from_high_box();
-//   wait(5,seconds);
-// //loads the second red side loader
-
-// }
-
-// void step_5(){
-//     chassis.drive_distance(-24);
-//     chassis.turn_to_angle(90);
-//     chassis.drive_distance(-48);
-//     chassis.turn_to_angle(0);
-//     chassis.drive_distance(-24);
-
-// }
