@@ -76,25 +76,11 @@ void step_2(){
   chassis.drive_distance(75, chassis.get_absolute_heading(),8,8);
   set_robot_dist_pos();
   wait(0.1, seconds);
-  STATUS shouldLoadGoal = isFilledLoader();
-  if (shouldLoadGoal == Unknown) { //double check
-   shouldLoadGoal =  isFilledLoader();
-  } 
-  if (shouldLoadGoal == True) { //loader is full, move on to long goal
-    chassis.drive_distance(10);
-    colorsorts2b.stop();
-    chassis.turn_to_angle(180);
-    chassis.drive_distance(-10);
-    set_robot_dist_pos();
-    go_to_RL_high_goal();
-    score_high_from_high_box();
-  } else { //loader is empty, so fill it
-    go_to_RR_loader();
-    colorsorts2b.stop();
-    score_loader_from_high_box();
-    wait(5,sec);
-    intake_stop();
-  }
+  go_to_RR_loader();
+  colorsorts2b.stop();
+  score_loader_from_high_box();
+  wait(5,sec);
+  intake_stop();
 }
 
 void step_3(){
