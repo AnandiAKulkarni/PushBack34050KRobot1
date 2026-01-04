@@ -255,7 +255,7 @@ int color_sort(){
     BackRoller.spin(forward);
     FrontRoller.spin(forward);
     HighBox.spin(forward);
-    LoaderRoller.spin(forward);
+    LoaderRoller.spin(forward,2,percent);
     wait(0.2,sec);
 
   }
@@ -270,7 +270,7 @@ int color_sort(){
     BackRoller.spin(forward);
     FrontRoller.spin(forward);
     HighBox.spin(forward);
-    LoaderRoller.spin(forward);
+    LoaderRoller.spin(forward,2,percent);
   }
   wait(5,msec);
 }
