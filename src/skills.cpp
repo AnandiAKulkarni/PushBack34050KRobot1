@@ -18,8 +18,6 @@ void go_to_stack_2() {
 }
 
 void go_to_stack_3() {
-  odom_constants();
-  go_to_pos(-36,-36,45);
   chassis.drive_distance(10,chassis.get_absolute_heading(),4,6); 
 }
 
@@ -52,19 +50,14 @@ void step_1(){
 //Robot loads both loaders on the side with the red parkzone
 void step_2(){
   vex::task colorsorts2 = vex::task(color_sort);
-  chassis.turn_to_angle(134,6); //to turn counterclockwise
-  chassis.drive_distance(30,chassis.get_absolute_heading(),8,8);
+  chassis.turn_to_angle(270,6); //to turn counterclockwise
+  chassis.drive_distance(30,chassis.get_absolute_heading(),6,6);
   grabber_up();
-  chassis.turn_to_angle(180);
+  chassis.drive_distance(40,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos();
-  wait(0.1,sec);
-  chassis.drive_distance(17);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(82, chassis.get_absolute_heading(),8,8);
-  set_robot_dist_pos();
-  wait(0.1, seconds);
+  wait(0.1,seconds);
   colorsorts2.stop();
-  score_high_from_low_box_slow();
+  //score_high_from_low_box_slow();
   go_to_RR_high_goal();
   score_high_from_low_box();
   wait(8,sec);
@@ -79,14 +72,15 @@ void step_3(){
   chassis.turn_to_angle(270);
   set_robot_dist_pos_goal();
   wait(0.1,seconds);
+  intake_block_low_box();
   go_to_RR_loader();
   score_loader_from_high_box();
   wait(5,seconds);
-  chassis.drive_distance(-8);
-  go_to_stack_3(); //across field
-  chassis.drive_distance(-8);
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(22);
+  chassis.drive_distance(17,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90); //go to stack 4
   chassis.drive_with_voltage(-12,-12);
 }

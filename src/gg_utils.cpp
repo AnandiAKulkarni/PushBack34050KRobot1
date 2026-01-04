@@ -3,7 +3,7 @@
 const float MAP_LOADER_Y_ABS = 48;
 const float MAP_HG_Y_ABS = 48; //vex official value is 48
 const float MAP_LOADER_x_ABS = 55;
-const float MAP_HG_X_ABS = 36;
+const float MAP_HG_X_ABS = 38;
 const float FRONT_SENSOR_OFFSET = 6; 
 const float LEFT_SENSOR_OFFSET  = 4.25;
 const float RIGHT_SENSOR_OFFSET = 4.25;
@@ -183,25 +183,25 @@ void go_to_BR_loader(){
 void go_to_BR_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
-  chassis.drive_distance(5); //used to be 2
+  chassis.drive_distance(7); //used to be 2
 }
 
 void go_to_BL_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
-  chassis.drive_distance(5); //used to be 3.5
+  chassis.drive_distance(7); //used to be 3.5
 }
 
 void go_to_RR_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,90);
-  chassis.drive_distance(5); //used to be 2
+  chassis.drive_distance(7); //used to be 2
 }
 
 void go_to_RL_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
-  chassis.drive_distance(5); //used to be 2
+  chassis.drive_distance(7); //used to be 2
 }
 
 void go_to_red_mid_goal(){
