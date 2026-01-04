@@ -61,7 +61,7 @@ void step_2(){
   //score_high_from_low_box_slow();
   go_to_RR_high_goal();
   score_high_from_low_box();
-  wait(8,sec);
+  wait(9,sec);
   intake_stop();
 }
 
