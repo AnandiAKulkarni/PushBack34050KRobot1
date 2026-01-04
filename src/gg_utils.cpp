@@ -580,12 +580,12 @@ void set_robot_dist_pos_low_range() {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
 // Brain.Screen.clearScreen();
-   // Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
-   // Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+   Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+   Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
     Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
-    //Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
-   // Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
-   // Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
+   Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
+   Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
 }

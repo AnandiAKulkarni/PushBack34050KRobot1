@@ -57,6 +57,7 @@ void step_2(){
   set_robot_dist_pos_low_range();
   wait(0.1,seconds);
   colorsorts2.stop();
+  intake_stop();
   //score_high_from_low_box_slow();
   go_to_RR_high_goal();
   score_high_from_low_box();
