@@ -72,11 +72,11 @@ void score_mid_from_low_box(){
 }
 
 void score_high_from_low_box(){
-  Intake.spin(forward);
-  LowBox.spin(reverse); 
-  FrontRoller.spin(forward);
-  LoaderRoller.spin(reverse);
-  BackRoller.spin(forward);
+  Intake.spin(forward,100,percent);
+  LowBox.spin(reverse,100,percent); 
+  FrontRoller.spin(forward,100,percent);
+  LoaderRoller.spin(reverse,100,percent);
+  BackRoller.spin(forward),100,percent;
   HighBox.spin(reverse,50,percent);
 }
 
@@ -93,10 +93,10 @@ void score_high_from_low_box_slow(){
 void score_loader_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse);
-  BackRoller.spin(forward);
+  BackRoller.spin(forward,80,percent);
   FrontRoller.spin(forward, 50, percent);
   LoaderRoller.spin(forward);
-  HighBox.spin(reverse);
+  HighBox.spin(reverse,50,percent);
 }
 
 void score_low_from_high_box(){
