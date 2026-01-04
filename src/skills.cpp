@@ -54,7 +54,7 @@ void step_2(){
   chassis.drive_distance(30,chassis.get_absolute_heading(),6,6);
   grabber_up();
   chassis.drive_distance(40,chassis.get_absolute_heading(),6,6);
-  set_robot_dist_pos();
+  set_robot_dist_pos_low_range();
   wait(0.1,seconds);
   colorsorts2.stop();
   //score_high_from_low_box_slow();

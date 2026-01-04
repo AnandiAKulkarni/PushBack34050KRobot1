@@ -44,5 +44,6 @@ void pick_up_stack();
 void grabber_test();
 void set_robot_dist_pos();
 void set_robot_dist_pos_goal();
+void set_robot_dist_pos_low_range();
 void odom_constants();
 bool robot_in_range(float x, float y, float dist);
