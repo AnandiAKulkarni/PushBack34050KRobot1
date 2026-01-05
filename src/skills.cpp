@@ -56,10 +56,10 @@ void step_2(){
   chassis.drive_distance(40,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos_low_range();
   wait(2,seconds);
-  colorsorts2.stop();
-  intake_stop();
   //score_high_from_low_box_slow();
   go_to_RR_high_goal();
+  colorsorts2.stop();
+  intake_stop();
   score_high_from_low_box();
   wait(9,sec);
   intake_stop();
