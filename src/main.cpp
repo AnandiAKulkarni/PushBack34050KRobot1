@@ -149,6 +149,7 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
+  red_right_defense();
   step_1();
   step_2();
   step_3();
@@ -171,8 +172,8 @@ void auto_Interaction(void) {
   // Add functions for interaction phase
   chassis.set_coordinates(GPS.xPosition(), GPS.yPosition(), GPS.heading());
   set_robot_dist_pos();
-  wait(0.1,sec);
-  if(!(robot_in_range(-35,-48,4))) {
+  wait(60,sec);
+  if(!(robot_in_range(-37,-48,4))) {
     go_to_RR_high_goal();
   }
   //get rid of remaining balls
@@ -304,7 +305,7 @@ int main() {
       // get last map data
       //jetson_comms.get_data( &local_map );
       // set our location to be sent to partner robot
-      link.set_remote_location( local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
+      link.set_remote_location(local_map.pos.x, local_map.pos.y, local_map.pos.az, local_map.pos.status );
 
       //fprintf(fp, "%.2f %.2f %.2f\n", local_map.pos.x, local_map.pos.y, local_map.pos.az);
 

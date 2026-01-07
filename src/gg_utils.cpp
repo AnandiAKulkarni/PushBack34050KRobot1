@@ -246,6 +246,11 @@ void go_to_pos(float x, float y, float heading){
   chassis.turn_to_angle(heading);
 }
 
+void go_to_pos(float x, float y) {
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+}
+
 //auto intakes, make sure to not change intake during this
 int color_sort(){
   while(true){
@@ -302,7 +307,7 @@ double normalizeAngle(double angle) {
 void set_robot_dist_pos() {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = 90.0;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = 72.0;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
@@ -386,14 +391,14 @@ void set_robot_dist_pos() {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
 // Brain.Screen.clearScreen();
-   // Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
-   // Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+   Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+   Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
     Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
-    //Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
-   // Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
-   // Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
+   Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
+   Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
 }
 
 void set_robot_dist_pos_goal() {
