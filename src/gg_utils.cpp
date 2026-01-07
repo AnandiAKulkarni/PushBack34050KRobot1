@@ -198,6 +198,11 @@ void go_to_RR_high_goal(){
   chassis.drive_distance(9); //used to be 2
 }
 
+void go_to_RR_high_goal_no_turn(){
+  odom_constants();
+  go_to_pos(-(MAP_HG_X_ABS-8),-MAP_HG_Y_ABS);
+}
+
 void go_to_RL_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);

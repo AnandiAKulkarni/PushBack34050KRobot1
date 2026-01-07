@@ -32,6 +32,7 @@ void go_to_RL_high_goal();//
 void go_to_BR_high_goal();//
 void go_to_BL_high_goal();//
 void go_to_RR_high_goal();//
+void go_to_RR_high_goal_no_turn();
 void go_to_RL_loader();//
 void go_to_BR_loader();//
 void go_to_BL_loader();//
