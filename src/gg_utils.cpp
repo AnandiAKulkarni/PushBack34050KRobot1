@@ -653,10 +653,11 @@ void set_robot_dist_pos_low_range() {
 
 void pick_stack_red() {
   odom_constants();
-  chassis.drive_distance(9);
+  chassis.drive_distance(10);
   //go_to_pos(-36,-36,45);
   chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
   pick_up_stack();
+  chassis.drive_distance(1);
  // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
 }
 

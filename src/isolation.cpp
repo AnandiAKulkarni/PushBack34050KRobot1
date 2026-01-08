@@ -1,7 +1,7 @@
 #include "vex.h"
 
 void isolation_red(){ //slot 3
-    //start at right corner of parking zone facing the wall straight
+    //start at right corner of red park zone facing the stack 135deg
     // set_robot_dist_pos();
     grabber_up_isolation();
     chassis.set_coordinates(-45.5,-5, 135);
@@ -9,15 +9,15 @@ void isolation_red(){ //slot 3
     pick_stack_red(); //picks up stack using grabber with color sort on red side
     grabber_up_isolation();
     go_to_red_low_goal();
-    chassis.drive_distance(2);
+    chassis.drive_distance(3);
     colorsortiso.stop();
-    score_low_from_high_box();
-    wait(2, seconds); //finished scoring in low goal
+    score_low_from_low_box(); //red scored
+    wait(1.5, seconds); //finished scoring in low goal
     intake_stop();
-    chassis.drive_distance(-40);
+    chassis.drive_distance(-42);
     score_high_from_low_box_slow();
     go_to_RR_high_goal();
-    score_high_from_high_box();
+    score_high_from_low_box();
 }
 
 void isolation_red_distance_test(){
