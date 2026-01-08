@@ -1,5 +1,6 @@
 
 int color_sort();
+int color_sort_blue_top();
 
 // Intake methods
 void intake_block_low_box();

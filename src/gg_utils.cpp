@@ -37,7 +37,7 @@ void grabber_up(){
 }
 
 void grabber_up_isolation(){
-  grabber.spin(reverse,20,percent); //for no wait time
+  grabber.spin(reverse,15,percent); //for no wait time
 }
 
 //Intake and scoring functions
@@ -85,12 +85,12 @@ void score_high_from_low_box(){
 }
 
 void score_high_from_low_box_slow(){
-  Intake.spin(forward, 35, percent);//slower version when on the way to goal
-  LowBox.spin(reverse, 35, percent);
-  FrontRoller.spin(forward,  35, percent);
-  LoaderRoller.spin(reverse, 35, percent);
-  BackRoller.spin(forward, 35, percent);
-  HighBox.spin(reverse, 30, percent);
+  Intake.spin(forward, 30, percent);//slower version when on the way to goal
+  LowBox.spin(reverse, 30, percent);
+  FrontRoller.spin(forward,  30, percent);
+  LoaderRoller.spin(reverse, 30, percent);
+  BackRoller.spin(forward, 30, percent);
+  HighBox.spin(reverse, 25, percent);
 }
 
 void score_loader_from_low_box(){
@@ -267,10 +267,12 @@ void go_to_pos(float x, float y) {
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
 }
 
-//auto intakes, make sure to not change intake during this
+//auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
 int color_sort(){
   while(true){
+  //If blue block detected
   if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+    //Stay in low box
     Intake.spin(forward,100,percent);
     LowBox.spin(forward,100,percent);
     BackRoller.spin(forward);
@@ -282,7 +284,45 @@ int color_sort(){
   }
   else {
     Intake.spin(forward,100,percent);
+    // if red block, move up fast
     if((VisionSensor.isNearObject() && VisionSensor.hue() > 350 || VisionSensor.hue() < 20)){
+      LowBox.spin(reverse,100,percent);
+    } 
+    else{
+      LowBox.spin(forward,50,percent);
+    }
+    BackRoller.spin(forward);
+    FrontRoller.spin(forward);
+    HighBox.spin(forward);
+    LoaderRoller.spin(forward,2,percent);
+  }
+  wait(5,msec);
+}
+  return 0;
+}
+
+
+//auto intakes, make sure to not change intake during this. Red blocksTo Bottom, Blue to Top.
+// To be used for red isolation as we score Red in bottom first.
+int color_sort_blue_top(){
+  while(true){
+  //If red block detected
+   if((VisionSensor.isNearObject() && VisionSensor.hue() > 350 || VisionSensor.hue() < 20)){
+    //Stay in low box
+    Intake.spin(forward,100,percent);
+    LowBox.spin(forward,100,percent);
+    BackRoller.spin(forward);
+    FrontRoller.spin(forward);
+    HighBox.spin(forward);
+    LoaderRoller.spin(forward,2,percent);
+    wait(0.2,sec);
+
+  }
+  else {
+    Intake.spin(forward,100,percent);
+    // if blue block, move up fast
+    
+  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
       LowBox.spin(reverse,100,percent);
     } 
     else{

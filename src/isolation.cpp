@@ -4,19 +4,18 @@ void isolation_red(){ //slot 3
     //start at right corner of parking zone facing the wall straight
     // set_robot_dist_pos();
     grabber_up_isolation();
-    chassis.set_coordinates(-45.5,-6, 135);
-    vex:: task colorsortiso= task(color_sort);
+    chassis.set_coordinates(-45.5,-5, 135);
+    vex:: task colorsortiso= task(color_sort_blue_top);
     pick_stack_red(); //picks up stack using grabber with color sort on red side
-    score_low_from_high_box_slow(); //slow ver when on the way
     grabber_up_isolation();
     go_to_red_low_goal();
     chassis.drive_distance(2);
-    score_low_from_high_box();
-    wait(1.5, seconds); //finished scoring in low goal
     colorsortiso.stop();
+    score_low_from_high_box();
+    wait(2, seconds); //finished scoring in low goal
     intake_stop();
     chassis.drive_distance(-40);
-    colorsortiso.resume();
+    score_high_from_low_box_slow();
     go_to_RR_high_goal();
     score_high_from_high_box();
 }
