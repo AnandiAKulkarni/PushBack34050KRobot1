@@ -85,12 +85,12 @@ void score_high_from_low_box(){
 }
 
 void score_high_from_low_box_slow(){
-  Intake.spin(forward, 30, percent);//slower version when on the way to goal
-  LowBox.spin(reverse, 30, percent);
-  FrontRoller.spin(forward,  30, percent);
-  LoaderRoller.spin(reverse, 30, percent);
-  BackRoller.spin(forward, 30, percent);
-  HighBox.spin(reverse, 25, percent);
+  Intake.spin(forward, 40, percent);//slower version when on the way to goal
+  LowBox.spin(reverse, 40, percent);
+  FrontRoller.spin(forward,  40, percent);
+  LoaderRoller.spin(reverse, 40, percent);
+  BackRoller.spin(forward, 40, percent);
+  HighBox.spin(reverse, 35, percent);
 }
 
 void score_loader_from_low_box(){
@@ -655,7 +655,7 @@ void pick_stack_red() {
   odom_constants();
   chassis.drive_distance(10);
   //go_to_pos(-36,-36,45);
-  chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),6,6);
   pick_up_stack();
   chassis.drive_distance(1);
  // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
