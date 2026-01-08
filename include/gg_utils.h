@@ -19,6 +19,7 @@ void score_low_from_high_box();
 void score_mid_from_high_box();
 void score_high_from_high_box();
 void score_loader_from_high_box();
+void score_low_from_high_box_slow();
 
 // Location specific methods
 void go_to_red_low_goal();//
@@ -49,3 +50,6 @@ void set_robot_dist_pos_goal();
 void set_robot_dist_pos_low_range();
 void odom_constants();
 bool robot_in_range(float x, float y, float dist);
+void pick_stack_red();
+void pick_stack_blue();
+void grabber_up_isolation();

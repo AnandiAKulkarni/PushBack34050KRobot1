@@ -36,6 +36,10 @@ void grabber_up(){
   grabber.spin(reverse,5,percent);
 }
 
+void grabber_up_isolation(){
+  grabber.spin(reverse,20,percent); //for no wait time
+}
+
 //Intake and scoring functions
 void intake_block_high_box(){
   Intake.spin(forward);
@@ -89,7 +93,6 @@ void score_high_from_low_box_slow(){
   HighBox.spin(reverse, 30, percent);
 }
 
-
 void score_loader_from_low_box(){
   Intake.spin(forward);
   LowBox.spin(reverse);
@@ -104,6 +107,14 @@ void score_low_from_high_box(){
   HighBox.spin(reverse);
   BackRoller.spin(reverse);
   FrontRoller.spin(reverse);
+  
+}
+
+void score_low_from_high_box_slow(){
+  Intake.spin(reverse, 50, percent);
+  HighBox.spin(reverse, 50, percent);
+  BackRoller.spin(reverse, 50, percent);
+  FrontRoller.spin(reverse, 50, percent);
 }
 
 void score_mid_from_high_box(){
@@ -598,4 +609,23 @@ void set_robot_dist_pos_low_range() {
     Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
    Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
    Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
+}
+
+void pick_stack_red() {
+  odom_constants();
+  chassis.drive_distance(9);
+  //go_to_pos(-36,-36,45);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
+  pick_up_stack();
+ // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
+}
+
+void pick_stack_blue() {
+  odom_constants();
+  go_to_pos(36,36,225);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
+  pick_up_stack();
+  // chassis.turn_to_angle(135); //turn back to not drive into goal and score wrong color + not cross line
+  // chassis.drive_distance(7);
+  // chassis.drive_distance(-1);
 }
