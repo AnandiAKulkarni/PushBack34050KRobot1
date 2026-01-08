@@ -64,8 +64,8 @@ void intake_stop(){
 }
 
 void score_low_from_low_box(){
-  Intake.spin(reverse);
-  LowBox.spin(reverse);
+  Intake.spin(reverse, 100, percent); //used to have no percent
+  LowBox.spin(reverse, 100, percent);
 }
 
 void score_mid_from_low_box(){
@@ -209,6 +209,12 @@ void go_to_RR_high_goal(){
   chassis.drive_distance(9); //used to be 2
 }
 
+void go_to_RR_high_goal_fast(){
+  odom_constants();
+  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,90);
+  chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); //used to be 2
+}
+
 void go_to_RR_high_goal_no_turn(){
   odom_constants();
   go_to_pos(-(MAP_HG_X_ABS-8),-MAP_HG_Y_ABS);
@@ -236,6 +242,13 @@ void go_to_red_low_goal(){
   odom_constants();
   go_to_pos(-24,-24,45);
   chassis.drive_distance(13); //tested
+  
+}
+
+void go_to_red_low_goal_isolation(){
+  odom_constants();
+  go_to_pos(-24,-24,45);
+  chassis.drive_distance(6); //tested
   
 }
 

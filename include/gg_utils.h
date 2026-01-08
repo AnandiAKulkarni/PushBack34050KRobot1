@@ -41,6 +41,8 @@ void go_to_BL_loader();//
 void go_to_RR_loader();//
 void go_to_pos(float x, float y, float heading);
 void go_to_pos(float x, float y);
+void go_to_RR_high_goal_fast();
+void go_to_red_low_goal_isolation();
 // Stack grabber methods
 void grab_stack();
 void grabber_up();
