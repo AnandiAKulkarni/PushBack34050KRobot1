@@ -84,6 +84,15 @@ void score_high_from_low_box(){
   HighBox.spin(reverse,50,percent);
 }
 
+void score_high_from_low_box_interaction(){
+  Intake.spin(forward,100,percent);
+  LowBox.spin(reverse,100,percent); 
+  FrontRoller.spin(forward,100,percent);
+  LoaderRoller.spin(reverse,100,percent);
+  BackRoller.spin(forward),100,percent;
+  HighBox.spin(reverse,40,percent); //edited to not go into upper basket
+}
+
 void score_high_from_low_box_slow(){
   Intake.spin(forward, 40, percent);//slower version when on the way to goal
   LowBox.spin(reverse, 40, percent);

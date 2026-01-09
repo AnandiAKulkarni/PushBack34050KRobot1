@@ -8,7 +8,7 @@ void isolation_red(){ //slot 3
     vex:: task colorsortiso = task(color_sort_blue_top);
     pick_stack_red(); //picks up stack using grabber with color sort on red side
     go_to_red_low_goal_isolation();
-    grabber.spin(reverse,100,percent);
+    grabber.spin(reverse,100,percent); //fast ver to not hit low goal
     chassis.drive_distance(13); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
