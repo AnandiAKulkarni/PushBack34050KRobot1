@@ -13,9 +13,11 @@ vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 //Begins at high goal and mostly guards auton points while attempting to score a few extra blocks
 void red_right_defense() {
   //setup for interaction
-  grabber.spin(reverse,5,percent);
+  grabber.spin(reverse,100,percent);
   vex::task colorSort = vex::task(color_sort);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  set_robot_dist_pos();
+  wait(10,sec);
   //check if isolation ended well, if not go to high goal
   if(!(robot_in_range(-38,-48, 5))) {
     go_to_RR_high_goal_no_turn();
@@ -40,7 +42,7 @@ void red_right_defense() {
       wait(2,sec);
     }
     //drive back to make the turn, then turn to scan for blocks
-    chassis.drive_distance(-4);
+    chassis.drive_distance(-8);
     if(turnCounter%3 == 0){
       chassis.turn_to_angle(0);
     }
