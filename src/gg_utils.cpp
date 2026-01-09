@@ -242,14 +242,12 @@ void go_to_red_low_goal(){
   odom_constants();
   go_to_pos(-24,-24,45);
   chassis.drive_distance(13); //tested
-  
 }
 
 void go_to_red_low_goal_isolation(){
   odom_constants();
   go_to_pos(-24,-24,45);
-  chassis.drive_distance(6); //tested
-  
+  chassis.drive_distance(5); //tested
 }
 
 void go_to_blue_low_goal(){

@@ -152,7 +152,6 @@ void auto_Isolation(void) {
   isolation_red();
 }
 
-
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
 /*                        Auto_Interaction Task                              */
@@ -162,7 +161,6 @@ void auto_Isolation(void) {
 /*                                                                           */
 /*  You must modify the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
-
 
 void auto_Interaction(void) {
   //chassis.set_coordinates(GPS.xPosition(), GPS.yPosition(), GPS.heading());
