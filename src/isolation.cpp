@@ -9,13 +9,13 @@ void isolation_red(){ //slot 3
     pick_stack_red(); //picks up stack using grabber with color sort on red side
     go_to_red_low_goal_isolation();
     grabber.spin(reverse,100,percent);
-    chassis.drive_distance(12); //drive more forward to goal
+    chassis.drive_distance(13); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
     score_low_from_low_box(); //red scored
-    wait(1.5, seconds); //finished scoring in low goal
+    wait(1.2, seconds); //finished scoring in low goal
     intake_stop();
-    chassis.drive_distance(-42);
+    chassis.drive_distance(-45);
     score_high_from_low_box_slow();
     go_to_RR_high_goal_fast();
     score_high_from_low_box();
