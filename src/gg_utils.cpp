@@ -218,9 +218,9 @@ void go_to_RR_high_goal(){
   chassis.drive_distance(9); //used to be 2
 }
 
-void go_to_RR_high_goal_fast(){
+void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS,90);
+  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS-2,90);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 11, 6); //used to be 2
 }
 

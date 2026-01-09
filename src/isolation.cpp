@@ -13,12 +13,34 @@ void isolation_red(){ //slot 3
     grabber_up_isolation();
     colorsortiso.stop();
     score_low_from_low_box(); //red scored
-    wait(1.1, seconds); //finished scoring in low goal
+    wait(1, seconds); //finished scoring in low goal
     intake_stop();
     chassis.drive_distance(-45);
     score_high_from_low_box_slow();
-    go_to_RR_high_goal();
-    score_high_from_low_box();
+    go_to_RR_high_goal_iso();
+    score_loader_from_low_box();
+    wait(5,seconds);
+}
+
+void isolation_blue(){ //slot 3
+    //start at right corner of red park zone facing the stack 135deg
+    // set_robot_dist_pos();
+    grabber_up_isolation();
+    chassis.set_coordinates(-45.5,-6, 135);
+    vex:: task colorsortiso = task(color_sort);
+    pick_stack_red(); //picks up stack using grabber with color sort on red side
+    go_to_red_low_goal_isolation();
+    grabber.spin(reverse,100,percent); //fast ver to not hit low goal
+    chassis.drive_distance(13); //drive more forward to goal
+    grabber_up_isolation();
+    colorsortiso.stop();
+    score_low_from_low_box(); //red scored
+    wait(1, seconds); //finished scoring in low goal
+    intake_stop();
+    chassis.drive_distance(-45);
+    score_high_from_low_box_slow();
+    go_to_RR_high_goal_iso();
+    score_loader_from_low_box();
     wait(5,seconds);
 }
 
