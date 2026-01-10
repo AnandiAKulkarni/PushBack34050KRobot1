@@ -55,13 +55,13 @@ void step_2(){
   grabber_up();
   chassis.drive_distance(40,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos_low_range();
-  wait(2,seconds);
+  wait(1.5,seconds);
   //score_high_from_low_box_slow();
   go_to_RR_high_goal();
   colorsorts2.stop();
   intake_stop();
   score_high_from_low_box();
-  wait(9,sec);
+  wait(7.5,sec);
   intake_stop();
 }
 
@@ -76,7 +76,7 @@ void step_3(){
   intake_block_low_box();
   go_to_RR_loader();
   score_loader_from_high_box();
-  wait(5,seconds);
+  wait(4.5,seconds);
   chassis.drive_distance(-3);
   chassis.turn_to_angle(45);
   chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
