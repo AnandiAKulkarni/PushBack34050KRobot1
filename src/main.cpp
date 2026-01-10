@@ -149,7 +149,7 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  skills();
+  wait(20,seconds);
 }
 
 /*---------------------------------------------------------------------------*/
@@ -163,7 +163,7 @@ void auto_Isolation(void) {
 /*---------------------------------------------------------------------------*/
 
 void auto_Interaction(void) {
-  skills();
+  wait(120,seconds);
 }
 
 
@@ -205,6 +205,7 @@ void autonomousMain(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
+  wait(500,seconds);
   // // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
   // BackRoller.setVelocity(90, percent);
