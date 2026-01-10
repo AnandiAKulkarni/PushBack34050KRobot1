@@ -12,6 +12,7 @@ vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 
 //Begins at high goal and mostly guards auton points while attempting to score a few extra blocks
 void red_interaction() {
+  wait(0.5,seconds);
   grabber_up();
   chassis.set_heading(0);
   vex::task cs = vex::task(color_sort_blue_top);
@@ -65,6 +66,7 @@ void red_interaction() {
 }
 
 void blue_interaction(){
+  wait(0.5,seconds);
   grabber_up();
   chassis.set_heading(0);
   vex::task cs = vex::task(color_sort);

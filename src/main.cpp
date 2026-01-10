@@ -148,9 +148,7 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*  You must modify the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
-void auto_Isolation(void) {
-  wait(20,seconds);
-}
+
 
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
@@ -162,9 +160,7 @@ void auto_Isolation(void) {
 /*  You must modify the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
-void auto_Interaction(void) {
-  wait(120,seconds);
-}
+
 
 
 /*---------------------------------------------------------------------------*/
@@ -177,6 +173,15 @@ void auto_Interaction(void) {
 /*---------------------------------------------------------------------------*/
 
 bool firstAutoFlag = true;
+int autonnum = 0;
+
+void auto_Isolation(void) {
+  isolation_blue();
+}
+
+void auto_Interaction(void) {
+  blue_interaction();
+}
 
 void autonomousMain(void) {
   // ..........................................................................
@@ -185,7 +190,8 @@ void autonomousMain(void) {
   // When the field goes enabled for the second time this task will start again
   // and we will enter the interaction period. 
   // ..........................................................................
-  if(firstAutoFlag)
+  autonnum++;
+  if(autonnum == 1)
     auto_Isolation();
   else 
     auto_Interaction();
@@ -205,7 +211,6 @@ void autonomousMain(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
-  wait(500,seconds);
   // // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
   // BackRoller.setVelocity(90, percent);
