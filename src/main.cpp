@@ -176,11 +176,11 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  isolation_blue();
+  skills();
 }
 
 void auto_Interaction(void) {
-  blue_interaction();
+  skills();
 }
 
 void autonomousMain(void) {
@@ -252,7 +252,7 @@ void usercontrol(void) {
   //   wait(20, msec); // Sleep the task for a short amount of time to
   //                   // prevent wasted resources.
   // }
-  blue_interaction();
+  skills();
 }
 
 
