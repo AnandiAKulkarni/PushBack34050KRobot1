@@ -57,7 +57,7 @@ void red_interaction() {
   chassis.drive_distance(-10);
   chassis.turn_to_angle(-90);
   wait(0.5,seconds);
-  chassis.drive_distance(48);
+  chassis.drive_distance(48,chassis.get_absolute_heading(),6,6);
   chassis.turn_to_angle(0);
   chassis.drive_with_voltage(-12,-12);
   wait(3,sec);
@@ -110,7 +110,7 @@ void blue_interaction(){
   chassis.drive_distance(-10);
   chassis.turn_to_angle(-90);
   wait(0.5,seconds);
-  chassis.drive_distance(48);
+  chassis.drive_distance(48,chassis.get_absolute_heading(),6,6);
   chassis.turn_to_angle(0);
   chassis.drive_with_voltage(-12,-12);
   wait(3,sec);

@@ -149,7 +149,7 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 /*---------------------------------------------------------------------------*/
 
 void auto_Isolation(void) {
-  isolation_red();
+  skills();
 }
 
 /*---------------------------------------------------------------------------*/
@@ -163,7 +163,7 @@ void auto_Isolation(void) {
 /*---------------------------------------------------------------------------*/
 
 void auto_Interaction(void) {
-  red_interaction();
+  skills();
 }
 
 
@@ -185,7 +185,6 @@ void autonomousMain(void) {
   // When the field goes enabled for the second time this task will start again
   // and we will enter the interaction period. 
   // ..........................................................................
-
   if(firstAutoFlag)
     auto_Isolation();
   else 
@@ -247,7 +246,7 @@ void usercontrol(void) {
   //   wait(20, msec); // Sleep the task for a short amount of time to
   //                   // prevent wasted resources.
   // }
-  red_interaction();
+  blue_interaction();
 }
 
 

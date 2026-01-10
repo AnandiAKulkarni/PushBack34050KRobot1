@@ -85,3 +85,9 @@ void step_3(){
   chassis.turn_to_angle(90); //go to stack 4
   chassis.drive_with_voltage(-12,-12);
 }
+
+void skills() {
+  step_1();
+  step_2();
+  step_3();
+}
