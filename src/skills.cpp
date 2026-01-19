@@ -26,11 +26,11 @@ void go_to_stack_3() {
 void step_1(){
   grabber_up();
   chassis.set_heading(90);
-  chassis.drive_distance(-30);
+  chassis.drive_distance(-25);
   chassis.turn_to_angle(90);
-  chassis.set_coordinates(36,0,chassis.get_absolute_heading());
+  chassis.set_coordinates(41,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
-  chassis.drive_distance(7);
+  chassis.drive_distance(2);
   //chassis.turn_to_angle(0);
   vex::task colorsorts1 = vex::task(color_sort);
   go_to_stack_1();
@@ -47,21 +47,23 @@ void step_1(){
   colorsorts1.stop();
 }
 
-//Robot loads both loaders on the side with the red parkzone
 void step_2(){
   vex::task colorsorts2 = vex::task(color_sort);
   chassis.turn_to_angle(270,6); //to turn counterclockwise
-  chassis.drive_distance(30,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   grabber_up();
-  chassis.drive_distance(40,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(5,chassis.get_absolute_heading(),6,6);
+  grab_stack();
+  chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos_low_range();
-  wait(1.5,seconds);
+  wait(1,seconds);
+  grabber_up();
   //score_high_from_low_box_slow();
   go_to_RR_high_goal();
   colorsorts2.stop();
   intake_stop();
   score_high_from_low_box();
-  wait(7.5,sec);
+  wait(7,sec);
   intake_stop();
 }
 
@@ -69,7 +71,7 @@ void step_3(){
   //starts at hg
   grabber_up();
   //chassis.set_coordinates(-55,-48, 270 );
-  chassis.drive_distance(-5);
+  chassis.drive_distance(-7);
   chassis.turn_to_angle(270);
   set_robot_dist_pos_goal();
   wait(0.1,seconds);
@@ -77,12 +79,14 @@ void step_3(){
   go_to_RR_loader();
   score_loader_from_high_box();
   wait(4.5,seconds);
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-6);
   chassis.turn_to_angle(45);
-  chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(38,chassis.get_absolute_heading(),12,12);
+  score_low_from_high_box(); //bullseye remaining red blocks
+  chassis.drive_distance(-5);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(17,chassis.get_absolute_heading(),12,12);
-  chassis.turn_to_angle(90); //go to stack 4
+  chassis.drive_distance(18,chassis.get_absolute_heading(),12,12);
+  chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
 }
 
