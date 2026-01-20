@@ -184,7 +184,7 @@ void go_to_BL_loader(){
 
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS+0.5,270);
+  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-1.5,270); //offset val used to be -0.5 y val
   chassis.drive_distance(4.5);
 }
 
@@ -203,26 +203,26 @@ void go_to_BR_loader(){
 void go_to_BR_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
-  chassis.drive_distance(9); //used to be 2
+  chassis.drive_distance(9); 
 }
 
 void go_to_BL_high_goal(){
   odom_constants();
   go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
-  chassis.drive_distance(9); //used to be 3.5
+  chassis.drive_distance(9); 
 }
 
 //added 3 for skills offset
 void go_to_RR_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+3.5,90);
-  chassis.drive_distance(9); //used to be 2
+  chassis.drive_distance(9); 
 }
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS-2,90);
-  chassis.drive_distance(9, chassis.get_absolute_heading(), 11, 6); //used to be 2
+  chassis.drive_distance(9, chassis.get_absolute_heading(), 11, 6); 
 }
 
 void go_to_RR_high_goal_no_turn(){
@@ -233,7 +233,7 @@ void go_to_RR_high_goal_no_turn(){
 void go_to_RL_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
-  chassis.drive_distance(9); //used to be 2
+  chassis.drive_distance(9); 
 }
 
 void go_to_red_mid_goal(){

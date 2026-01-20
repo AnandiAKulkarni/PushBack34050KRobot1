@@ -176,7 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  step_3();
+  skills();
 }
 
 void auto_Interaction(void) {
