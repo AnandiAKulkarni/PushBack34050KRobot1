@@ -30,7 +30,7 @@ void step_1(){
   chassis.turn_to_angle(90);
   chassis.set_coordinates(41,0,chassis.get_absolute_heading());
   set_robot_dist_pos();
-  chassis.drive_distance(2);
+  chassis.drive_distance(4);
   //chassis.turn_to_angle(0);
   vex::task colorsorts1 = vex::task(color_sort);
   go_to_stack_1();
@@ -50,9 +50,9 @@ void step_1(){
 void step_2(){
   vex::task colorsorts2 = vex::task(color_sort);
   chassis.turn_to_angle(270,6); //to turn counterclockwise
-  chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(30,chassis.get_absolute_heading(),6,6);
   grabber_up();
-  chassis.drive_distance(5,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),6,6);
   grab_stack();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos_low_range();
@@ -79,13 +79,11 @@ void step_3(){
   go_to_RR_loader();
   score_loader_from_high_box();
   wait(4.5,seconds);
-  chassis.drive_distance(-6);
+  chassis.drive_distance(-3);
   chassis.turn_to_angle(45);
-  chassis.drive_distance(38,chassis.get_absolute_heading(),12,12);
-  score_low_from_high_box(); //bullseye remaining red blocks
-  chassis.drive_distance(-5);
+  chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(18,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(17,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
 }
