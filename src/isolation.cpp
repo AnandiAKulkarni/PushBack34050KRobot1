@@ -5,7 +5,7 @@ void isolation_red(){ //slot 3
     // set_robot_dist_pos();
     grabber.spin(reverse,60,percent);
     chassis.set_coordinates(-45.5,-6, 135);
-    vex:: task colorsortiso = task(color_sort_blue_top);
+    vex:: task colorsortiso = task(color_sort_red_bottom);
     pick_stack_red(); //picks up stack using grabber with color sort on red side
     //grabber.spin(reverse,100,percent);
     //grabber_up_isolation();
@@ -33,7 +33,7 @@ void isolation_blue(){ //slot 4
     // set_robot_dist_pos();
     grabber.spin(reverse,60,percent);
     chassis.set_coordinates(-45.5,-6, 135);
-    vex:: task colorsortiso = task(color_sort);
+    vex:: task colorsortiso = task(color_sort_blue_bottom);
     pick_stack_red(); //picks up stack using grabber with color sort on blue side
     //grabber.spin(reverse,100,percent);
     //grabber_up_isolation();

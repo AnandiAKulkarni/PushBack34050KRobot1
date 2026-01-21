@@ -176,7 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  skills();
+  vex::task cs = vex::task(color_sort_blue_bottom);
 }
 
 void auto_Interaction(void) {

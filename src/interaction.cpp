@@ -15,14 +15,14 @@ void red_interaction() {
   wait(0.5,seconds);
   grabber_up();
   chassis.set_heading(0);
-  vex::task cs = vex::task(color_sort_blue_top);
+  vex::task cs = vex::task(color_sort_red_bottom);
   wait(3,seconds);
   cs.stop();
   intake_stop();
   score_high_from_low_box();
   wait(3,seconds);
   intake_stop();
-  vex::task cs2 = vex::task(color_sort_blue_top);
+  vex::task cs2 = vex::task(color_sort_red_bottom);
   chassis.drive_distance(-9);
 
   chassis.turn_to_angle(-90);
@@ -69,14 +69,14 @@ void blue_interaction(){
   wait(0.5,seconds);
   grabber_up();
   chassis.set_heading(0);
-  vex::task cs = vex::task(color_sort);
+  vex::task cs = vex::task(color_sort_blue_bottom);
   wait(3,seconds);
   cs.stop();
   intake_stop();
   score_high_from_low_box();
   wait(3,seconds);
   intake_stop();
-  vex::task cs2 = vex::task(color_sort);
+  vex::task cs2 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(-9);
 
   chassis.turn_to_angle(-90);

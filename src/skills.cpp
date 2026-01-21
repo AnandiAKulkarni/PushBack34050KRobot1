@@ -32,7 +32,7 @@ void step_1(){
   set_robot_dist_pos();
   chassis.drive_distance(6);
   //chassis.turn_to_angle(0);
-  vex::task colorsorts1 = vex::task(color_sort);
+  vex::task colorsorts1 = vex::task(color_sort_blue_bottom);
   go_to_stack_1();
   pick_up_stack();
   chassis.drive_distance(10);
@@ -48,7 +48,7 @@ void step_1(){
 }
 
 void step_2(){
-  vex::task colorsorts2 = vex::task(color_sort);
+  vex::task colorsorts2 = vex::task(color_sort_blue_bottom);
   chassis.turn_to_angle(270,6); //to turn counterclockwise
   chassis.drive_distance(25,chassis.get_absolute_heading(),8,6);
   grabber.spin(reverse,60,percent);

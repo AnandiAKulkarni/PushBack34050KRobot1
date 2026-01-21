@@ -1,14 +1,16 @@
+enum class GGColor {
+            Unknown   = 0,
+            Red = 1,
+            Blue = 2
+        };
 
-int color_sort();
-int color_sort_blue_top();
+int color_sort_blue_bottom();
+int color_sort_red_bottom();
 
 // Intake methods
 void intake_block_low_box();
 void intake_block_high_box();
 void intake_stop();
-void eject();
-void start_color_sort();
-void stop_color_sort();
 
 // Scoring methods
 void score_low_from_low_box();

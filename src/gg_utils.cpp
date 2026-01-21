@@ -148,13 +148,6 @@ void score_loader_from_high_box(){
   LoaderRoller.spin(forward);
 }
 
-void eject(){
-  Intake.spin(forward);
-  FrontRoller.spin(reverse);
-  BackRoller.spin(forward);
-}
-
-
 //Go to location functions 
 
 bool robot_in_range(float x, float y, float dist){
@@ -289,10 +282,21 @@ void go_to_pos(float x, float y) {
 }
 
 //auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
-int color_sort(){
+int color_sort(GGColor lb){
+  bool lowBoxCheck, highBoxCheck;
+  bool redCheck = VisionSensor.hue() > 350 || VisionSensor.hue() < 20;
+  bool blueCheck = VisionSensor.hue() > 200 && VisionSensor.hue() < 240;
+  if(lb == GGColor::Red){
+    lowBoxCheck = redCheck;
+    highBoxCheck = blueCheck;
+  }
+  if(lb == GGColor::Blue){
+    lowBoxCheck = blueCheck;
+    highBoxCheck = redCheck;
+  }
   while(true){
   //If blue block detected
-  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
+  if ((VisionSensor.isNearObject() && lowBoxCheck)){
     //Stay in low box
     Intake.spin(forward,100,percent);
     LowBox.spin(forward,100,percent);
@@ -301,12 +305,11 @@ int color_sort(){
     HighBox.spin(forward);
     LoaderRoller.spin(forward,2,percent);
     wait(0.2,sec);
-
   }
   else {
     Intake.spin(forward,100,percent);
     // if red block, move up fast
-    if((VisionSensor.isNearObject() && VisionSensor.hue() > 350 || VisionSensor.hue() < 20)){
+    if((VisionSensor.isNearObject() && highBoxCheck)){
       LowBox.spin(reverse,100,percent);
     } 
     else{
@@ -322,43 +325,16 @@ int color_sort(){
   return 0;
 }
 
-
-//auto intakes, make sure to not change intake during this. Red blocksTo Bottom, Blue to Top.
-// To be used for red isolation as we score Red in bottom first.
-int color_sort_blue_top(){
-  while(true){
-  //If red block detected
-   if((VisionSensor.isNearObject() && VisionSensor.hue() > 350 || VisionSensor.hue() < 20)){
-    //Stay in low box
-    Intake.spin(forward,100,percent);
-    LowBox.spin(forward,100,percent);
-    BackRoller.spin(forward);
-    FrontRoller.spin(forward);
-    HighBox.spin(forward);
-    LoaderRoller.spin(forward,2,percent);
-    wait(0.2,sec);
-
-  }
-  else {
-    Intake.spin(forward,100,percent);
-    // if blue block, move up fast
-    
-  if ((VisionSensor.isNearObject() && VisionSensor.hue() > 200 && VisionSensor.hue() < 240)){
-      LowBox.spin(reverse,100,percent);
-    } 
-    else{
-      LowBox.spin(forward,50,percent);
-    }
-    BackRoller.spin(forward);
-    FrontRoller.spin(forward);
-    HighBox.spin(forward);
-    LoaderRoller.spin(forward,2,percent);
-  }
-  wait(5,msec);
-}
+int color_sort_blue_bottom(){
+  color_sort(GGColor::Blue);
   return 0;
 }
-  
+
+int color_sort_red_bottom(){
+  color_sort(GGColor::Red);
+  return 0;
+}
+
 void pick_up_stack(){
   //intake_block_low_box();
   grab_stack();
