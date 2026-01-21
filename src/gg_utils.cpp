@@ -184,7 +184,7 @@ void go_to_BL_loader(){
 
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-1.5,270); //offset val used to be -0.5 y val
+  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-0.8,270); //offset val used to be -0.5 y val
   chassis.drive_distance(4.5);
 }
 
