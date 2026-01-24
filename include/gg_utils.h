@@ -48,6 +48,7 @@ void go_to_red_low_goal_isolation();
 // Stack grabber methods
 void grab_stack();
 void grabber_up();
+void grab_stack_testing();
 void pick_up_stack();
 void grabber_test();
 void set_robot_dist_pos();

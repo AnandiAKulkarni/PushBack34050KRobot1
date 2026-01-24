@@ -42,7 +42,7 @@ void step_1(){
   chassis.drive_distance(50);
   grabber_up();
   go_to_stack_2();
-  grab_stack();
+  grab_stack_testing();
   chassis.drive_distance(10);
   colorsorts1.stop();
 }
@@ -53,7 +53,7 @@ void step_2(){
   chassis.drive_distance(20,chassis.get_absolute_heading(),8,6);
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(15,chassis.get_absolute_heading(),8,6);
-  grab_stack();
+  grab_stack_testing(); //stack 3
   chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos_low_range();
   wait(1,seconds);
