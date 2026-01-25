@@ -290,9 +290,11 @@ void go_to_pos(float x, float y) {
 
 //auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
 int color_sort(GGColor lb){
-  bool lowBoxCheck, highBoxCheck;
-  bool redCheck = VisionSensor.hue() > 350 || VisionSensor.hue() < 20;
-  bool blueCheck = VisionSensor.hue() > 200 && VisionSensor.hue() < 240;
+  bool lowBoxCheck = false;
+  bool highBoxCheck = false;
+  while(true){
+  bool redCheck = (VisionSensor.hue() > 350 || VisionSensor.hue() < 20);
+  bool blueCheck = (VisionSensor.hue() > 200 && VisionSensor.hue() < 240);
   if(lb == GGColor::Red){
     lowBoxCheck = redCheck;
     highBoxCheck = blueCheck;
@@ -301,31 +303,22 @@ int color_sort(GGColor lb){
     lowBoxCheck = blueCheck;
     highBoxCheck = redCheck;
   }
-  while(true){
-  //If blue block detected
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  HighBox.spin(forward);
+  LoaderRoller.spin(forward,2,percent);
+  //If low box block detected, move into low box
   if ((VisionSensor.isNearObject() && lowBoxCheck)){
-    //Stay in low box
-    Intake.spin(forward,100,percent);
+    Intake.spin(forward,0,percent);
     LowBox.spin(forward,100,percent);
-    BackRoller.spin(forward);
-    FrontRoller.spin(forward);
-    HighBox.spin(forward);
-    LoaderRoller.spin(forward,2,percent);
-    wait(0.2,sec);
   }
-  else {
+  else if((VisionSensor.isNearObject() && highBoxCheck)){
+    Intake.spin(forward,0,percent);
+    LowBox.spin(reverse,80,percent);
+  }
+  else{
     Intake.spin(forward,100,percent);
-    // if red block, move up fast
-    if((VisionSensor.isNearObject() && highBoxCheck)){
-      LowBox.spin(reverse,100,percent);
-    } 
-    else{
-      LowBox.spin(forward,50,percent);
-    }
-    BackRoller.spin(forward);
-    FrontRoller.spin(forward);
-    HighBox.spin(forward);
-    LoaderRoller.spin(forward,2,percent);
+    LowBox.spin(forward,50,percent);
   }
   wait(5,msec);
 }

@@ -176,7 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  skills();
+  vex::task cs = vex::task(color_sort_red_bottom);
 }
 
 void auto_Interaction(void) {
@@ -211,6 +211,7 @@ void autonomousMain(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
+  vex::task cs = vex::task(color_sort_blue_bottom);
   // // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
   // BackRoller.setVelocity(90, percent);
@@ -252,7 +253,7 @@ void usercontrol(void) {
   //   wait(20, msec); // Sleep the task for a short amount of time to
   //                   // prevent wasted resources.
   // }
-  skills();
+  //skills();
 }
 
 
