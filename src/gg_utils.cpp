@@ -309,16 +309,16 @@ int color_sort(GGColor lb){
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box
   if ((VisionSensor.isNearObject() && lowBoxCheck)){
-    Intake.spin(forward,0,percent);
+    Intake.spin(forward,80,percent);
     LowBox.spin(forward,100,percent);
   }
   else if((VisionSensor.isNearObject() && highBoxCheck)){
-    Intake.spin(forward,0,percent);
+    Intake.spin(forward,100,percent);
     LowBox.spin(reverse,80,percent);
   }
   else{
     Intake.spin(forward,100,percent);
-    LowBox.spin(forward,50,percent);
+    LowBox.spin(forward,80,percent);
   }
   wait(5,msec);
 }
