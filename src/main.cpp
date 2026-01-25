@@ -177,10 +177,13 @@ int autonnum = 0;
 
 void auto_Isolation(void) {
   vex::task cs = vex::task(color_sort_red_bottom);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(10);
+
 }
 
 void auto_Interaction(void) {
-  skills();
+  
 }
 
 void autonomousMain(void) {
