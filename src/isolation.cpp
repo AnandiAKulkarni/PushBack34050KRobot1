@@ -1,5 +1,41 @@
 #include "vex.h"
 
+void grabber_up_isolation(){
+  grabber.spin(reverse,15,percent); //for no wait time
+}
+
+void go_to_RR_high_goal_iso(){
+  odom_constants();
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-2,90);
+  chassis.drive_distance(9, chassis.get_absolute_heading(), 11, 6); 
+}
+
+void go_to_red_low_goal_isolation(){
+  odom_constants();
+  go_to_pos(-24,-24,45);
+  chassis.drive_distance(4); //tested
+}
+
+void pick_stack_red() {
+  odom_constants();
+  chassis.drive_distance(10);
+  //go_to_pos(-36,-36,45);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),6,6);
+  pick_up_stack();
+  chassis.drive_distance(1);
+ // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
+}
+
+void pick_stack_blue() {
+  odom_constants();
+  go_to_pos(36,36,225);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
+  pick_up_stack();
+  // chassis.turn_to_angle(135); //turn back to not drive into goal and score wrong color + not cross line
+  // chassis.drive_distance(7);
+  // chassis.drive_distance(-1);
+}
+
 void isolation_red(){ //slot 3
     //start at right corner of red park zone facing the stack 135deg
     // set_robot_dist_pos();
@@ -18,13 +54,13 @@ void isolation_red(){ //slot 3
     chassis.drive_distance(13); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
-    score_low_from_low_box(); //red scored
+    score_low_from_low_box(100); //red scored
     wait(1.2, seconds); //finished scoring in low goal
     intake_stop();
     chassis.drive_distance(-45);
-    score_high_from_low_box_slow();
+    score_high_from_low_box(50);
     go_to_RR_high_goal_iso();
-    score_high_from_low_box();
+    score_high_from_low_box(100);
     wait(5,seconds);
 }
 
@@ -46,13 +82,13 @@ void isolation_blue(){ //slot 4
     chassis.drive_distance(13); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
-    score_low_from_low_box(); //blue scored
+    score_low_from_low_box(100); //blue scored
     wait(1.2, seconds); //finished scoring in low goal
     intake_stop();
     chassis.drive_distance(-45);
-    score_high_from_low_box_slow();
+    score_high_from_low_box(50);
     go_to_RR_high_goal_iso();
-    score_high_from_low_box();
+    score_high_from_low_box(100);
     wait(5,seconds);
 }
 

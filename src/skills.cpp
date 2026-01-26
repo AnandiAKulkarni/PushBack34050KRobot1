@@ -5,6 +5,12 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
+void grab_stack_testing(){ //grabber goes down test for stack 2 and 3
+  grabber.spin(forward,100,percent);
+  chassis.drive_distance(5,chassis.get_absolute_heading(), 2.5, 2.5);
+  grabber.spin(forward,90,percent);
+}
+
 void go_to_stack_1() {
   odom_constants();
   go_to_pos(38,38,225);
@@ -29,7 +35,7 @@ void step_1(){
   chassis.drive_distance(-25);
   chassis.turn_to_angle(90);
   chassis.set_coordinates(41,0,chassis.get_absolute_heading());
-  set_robot_dist_pos();
+  set_robot_dist_pos(75,3,3);
   chassis.drive_distance(4);
   //chassis.turn_to_angle(0);
   vex::task colorsorts1 = vex::task(color_sort_blue_bottom);
@@ -55,14 +61,14 @@ void step_2(){
   chassis.drive_distance(15,chassis.get_absolute_heading(),8,6);
   grab_stack_testing(); //stack 3
   chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
-  set_robot_dist_pos_low_range();
+  set_robot_dist_pos(48,5,5);
   wait(1,seconds);
   grabber.spin(reverse,10,percent);
   //score_high_from_low_box_slow();
   go_to_RR_high_goal();
   colorsorts2.stop();
   intake_stop();
-  score_high_from_low_box();
+  score_high_from_low_box(100);
   wait(7,sec);
   intake_stop();
 }
@@ -73,11 +79,11 @@ void step_3(){
   //chassis.set_coordinates(-55,-48, 270 );
   chassis.drive_distance(-7);
   chassis.turn_to_angle(270);
-  set_robot_dist_pos_goal();
+  set_robot_dist_pos(68,7,7);
   wait(10,seconds);
   intake_block_low_box();
   go_to_RR_loader();
-  score_loader_from_high_box();
+  score_loader_from_high_box(100);
   wait(4.5,seconds);
   chassis.drive_distance(-3);
   chassis.turn_to_angle(45);

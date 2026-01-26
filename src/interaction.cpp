@@ -19,7 +19,7 @@ void red_interaction() {
   wait(3,seconds);
   cs.stop();
   intake_stop();
-  score_high_from_low_box();
+  score_high_from_low_box(100);
   wait(3,seconds);
   intake_stop();
   vex::task cs2 = vex::task(color_sort_red_bottom);
@@ -50,7 +50,7 @@ void red_interaction() {
   wait(3,sec);
   cs2.stop();
   intake_stop();
-  score_high_from_low_box();
+  score_high_from_low_box(100);
   wait(5,seconds);
   intake_stop();
 
@@ -73,7 +73,7 @@ void blue_interaction(){
   wait(3,seconds);
   cs.stop();
   intake_stop();
-  score_high_from_low_box();
+  score_high_from_low_box(100);
   wait(3,seconds);
   intake_stop();
   vex::task cs2 = vex::task(color_sort_blue_bottom);
@@ -104,7 +104,7 @@ void blue_interaction(){
   wait(3,sec);
   cs2.stop();
   intake_stop();
-  score_high_from_low_box();
+  score_high_from_low_box(100);
   wait(5,seconds);
   intake_stop();
 

@@ -59,5 +59,5 @@ void auton_1(){
   chassis.drive_distance(60);
   chassis.turn_to_angle(0);
   chassis.drive_distance(10);
-  score_high_from_low_box();
+  score_high_from_low_box(100);
 }

@@ -10,6 +10,10 @@ const float RIGHT_SENSOR_OFFSET = 4.25;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
 
+//--------------------------------------------------------------------------------------------------
+// Testing + Helper Functions
+//--------------------------------------------------------------------------------------------------
+
 /**
  * Sets constants to be more effective for odom movements.
  * For functions like drive_to_point(), it's often better to have
@@ -25,326 +29,12 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-void grab_stack(){ //grabber goes down
-  grabber.spin(forward,90,percent);
-  chassis.drive_distance(5,chassis.get_absolute_heading(), 2.5, 2.5);
-  grabber.spin(forward,20,percent);
-}
-
-void grab_stack_testing(){ //grabber goes down test for stack 2 and 3
-  grabber.spin(forward,100,percent);
-  chassis.drive_distance(5,chassis.get_absolute_heading(), 2.5, 2.5);
-  grabber.spin(forward,90,percent);
-}
-
-void grabber_up(){
-  grabber.spin(reverse,60,percent);
-  wait(.8,sec);
-  grabber.spin(reverse,5,percent);
-}
-
-void grabber_up_isolation(){
-  grabber.spin(reverse,15,percent); //for no wait time
-}
-
-//Intake and scoring functions
-void intake_block_high_box(){
-  Intake.spin(forward);
-  LowBox.spin(reverse);
-  BackRoller.spin(forward);
-  FrontRoller.spin(forward);
-  HighBox.spin(forward);
-}
-
-void intake_block_low_box(){
-  Intake.spin(forward);
-  LowBox.spin(forward);
-}
-
-void intake_stop(){
-  BackRoller.stop(coast);
-  Intake.stop(coast);
-  FrontRoller.stop(coast);
-  LoaderRoller.stop(coast);
-  HighBox.stop(coast);
-  LowBox.stop(coast);
-}
-
-void score_low_from_low_box(){
-  Intake.spin(reverse, 100, percent); //used to have no percent
-  LowBox.spin(reverse, 100, percent);
-}
-
-void score_mid_from_low_box(){
-  Intake.spin(forward);
-  LowBox.spin(reverse);
-  BackRoller.spin(forward);
-  FrontRoller.spin(reverse);
-}
-
-void score_high_from_low_box(){
-  Intake.spin(forward,100,percent);
-  LowBox.spin(reverse,100,percent); 
-  FrontRoller.spin(forward,100,percent);
-  LoaderRoller.spin(reverse,100,percent);
-  BackRoller.spin(forward),100,percent;
-  HighBox.spin(reverse,50,percent);
-}
-
-void score_high_from_low_box_interaction(){
-  Intake.spin(forward,100,percent);
-  LowBox.spin(reverse,100,percent); 
-  FrontRoller.spin(forward,100,percent);
-  LoaderRoller.spin(reverse,100,percent);
-  BackRoller.spin(forward),100,percent;
-  HighBox.spin(reverse,40,percent); //edited to not go into upper basket
-}
-
-void score_high_from_low_box_slow(){
-  Intake.spin(forward, 40, percent);//slower version when on the way to goal
-  LowBox.spin(reverse, 40, percent);
-  FrontRoller.spin(forward,  40, percent);
-  LoaderRoller.spin(reverse, 40, percent);
-  BackRoller.spin(forward, 40, percent);
-  HighBox.spin(reverse, 40, percent);
-}
-
-void score_loader_from_low_box(){
-  Intake.spin(forward);
-  LowBox.spin(reverse);
-  BackRoller.spin(forward,80,percent);
-  FrontRoller.spin(forward, 50, percent);
-  LoaderRoller.spin(forward);
-  HighBox.spin(reverse,50,percent);
-}
-
-void score_low_from_high_box(){
-  Intake.spin(reverse);
-  HighBox.spin(reverse);
-  BackRoller.spin(reverse);
-  FrontRoller.spin(reverse);
-  
-}
-
-void score_low_from_high_box_slow(){
-  Intake.spin(reverse, 50, percent);
-  HighBox.spin(reverse, 50, percent);
-  BackRoller.spin(reverse, 50, percent);
-  FrontRoller.spin(reverse, 50, percent);
-}
-
-void score_mid_from_high_box(){
-  Intake.spin(forward);
-  HighBox.spin(reverse);
-  BackRoller.spin(reverse);
-  FrontRoller.spin(reverse);
-}
-
-void score_high_from_high_box(){
-  Intake.spin(forward);
-  HighBox.spin(reverse);
-  FrontRoller.spin(forward);
-  LoaderRoller.spin(reverse);
-}
-
-void score_loader_from_high_box(){
-  Intake.spin(forward);
-  HighBox.spin(reverse, 50, percent); 
-  BackRoller.spin(reverse, 50, percent);
-  FrontRoller.spin(forward, 50, percent);
-  LoaderRoller.spin(forward);
-}
-
-//Go to location functions 
-
 bool robot_in_range(float x, float y, float dist){
   if(chassis.get_X_position() > x - dist && chassis.get_X_position() < x + dist && chassis.get_Y_position() > y - dist && chassis.get_Y_position() < y + dist) {
     return true;
   }
   return false;
 }
-
-void park_in_red(){
-  odom_constants();
-  go_to_pos(-40,0,90);
-  chassis.drive_distance(-35);
-}
-
-void park_in_blue(){
-  odom_constants();
-  go_to_pos(40,0,90);
-  chassis.drive_distance(-35);
-}
-
-void go_to_BL_loader(){
-  odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS+0.5,90);
-  chassis.drive_distance(4.5);
-}
-
-void go_to_RR_loader(){
-  odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-0.5,270); //offset val used to be -0.5 y val
-  chassis.drive_distance(4.5);
-}
-
-void go_to_RL_loader(){
-  odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-0.5,270);
-  chassis.drive_distance(4.5);
-}
-
-void go_to_BR_loader(){
-  odom_constants();
-  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
-  chassis.drive_distance(4.5);
-}
-
-void go_to_BR_high_goal(){
-  odom_constants();
-  go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
-  chassis.drive_distance(9); 
-}
-
-void go_to_BL_high_goal(){
-  odom_constants();
-  go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
-  chassis.drive_distance(9); 
-}
-
-//added 3 for skills offset
-void go_to_RR_high_goal(){
-  odom_constants();
-  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+3.5,90);
-  chassis.drive_distance(9); 
-}
-
-void go_to_RR_high_goal_iso(){
-  odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,-MAP_HG_Y_ABS-2,90);
-  chassis.drive_distance(9, chassis.get_absolute_heading(), 11, 6); 
-}
-
-void go_to_RR_high_goal_no_turn(){
-  odom_constants();
-  go_to_pos(-(MAP_HG_X_ABS-8),-MAP_HG_Y_ABS);
-}
-
-void go_to_RL_high_goal(){
-  odom_constants();
-  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
-  chassis.drive_distance(9); 
-}
-
-void go_to_red_mid_goal(){
-  odom_constants();
-  go_to_pos(-24,24,135);
-  chassis.drive_distance(13);
-}
-
-void go_to_blue_mid_goal(){
-  odom_constants();
-  go_to_pos(24,-24,315);
-  chassis.drive_distance(13);
-}
-
-void go_to_red_low_goal(){
-  odom_constants();
-  go_to_pos(-24,-24,45);
-  chassis.drive_distance(13); //tested
-}
-
-void go_to_red_low_goal_isolation(){
-  odom_constants();
-  go_to_pos(-24,-24,45);
-  chassis.drive_distance(4); //tested
-}
-
-void go_to_blue_low_goal(){
-  odom_constants();
-  go_to_pos(24,24,225);
-  chassis.drive_distance(13);
-}
-
-void grabber_test(){
-  grabber_up();
-  chassis.drive_distance(16);
-  chassis.drive_distance(4,chassis.get_absolute_heading(),4,4);
-  grab_stack();
-  intake_block_low_box();
-  chassis.drive_distance(10);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(10);
-}
-
-void go_to_pos(float x, float y, float heading){
-  chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
-  chassis.turn_to_angle(heading);
-}
-
-void go_to_pos(float x, float y) {
-  chassis.turn_to_point(x,y);
-  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
-}
-
-//auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
-int color_sort(GGColor lb){
-  bool lowBoxCheck = false;
-  bool highBoxCheck = false;
-  while(true){
-  bool redCheck = (VisionSensor.hue() > 350 || VisionSensor.hue() < 20);
-  bool blueCheck = (VisionSensor.hue() > 200 && VisionSensor.hue() < 240);
-  if(lb == GGColor::Red){
-    lowBoxCheck = redCheck;
-    highBoxCheck = blueCheck;
-  }
-  if(lb == GGColor::Blue){
-    lowBoxCheck = blueCheck;
-    highBoxCheck = redCheck;
-  }
-  BackRoller.spin(forward);
-  FrontRoller.spin(forward);
-  HighBox.spin(forward);
-  LoaderRoller.spin(forward,2,percent);
-  //If low box block detected, move into low box
-  if ((VisionSensor.isNearObject() && lowBoxCheck)){
-    Intake.spin(forward,80,percent);
-    LowBox.spin(forward,100,percent);
-  }
-  else if((VisionSensor.isNearObject() && highBoxCheck)){
-    Intake.spin(forward,100,percent);
-    LowBox.spin(reverse,80,percent);
-  }
-  else{
-    Intake.spin(forward,100,percent);
-    LowBox.spin(forward,80,percent);
-  }
-  wait(5,msec);
-}
-  return 0;
-}
-
-int color_sort_blue_bottom(){
-  color_sort(GGColor::Blue);
-  return 0;
-}
-
-int color_sort_red_bottom(){
-  color_sort(GGColor::Red);
-  return 0;
-}
-
-void pick_up_stack(){
-  //intake_block_low_box();
-  grab_stack();
-  //vex:: task color_sort= task(color_sort);
-  chassis.drive_distance(2);
-}
-
-/**
- * Distance sensor position related methods
- */
 
 double toRadians(double degrees) {
   return degrees * (M_PI / 180.0);
@@ -357,10 +47,10 @@ double normalizeAngle(double angle) {
     return angle;
 }
 
-void set_robot_dist_pos() {
+void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = 72.0;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = maxDist;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
@@ -437,21 +127,306 @@ void set_robot_dist_pos() {
     // Only update if we got valid readings for that axis
     //if (countX > 0) chassis.odom.X_position = sumX / countX;
     //if (countY > 0) chassis.odom.Y_position = sumY / countY;
-    if(countX > 0 && sumX / countX > chassis.get_X_position()-5 && sumX / countX < chassis.get_X_position()+5) {
+    if(countX > 0 && sumX / countX > chassis.get_X_position()-xRange && sumX / countX < chassis.get_X_position()+xRange) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
     }
-    if(countY > 0 && sumY / countY > chassis.get_Y_position()-5 && sumY / countY < chassis.get_Y_position()+5) {
+    if(countY > 0 && sumY / countY > chassis.get_Y_position()-yRange && sumY / countY < chassis.get_Y_position()+yRange) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     }
-// Brain.Screen.clearScreen();
-   Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
-   Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
+    Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
+    Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
     Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
     Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
-    Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
-   Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
-   Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
+    Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
+    wait(0.1,sec);
+}
+
+void grabber_test(){
+  grabber_up();
+  chassis.drive_distance(16);
+  chassis.drive_distance(4,chassis.get_absolute_heading(),4,4);
+  grab_stack();
+  intake_block_low_box();
+  chassis.drive_distance(10);
+  chassis.turn_to_angle(-90);
+  chassis.drive_distance(10);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Accessor Functions
+//--------------------------------------------------------------------------------------------------
+
+float get_MAP_LOADER_Y_ABS(){
+  return MAP_LOADER_Y_ABS;
+}
+
+float get_MAP_LOADER_X_ABS(){
+  return MAP_LOADER_x_ABS;
+}
+
+float get_MAP_HG_Y_ABS(){
+  return MAP_HG_Y_ABS;
+}
+
+float get_MAP_HG_X_ABS(){
+  return MAP_HG_X_ABS;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Stack Grabber Functions
+//--------------------------------------------------------------------------------------------------
+
+void grab_stack(){ //grabber goes down
+  grabber.spin(forward,90,percent);
+  chassis.drive_distance(5,chassis.get_absolute_heading(), 2.5, 2.5);
+  grabber.spin(forward,20,percent);
+}
+
+void grabber_up(){
+  grabber.spin(reverse,60,percent);
+  wait(.8,sec);
+  grabber.spin(reverse,5,percent);
+}
+
+void pick_up_stack(){
+  //intake_block_low_box();
+  grab_stack();
+  //vex:: task color_sort= task(color_sort);
+  chassis.drive_distance(2);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Intake Functions
+//--------------------------------------------------------------------------------------------------
+
+//Intake and scoring functions
+void intake_block_high_box(){
+  Intake.spin(forward);
+  LowBox.spin(reverse);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  HighBox.spin(forward);
+}
+
+void intake_block_low_box(){
+  Intake.spin(forward);
+  LowBox.spin(forward);
+}
+
+void intake_stop(){
+  BackRoller.stop(coast);
+  Intake.stop(coast);
+  FrontRoller.stop(coast);
+  LoaderRoller.stop(coast);
+  HighBox.stop(coast);
+  LowBox.stop(coast);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Intake Functions
+//--------------------------------------------------------------------------------------------------
+
+void score_low_from_low_box(float p){
+  Intake.spin(reverse, p, percent); //used to have no percent
+  LowBox.spin(reverse, p, percent);
+}
+
+void score_mid_from_low_box(float p){
+  Intake.spin(forward, p, percent);
+  LowBox.spin(reverse, p, percent);
+  BackRoller.spin(forward, p, percent);
+  FrontRoller.spin(reverse, p, percent);
+}
+
+void score_high_from_low_box(float p){
+  Intake.spin(forward,p,percent);
+  LowBox.spin(reverse,p,percent); 
+  FrontRoller.spin(forward,p,percent);
+  LoaderRoller.spin(reverse,p,percent);
+  BackRoller.spin(forward),p,percent;
+  HighBox.spin(reverse,0.5*p,percent);
+}
+
+void score_loader_from_low_box(float p){
+  Intake.spin(forward, p, percent);
+  LowBox.spin(reverse, p, percent);
+  BackRoller.spin(forward, 0.8*p, percent);
+  FrontRoller.spin(forward, 0.5*p, percent);
+  LoaderRoller.spin(forward, p, percent);
+  HighBox.spin(reverse,0.5* p, percent);
+}
+
+void score_low_from_high_box(float p){
+  Intake.spin(reverse, p, percent);
+  HighBox.spin(reverse, p, percent);
+  BackRoller.spin(reverse, p, percent);
+  FrontRoller.spin(reverse, p, percent);
+  
+}
+
+void score_mid_from_high_box(float p){
+  Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, p, percent);
+  BackRoller.spin(reverse, p, percent);
+  FrontRoller.spin(reverse, p, percent);
+}
+
+void score_high_from_high_box(float p){
+  Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, p, percent);
+  FrontRoller.spin(forward, p, percent);
+  LoaderRoller.spin(reverse, p, percent);
+}
+
+void score_loader_from_high_box(float p){
+  Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, 0.5*p, percent); 
+  BackRoller.spin(reverse, 0.5*p, percent);
+  FrontRoller.spin(forward, 0.5*p, percent);
+  LoaderRoller.spin(forward, p, percent);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Location Functions
+//--------------------------------------------------------------------------------------------------
+
+
+void go_to_BL_loader(){
+  odom_constants();
+  go_to_pos(MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS+0.5,90);
+  chassis.drive_distance(4.5);
+}
+
+void go_to_RR_loader(){
+  odom_constants();
+  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-0.5,270); //offset val used to be -0.5 y val
+  chassis.drive_distance(4.5);
+}
+
+void go_to_RL_loader(){
+  odom_constants();
+  go_to_pos(-MAP_LOADER_x_ABS, MAP_LOADER_Y_ABS-0.5,270);
+  chassis.drive_distance(4.5);
+}
+
+void go_to_BR_loader(){
+  odom_constants();
+  go_to_pos(MAP_LOADER_x_ABS,MAP_LOADER_Y_ABS-0.5,90);
+  chassis.drive_distance(4.5);
+}
+
+void go_to_BR_high_goal(){
+  odom_constants();
+  go_to_pos(MAP_HG_X_ABS,MAP_HG_Y_ABS,270);
+  chassis.drive_distance(9); 
+}
+
+void go_to_BL_high_goal(){
+  odom_constants();
+  go_to_pos(MAP_HG_X_ABS,-MAP_HG_Y_ABS,270);
+  chassis.drive_distance(9); 
+}
+
+//added 3 for skills offset
+void go_to_RR_high_goal(){
+  odom_constants();
+  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+3.5,90);
+  chassis.drive_distance(9); 
+}
+
+void go_to_RL_high_goal(){
+  odom_constants();
+  go_to_pos(-MAP_HG_X_ABS,MAP_HG_Y_ABS,90);
+  chassis.drive_distance(9); 
+}
+
+void go_to_red_mid_goal(){
+  odom_constants();
+  go_to_pos(-24,24,135);
+  chassis.drive_distance(13);
+}
+
+void go_to_blue_mid_goal(){
+  odom_constants();
+  go_to_pos(24,-24,315);
+  chassis.drive_distance(13);
+}
+
+void go_to_red_low_goal(){
+  odom_constants();
+  go_to_pos(-24,-24,45);
+  chassis.drive_distance(13); //tested
+}
+
+void go_to_blue_low_goal(){
+  odom_constants();
+  go_to_pos(24,24,225);
+  chassis.drive_distance(13);
+}
+
+void go_to_pos(float x, float y, float heading){
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(heading);
+}
+
+void go_to_pos(float x, float y) {
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+}
+
+//--------------------------------------------------------------------------------------------------
+// Color Sort Functions
+//--------------------------------------------------------------------------------------------------
+
+//auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
+int color_sort(GGColor lb){
+  bool lowBoxCheck = false;
+  bool highBoxCheck = false;
+  while(true){
+  bool redCheck = (VisionSensor.hue() > 350 || VisionSensor.hue() < 20);
+  bool blueCheck = (VisionSensor.hue() > 200 && VisionSensor.hue() < 240);
+  if(lb == GGColor::Red){
+    lowBoxCheck = redCheck;
+    highBoxCheck = blueCheck;
+  }
+  if(lb == GGColor::Blue){
+    lowBoxCheck = blueCheck;
+    highBoxCheck = redCheck;
+  }
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward);
+  HighBox.spin(forward);
+  LoaderRoller.spin(forward,2,percent);
+  //If low box block detected, move into low box
+  if ((VisionSensor.isNearObject() && lowBoxCheck)){
+    Intake.spin(forward,80,percent);
+    LowBox.spin(forward,100,percent);
+  }
+  else if((VisionSensor.isNearObject() && highBoxCheck)){
+    Intake.spin(forward,100,percent);
+    LowBox.spin(reverse,80,percent);
+  }
+  else{
+    Intake.spin(forward,100,percent);
+    LowBox.spin(forward,80,percent);
+  }
+  wait(5,msec);
+}
+  return 0;
+}
+
+int color_sort_blue_bottom(){
+  color_sort(GGColor::Blue);
+  return 0;
+}
+
+int color_sort_red_bottom(){
+  color_sort(GGColor::Red);
+  return 0;
 }
 
 void set_robot_dist_pos_goal() {
@@ -646,24 +621,4 @@ void set_robot_dist_pos_low_range() {
     Brain.Screen.printAt(5,120, "left dist: %f", LeftDistance.objectDistance(inches));
    Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
    Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
-}
-
-void pick_stack_red() {
-  odom_constants();
-  chassis.drive_distance(10);
-  //go_to_pos(-36,-36,45);
-  chassis.drive_distance(4.7,chassis.get_absolute_heading(),6,6);
-  pick_up_stack();
-  chassis.drive_distance(1);
- // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
-}
-
-void pick_stack_blue() {
-  odom_constants();
-  go_to_pos(36,36,225);
-  chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
-  pick_up_stack();
-  // chassis.turn_to_angle(135); //turn back to not drive into goal and score wrong color + not cross line
-  // chassis.drive_distance(7);
-  // chassis.drive_distance(-1);
 }
