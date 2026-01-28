@@ -385,6 +385,7 @@ void go_to_pos(float x, float y) {
 
 //auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
 int color_sort(GGColor lb){
+  intake_stop();
   bool lowBoxCheck = false;
   bool highBoxCheck = false;
   while(true){
@@ -398,9 +399,9 @@ int color_sort(GGColor lb){
     lowBoxCheck = blueCheck;
     highBoxCheck = redCheck;
   }
-  BackRoller.spin(forward);
-  FrontRoller.spin(forward);
-  HighBox.spin(forward);
+  BackRoller.spin(forward,100,percent);
+  FrontRoller.spin(forward,10,percent);
+  HighBox.spin(forward,100,percent);
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box
   if ((VisionSensor.isNearObject() && lowBoxCheck)){
