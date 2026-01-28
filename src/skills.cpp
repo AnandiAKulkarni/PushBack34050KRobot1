@@ -28,7 +28,6 @@ void go_to_stack_3() {
 }
 
 //Robot leaves the park zone, turns, and drives to pick up the first stack of 3 on skills path
-
 void step_1(){
   grabber_up();
   chassis.set_heading(90);
@@ -46,11 +45,13 @@ void step_1(){
   //second stack, 9 blocks
   chassis.turn_to_angle(150,6);
   chassis.drive_distance(50);
-  grabber_up();
+  grabber.spin(reverse,50,percent);
+  //grabber_up();
   go_to_stack_2();
   grab_stack_testing();
   chassis.drive_distance(10);
   colorsorts1.stop();
+  intake_stop();
 }
 
 void step_2(){
@@ -80,7 +81,7 @@ void step_3(){
   chassis.drive_distance(-7);
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(10,seconds);
+  wait(0.5,seconds);
   intake_block_low_box();
   go_to_RR_loader();
   score_loader_from_high_box(100);
@@ -89,7 +90,7 @@ void step_3(){
   chassis.turn_to_angle(45);
   chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(17,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(23,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
 }

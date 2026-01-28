@@ -5,8 +5,8 @@ const float MAP_HG_Y_ABS = 48; //vex official value is 48
 const float MAP_LOADER_x_ABS = 55;
 const float MAP_HG_X_ABS = 40;
 const float FRONT_SENSOR_OFFSET = 6; 
-const float LEFT_SENSOR_OFFSET  = 4.25;
-const float RIGHT_SENSOR_OFFSET = 4.25;
+const float LEFT_SENSOR_OFFSET  = 7.50;
+const float RIGHT_SENSOR_OFFSET = 7.50;
 const double FIELD_WIDTH = 144;
 const double WALL_TO_CENTER = FIELD_WIDTH / 2.0;
 
@@ -223,6 +223,7 @@ void intake_stop(){
   LoaderRoller.stop(coast);
   HighBox.stop(coast);
   LowBox.stop(coast);
+  
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -302,7 +303,7 @@ void go_to_BL_loader(){
 
 void go_to_RR_loader(){
   odom_constants();
-  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-0.5,270); //offset val used to be -0.5 y val
+  go_to_pos(-MAP_LOADER_x_ABS,-MAP_LOADER_Y_ABS-0.3,270); //offset val used to be -0.5 y val
   chassis.drive_distance(4.5);
 }
 
@@ -333,7 +334,7 @@ void go_to_BL_high_goal(){
 //added 3 for skills offset
 void go_to_RR_high_goal(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+3.5,90);
+  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+1.5,90);
   chassis.drive_distance(9); 
 }
 
