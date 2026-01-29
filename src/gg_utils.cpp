@@ -399,7 +399,7 @@ int color_sort(GGColor lb){
     highBoxCheck = redCheck;
   }
   BackRoller.spin(forward);
-  FrontRoller.spin(forward);
+  FrontRoller.spin(forward,50,percent);
   HighBox.spin(forward);
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box
