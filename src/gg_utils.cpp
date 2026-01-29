@@ -385,6 +385,7 @@ void go_to_pos(float x, float y) {
 
 //auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
 int color_sort(GGColor lb){
+  intake_stop();
   bool lowBoxCheck = false;
   bool highBoxCheck = false;
   while(true){
