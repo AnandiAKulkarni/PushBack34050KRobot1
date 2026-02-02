@@ -176,11 +176,12 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  skills();
+  score_loader_from_high_box(100);
+
 }
 
 void auto_Interaction(void) {
-  skills();
+  score_loader_from_high_box(100);
 }
 
 void autonomousMain(void) {
