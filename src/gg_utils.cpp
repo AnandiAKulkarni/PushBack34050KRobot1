@@ -258,7 +258,7 @@ void score_mid_from_low_box(float p){
 void score_high_from_low_box(float p){
   Intake.spin(forward,p,percent);
   LowBox.spin(reverse,p,percent); 
-  FrontRoller.spin(forward,p,percent);
+  FrontRoller.spin(forward,0.5*p,percent);
   LoaderRoller.spin(reverse,p,percent);
   BackRoller.spin(forward),p,percent;
   HighBox.spin(reverse,0.5*p,percent);
