@@ -37,7 +37,7 @@ void red_interaction() {
   chassis.drive_distance(-6);
   chassis.turn_to_angle(-90);
   set_robot_dist_pos(30,4,4);
-  wait(8,seconds);
+  wait(1,seconds);
   chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
 
@@ -49,7 +49,7 @@ void red_interaction() {
   chassis.drive_distance(-60,90,6,6);
   go_to_pos(-48,-48,-90);
   set_robot_dist_pos(30,4,4);
-  wait(8,seconds);
+  wait(3,seconds);
 
   //score picked up blocks in hg
   go_to_RR_high_goal();
@@ -60,7 +60,7 @@ void red_interaction() {
   
   //go to park
   chassis.drive_distance(-6);
-  go_to_pos(-30,-54,180);
+  go_to_pos(-30,-54,90);
   chassis.drive_with_voltage(-12,-12);
   wait(3,seconds);
   chassis.drive_stop(coast);
