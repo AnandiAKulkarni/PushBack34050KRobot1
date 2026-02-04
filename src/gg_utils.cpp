@@ -129,19 +129,32 @@ void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
     //if (countY > 0) chassis.odom.Y_position = sumY / countY;
     if(countX > 0 && sumX / countX > chassis.get_X_position()-xRange && sumX / countX < chassis.get_X_position()+xRange) {
       chassis.set_coordinates(sumX / countX, chassis.get_Y_position(), chassis.get_absolute_heading());
+    } else {
+        Brain.Screen.printAt(5,180, "Xgap too much");
+        printPosition(sumX / countX, sumY / countY);
+        // wait(5,sec); uncomment when debugging
     }
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-yRange && sumY / countY < chassis.get_Y_position()+yRange) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
+    } else {
+        Brain.Screen.printAt(5,200, "Ygap too much");
+        printPosition(sumX / countX, sumY / countY);
+        // wait(5,sec); uncomment when debugging
     }
+    
+    printPosition(sumX / countX, sumY / countY);
+    wait(0.1,sec);
+}
+
+void printPosition(float newX, float newY) {
     Brain.Screen.printAt(5,20, "Odom x: %f", chassis.get_X_position());
     Brain.Screen.printAt(5,40, "Odom y: %f", chassis.get_Y_position());
     Brain.Screen.printAt(5,60, "Odom Heading: %f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5,80, "new x: %f", sumX / countX);
-    Brain.Screen.printAt(5,100, "new y: %f", sumY / countY);
+    Brain.Screen.printAt(5,80, "new x: %f", newX);
+    Brain.Screen.printAt(5,100, "new y: %f", newY);
     Brain.Screen.printAt(5,120, "front dist %f", FrontDistance.objectDistance(inches));
     Brain.Screen.printAt(5,140, "left dist: %f", LeftDistance.objectDistance(inches));
     Brain.Screen.printAt(5,160, "right dist: %f", RightDistance.objectDistance(inches));
-    wait(0.1,sec);
 }
 
 void grabber_test(){
@@ -245,7 +258,7 @@ void score_mid_from_low_box(float p){
 void score_high_from_low_box(float p){
   Intake.spin(forward,p,percent);
   LowBox.spin(reverse,p,percent); 
-  FrontRoller.spin(forward,p,percent);
+  FrontRoller.spin(forward,0.5*p,percent);
   LoaderRoller.spin(reverse,p,percent);
   BackRoller.spin(forward),p,percent;
   HighBox.spin(reverse,0.5*p,percent);
@@ -283,7 +296,7 @@ void score_high_from_high_box(float p){
 }
 
 void score_loader_from_high_box(float p){
-  Intake.spin(forward, p, percent);
+  Intake.spin(reverse, p, percent);
   HighBox.spin(reverse, 0.5*p, percent); 
   BackRoller.spin(reverse, 0.5*p, percent);
   FrontRoller.spin(forward, 0.5*p, percent);
@@ -399,9 +412,9 @@ int color_sort(GGColor lb){
     lowBoxCheck = blueCheck;
     highBoxCheck = redCheck;
   }
-  BackRoller.spin(forward,100,percent);
-  FrontRoller.spin(forward,10,percent);
-  HighBox.spin(forward,100,percent);
+  BackRoller.spin(forward);
+  FrontRoller.spin(forward,50,percent);
+  HighBox.spin(forward);
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box
   if ((VisionSensor.isNearObject() && lowBoxCheck)){
