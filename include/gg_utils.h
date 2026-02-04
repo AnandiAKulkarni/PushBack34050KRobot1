@@ -30,6 +30,15 @@ void score_mid_from_high_box(float p);
 void score_high_from_high_box(float p);
 void score_loader_from_high_box(float p);
 
+void score_low_from_low_box();
+void score_mid_from_low_box();
+void score_high_from_low_box();
+void score_loader_from_low_box();
+void score_low_from_high_box();
+void score_mid_from_high_box();
+void score_high_from_high_box();
+void score_loader_from_high_box();
+
 // Location specific methods
 void go_to_red_low_goal();//
 void go_to_blue_low_goal();//

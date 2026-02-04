@@ -303,6 +303,75 @@ void score_loader_from_high_box(float p){
   LoaderRoller.spin(forward, p, percent);
 }
 
+void score_low_from_low_box(){
+    float p = 100;
+  Intake.spin(reverse, p, percent); //used to have no percent
+  LowBox.spin(reverse, p, percent);
+}
+
+void score_mid_from_low_box(){
+    float p = 100;
+  Intake.spin(forward, p, percent);
+  LowBox.spin(reverse, p, percent);
+  BackRoller.spin(forward, p, percent);
+  FrontRoller.spin(reverse, p, percent);
+}
+
+void score_high_from_low_box(){
+    float p = 100;
+  Intake.spin(forward,p,percent);
+  LowBox.spin(reverse,p,percent); 
+  FrontRoller.spin(forward,0.5*p,percent);
+  LoaderRoller.spin(reverse,p,percent);
+  BackRoller.spin(forward,p,percent);
+  HighBox.spin(reverse,0.5*p,percent);
+}
+
+void score_loader_from_low_box(){
+    float p = 100;
+  Intake.spin(forward, p, percent);
+  LowBox.spin(reverse, p, percent);
+  BackRoller.spin(forward, 0.8*p, percent);
+  FrontRoller.spin(forward, 0.5*p, percent);
+  LoaderRoller.spin(forward, p, percent);
+  HighBox.spin(reverse,0.5* p, percent);
+}
+
+void score_low_from_high_box(){
+    float p = 100;
+  Intake.spin(reverse, p, percent);
+  HighBox.spin(reverse, p, percent);
+  BackRoller.spin(reverse, p, percent);
+  FrontRoller.spin(reverse, p, percent);
+  
+}
+
+void score_mid_from_high_box(){
+  float p = 100;
+  Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, p, percent);
+  BackRoller.spin(reverse, p, percent);
+  FrontRoller.spin(reverse, p, percent);
+}
+
+void score_high_from_high_box(){
+  float p = 100;
+  Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, p, percent);
+  FrontRoller.spin(forward, p, percent);
+  LoaderRoller.spin(reverse, p, percent);
+}
+
+void score_loader_from_high_box(){
+  float p=100;
+  Intake.spin(reverse, p, percent);
+  HighBox.spin(reverse, 0.5*p, percent); 
+  BackRoller.spin(reverse, 0.5*p, percent);
+  FrontRoller.spin(forward, 0.5*p, percent);
+  LoaderRoller.spin(forward, p, percent);
+}
+
+
 //--------------------------------------------------------------------------------------------------
 // Location Functions
 //--------------------------------------------------------------------------------------------------
