@@ -91,7 +91,7 @@ void step_3(){
   chassis.turn_to_angle(45);
   chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(23,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(19,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
 }
