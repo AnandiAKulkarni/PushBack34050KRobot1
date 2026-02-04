@@ -261,7 +261,7 @@ void score_high_from_low_box(float p){
   FrontRoller.spin(forward,0.5*p,percent);
   LoaderRoller.spin(reverse,p,percent);
   BackRoller.spin(forward,p,percent);
-  HighBox.spin(reverse,0.5*p,percent);
+  HighBox.spin(reverse,0.3*p,percent);
 }
 
 void score_loader_from_low_box(float p){
@@ -270,7 +270,7 @@ void score_loader_from_low_box(float p){
   BackRoller.spin(forward, 0.8*p, percent);
   FrontRoller.spin(forward, 0.5*p, percent);
   LoaderRoller.spin(forward, p, percent);
-  HighBox.spin(reverse,0.5* p, percent);
+  HighBox.spin(reverse,p, percent);
 }
 
 void score_low_from_high_box(float p){
@@ -324,7 +324,7 @@ void score_high_from_low_box(){
   FrontRoller.spin(forward,0.5*p,percent);
   LoaderRoller.spin(reverse,p,percent);
   BackRoller.spin(forward,p,percent);
-  HighBox.spin(reverse,0.5*p,percent);
+  HighBox.spin(forward,p,percent);
 }
 
 void score_loader_from_low_box(){
