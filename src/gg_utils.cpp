@@ -47,10 +47,14 @@ double normalizeAngle(double angle) {
     return angle;
 }
 
-void set_robot_dist_pos(float maxDist, float xRange, float yRange) {
+void set_robot_dist_pos(float maxDist, float xRange, float yRange)  {
+set_robot_dist_pos(maxDist, maxDist, maxDist, xRange,  yRange);
+}
+
+void set_robot_dist_pos(float maxFDist, float maxLDist, float maxRDist, float xRange, float yRange) {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = maxDist;        // Ignore readings beyond this (inches)
+    const double MAX_DIST = maxFDist;        // Ignore readings beyond this (inches)
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
