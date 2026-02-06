@@ -54,7 +54,7 @@ set_robot_dist_pos(maxDist, maxDist, maxDist, xRange,  yRange);
 void set_robot_dist_pos(float maxFDist, float maxLDist, float maxRDist, float xRange, float yRange) {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
-    const double MAX_DIST = maxFDist;        // Ignore readings beyond this (inches)
+
     
     // --- VARIABLES FOR AVERAGING ---
     double sumX = 0, sumY = 0;
@@ -69,19 +69,21 @@ void set_robot_dist_pos(float maxFDist, float maxLDist, float maxRDist, float xR
         double rawDist;
         double mountAngle;
         double offsetDist;
+        double maxDist;
+
     };
 
     Sensor sensors[] = {
-        {FrontDistance.objectDistance(inches),   0.0, FRONT_SENSOR_OFFSET}, // Front
-        {LeftDistance.objectDistance(inches),  -90.0, LEFT_SENSOR_OFFSET},  // Left points -90 relative to front
-        {RightDistance.objectDistance(inches),  90.0, RIGHT_SENSOR_OFFSET}  // Right points +90 relative to front
+        {FrontDistance.objectDistance(inches),   0.0, FRONT_SENSOR_OFFSET, maxFDist}, // Front
+        {LeftDistance.objectDistance(inches),  -90.0, LEFT_SENSOR_OFFSET, maxLDist},  // Left points -90 relative to front
+        {RightDistance.objectDistance(inches),  90.0, RIGHT_SENSOR_OFFSET, maxRDist}  // Right points +90 relative to front
     };
     
     // 3. Process Each Sensor
     int cardinal;
     for (Sensor s : sensors) {
         // Skip invalid readings
-        if (s.rawDist <= 0 || s.rawDist > MAX_DIST) continue;
+        if (s.rawDist <= 0 || s.rawDist > maxDist) continue;
 
         // A. Calculate Global Angle of this specific sensor
         double globalAngle = normalizeAngle(robotHeading + s.mountAngle);

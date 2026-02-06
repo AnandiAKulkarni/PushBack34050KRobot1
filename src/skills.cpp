@@ -63,7 +63,8 @@ void step_2(){
   chassis.drive_distance(15,chassis.get_absolute_heading(),8,6);
   grab_stack_testing(); //stack 3
   chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
-  set_robot_dist_pos(48,7,7);
+  //set_robot_dist_pos(48,7,7);
+  set_robot_dist_pos(48, 55, 20, 7, 7)
   wait(5,seconds);
   grabber.spin(reverse,10,percent);
   //score_high_from_low_box_slow();

@@ -62,6 +62,7 @@ void pick_up_stack();
 
 //Helper / Testing methods
 void set_robot_dist_pos(float maxDist, float xRange, float yRange);
+void set_robot_dist_pos(float maxFDist, float maxLDist, float maxRDist, float xRange, float yRange);
 void odom_constants();
 bool robot_in_range(float x, float y, float dist);
 void grabber_test();
