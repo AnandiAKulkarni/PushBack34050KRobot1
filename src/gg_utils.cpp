@@ -83,7 +83,7 @@ void set_robot_dist_pos(float maxFDist, float maxLDist, float maxRDist, float xR
     int cardinal;
     for (Sensor s : sensors) {
         // Skip invalid readings
-        if (s.rawDist <= 0 || s.rawDist > maxDist) continue;
+        if (s.rawDist <= 0 || s.rawDist > s.maxDist) continue;
 
         // A. Calculate Global Angle of this specific sensor
         double globalAngle = normalizeAngle(robotHeading + s.mountAngle);
