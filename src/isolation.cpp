@@ -7,7 +7,7 @@ void grabber_up_isolation(){
 void go_to_RR_high_goal_iso(){
   odom_constants();
   go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-2,90);
-  chassis.drive_distance(9, chassis.get_absolute_heading(), 11, 6); 
+  chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
 void go_to_red_low_goal_isolation(){
@@ -20,7 +20,7 @@ void pick_stack_red() {
   odom_constants();
   chassis.drive_distance(10);
   //go_to_pos(-36,-36,45);
-  chassis.drive_distance(4.7,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),7,6);
   pick_up_stack();
   chassis.drive_distance(1);
  // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
@@ -54,8 +54,8 @@ void isolation_red(){ //slot 3
     chassis.drive_distance(13); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
-    score_low_from_low_box(90); //red scored
-    wait(1.1, seconds); //finished scoring in low goal
+    score_low_from_low_box(100); //red scored
+    wait(1.2, seconds); //finished scoring in low goal
     intake_stop();
     chassis.drive_distance(-45);
     score_high_from_low_box(50);
