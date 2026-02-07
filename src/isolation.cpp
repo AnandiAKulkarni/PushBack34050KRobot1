@@ -54,8 +54,8 @@ void isolation_red(){ //slot 3
     chassis.drive_distance(13); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
-    score_low_from_low_box(100); //red scored
-    wait(1.2, seconds); //finished scoring in low goal
+    score_low_from_low_box(90); //red scored
+    wait(1.1, seconds); //finished scoring in low goal
     intake_stop();
     chassis.drive_distance(-45);
     score_high_from_low_box(50);
