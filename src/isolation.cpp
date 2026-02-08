@@ -1,7 +1,7 @@
 #include "vex.h"
 
 void grabber_up_isolation(){
-  grabber.spin(reverse,15,percent); //for no wait time
+  grabber.spin(reverse,20,percent); //for no wait time
 }
 
 void go_to_RR_high_goal_iso(){
@@ -16,7 +16,7 @@ void go_to_red_low_goal_isolation(){
   chassis.drive_distance(4); //tested
 }
 
-void pick_stack_red() {
+void pick_stack_iso() {
   odom_constants();
   chassis.drive_distance(10);
   //go_to_pos(-36,-36,45);
@@ -26,38 +26,25 @@ void pick_stack_red() {
  // chassis.turn_to_angle(315); //turn back to not drive into goal and score wrong color + not cross line
 }
 
-void pick_stack_blue() {
-  odom_constants();
-  go_to_pos(36,36,225);
-  chassis.drive_distance(4.7,chassis.get_absolute_heading(),5,6);
-  pick_up_stack();
-  // chassis.turn_to_angle(135); //turn back to not drive into goal and score wrong color + not cross line
-  // chassis.drive_distance(7);
-  // chassis.drive_distance(-1);
-}
-
 void isolation_red(){ //slot 3
     //start at right corner of red park zone facing the stack 135deg
     // set_robot_dist_pos();
     grabber.spin(reverse,60,percent);
     chassis.set_coordinates(-45.5,-6, 135);
     vex:: task colorsortiso = task(color_sort_red_bottom);
-    pick_stack_red(); //picks up stack using grabber with color sort on red side
-    //grabber.spin(reverse,100,percent);
-    //grabber_up_isolation();
+    pick_stack_iso(); //picks up stack using grabber with color sort on red side
     chassis.drive_distance(10);
     chassis.drive_distance(-10);
-    //grabber.spin(reverse,100,percent);
     grabber_up_isolation();
     go_to_red_low_goal_isolation();
     grabber.spin(reverse,100,percent); //fast ver to not hit low goal
-    chassis.drive_distance(13); //drive more forward to goal
+    chassis.drive_distance(13, chassis.get_absolute_heading(), 11, 6); //drive more forward to goal
     grabber_up_isolation();
     colorsortiso.stop();
     score_low_from_low_box(100); //red scored
-    wait(1.2, seconds); //finished scoring in low goal
+    wait(1.25, seconds); //finished scoring in low goal
     intake_stop();
-    chassis.drive_distance(-45);
+    chassis.drive_distance(-45,chassis.get_absolute_heading(), 12, 6);
     score_high_from_low_box(50);
     go_to_RR_high_goal_iso();
     score_high_from_low_box(100);
@@ -70,9 +57,7 @@ void isolation_blue(){ //slot 4
     grabber.spin(reverse,60,percent);
     chassis.set_coordinates(-45.5,-6, 135);
     vex:: task colorsortiso = task(color_sort_blue_bottom);
-    pick_stack_red(); //picks up stack using grabber with color sort on blue side
-    //grabber.spin(reverse,100,percent);
-    //grabber_up_isolation();
+    pick_stack_iso(); //picks up stack using grabber with color sort on blue side
     chassis.drive_distance(10);
     chassis.drive_distance(-10);
     //grabber.spin(reverse,100,percent);
