@@ -38,6 +38,14 @@ void go_to_RR_high_goal_interaction(){
   chassis.drive_distance(-0.5);
 }
 
+void go_to_BR_high_goal_interaction(){
+  odom_constants();
+  go_to_pos(get_MAP_HG_X_ABS()-0.5,get_MAP_HG_Y_ABS(),90);
+  chassis.drive_distance(7); 
+  drive_until_bump();
+  chassis.drive_distance(-0.5);
+}
+
 //Begins at high goal and mostly guards auton points while attempting to score a few extra blocks
 void red_interaction_aisle() {
   grabber_up();
@@ -96,13 +104,117 @@ void red_interaction_aisle() {
 }
 
 void blue_interaction_aisle(){
+  grabber_up();
+  int blockCounter = 0;
+  vex::task colorSort = vex::task(color_sort_blue_bottom);
+  wait(0.5,seconds);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  wait(0.5,seconds);
+  //check if isolation ended well, if not go to mid goal
+  if(!(robot_in_range(34,48, 4))) {
+    go_to_BR_high_goal_interaction();
+  }
+  else{
+    chassis.set_coordinates(34,48,90);
+  }
+  wait(1,sec);
+  colorSort.stop();
+  intake_stop();
+  score_high_from_low_box(100);
+  wait(5,seconds);
+  intake_stop();
+  vex::task colorSort2 = vex::task(color_sort_blue_bottom);
+
+  //going out to pick up blocks near the loader
+  chassis.drive_distance(-6);
+  chassis.turn_to_angle(90);
+  set_robot_dist_pos(30,4,4);
+  wait(1,seconds);
+  chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
+
+  //go down the aisle
+  go_to_pos(39,61,90);
+  chassis.drive_distance(60,180,4,4);
+  wait(1,seconds);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(-60,180,6,6);
+  go_to_pos(48,48,180);
+  chassis.drive_stop(hold);
+  set_robot_dist_pos(30,4,4);
+  wait(3,seconds);
+
+  //score picked up blocks in hg
+  go_to_BR_high_goal_interaction();
+  colorSort2.stop();
+  intake_stop();
+  score_high_from_low_box(100);
+  wait(10,seconds);
   
+  //go to park
+  chassis.drive_distance(-6);
+  go_to_pos(30,0,180);
+  chassis.drive_with_voltage(-12,-12);
+  wait(3,seconds);
+  chassis.drive_stop(coast);
 }
 
 void red_interaction_park(){
-  
+  grabber_up();
+  int blockCounter = 0;
+  vex::task colorSort = vex::task(color_sort_red_bottom);
+  wait(0.5,seconds);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  wait(0.5,seconds);
+  //check if isolation ended well, if not go to mid goal
+  if(!(robot_in_range(-34,-48, 4))) {
+    go_to_RR_high_goal_interaction();
+  }
+  else{
+    chassis.set_coordinates(-34,-48,90);
+  }
+  wait(1,sec);
+  colorSort.stop();
+  intake_stop();
+  score_high_from_low_box(100);
+  wait(5,seconds);
+  intake_stop();
+  vex::task colorSort2 = vex::task(color_sort_red_bottom);
+
+  //park
+  chassis.drive_distance(-6);
+  go_to_pos(-30,0,90);
+  chassis.drive_with_voltage(-12,-12);
+  wait(3,seconds);
+  chassis.drive_stop(coast);
 }
 
 void blue_interaction_park(){
-  
+  grabber_up();
+  int blockCounter = 0;
+  vex::task colorSort = vex::task(color_sort_blue_bottom);
+  wait(0.5,seconds);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  wait(0.5,seconds);
+  //check if isolation ended well, if not go to mid goal
+  if(!(robot_in_range(34,48, 4))) {
+    go_to_BR_high_goal_interaction();
+  }
+  else{
+    chassis.set_coordinates(34,48,90);
+  }
+  wait(1,sec);
+  colorSort.stop();
+  intake_stop();
+  score_high_from_low_box(100);
+  wait(5,seconds);
+  intake_stop();
+  vex::task colorSort2 = vex::task(color_sort_blue_bottom);
+
+  //park
+  chassis.drive_distance(-6);
+  go_to_pos(30,0,180);
+  chassis.drive_with_voltage(-12,-12);
+  wait(3,seconds);
+  chassis.drive_stop(coast);
 }
