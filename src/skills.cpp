@@ -53,7 +53,7 @@ void step_1(){
   chassis.drive_distance(10);
   colorsorts1.stop();
   intake_stop();
-}
+} 
 
 void step_2(){
   vex::task colorsorts2 = vex::task(color_sort_blue_bottom);
@@ -67,13 +67,12 @@ void step_2(){
   grabber.spin(reverse,10,percent);
   wait(0.5,sec);
   set_robot_dist_pos(48, 55, 20, 7, 7);
-  wait(0.5,seconds);
-  //score_high_from_low_box_slow();
+  chassis.drive_distance(2);
   go_to_RR_high_goal();
   colorsorts2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(8.5,sec);
+  wait(9,sec);
   intake_stop();
 }
 
@@ -84,16 +83,16 @@ void step_3(){
   chassis.drive_distance(-7);
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(5,seconds);
+  wait(0.1,seconds);
   intake_block_low_box();
   go_to_RR_loader();
   score_loader_from_high_box(100);
-  wait(7,seconds);
+  wait(6,seconds);
   chassis.drive_distance(-3);
   chassis.turn_to_angle(45);
   chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(19,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(20,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
 }
