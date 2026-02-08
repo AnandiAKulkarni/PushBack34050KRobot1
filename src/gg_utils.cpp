@@ -138,14 +138,14 @@ void set_robot_dist_pos(float maxFDist, float maxLDist, float maxRDist, float xR
     } else {
         Brain.Screen.printAt(5,180, "Xgap too much");
         printPosition(sumX / countX, sumY / countY);
-        // wait(5,sec); uncomment when debugging
+        // wait(5,sec);// uncomment when debugging
     }
     if(countY > 0 && sumY / countY > chassis.get_Y_position()-yRange && sumY / countY < chassis.get_Y_position()+yRange) {
       chassis.set_coordinates(chassis.get_X_position(), sumY / countY, chassis.get_absolute_heading());
     } else {
         Brain.Screen.printAt(5,200, "Ygap too much");
         printPosition(sumX / countX, sumY / countY);
-        // wait(5,sec); uncomment when debugging
+        // wait(5,sec); //uncomment when debugging
     }
     
     printPosition(sumX / countX, sumY / countY);
@@ -487,8 +487,8 @@ int color_sort(GGColor lb){
     lowBoxCheck = blueCheck;
     highBoxCheck = redCheck;
   }
-  BackRoller.spin(forward);
-  FrontRoller.spin(forward,50,percent);
+  BackRoller.spin(forward,100,percent);
+  FrontRoller.spin(forward,10,percent);
   HighBox.spin(forward);
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box

@@ -64,10 +64,9 @@ void step_2(){
   grab_stack_testing(); //stack 3
   chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
   //set_robot_dist_pos(48,7,7);
+  set_robot_dist_pos(48, 55, 20, 20, 20);
+  wait(0.5,seconds);
   grabber.spin(reverse,10,percent);
-  wait(0.5,sec);
-  set_robot_dist_pos(48, 55, 20, 7, 7);
-  chassis.drive_distance(2);
   go_to_RR_high_goal();
   colorsorts2.stop();
   intake_stop();
