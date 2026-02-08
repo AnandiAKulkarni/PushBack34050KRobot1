@@ -176,11 +176,11 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  skills();
+  isolation_red();
 }
 
 void auto_Interaction(void) {
-  red_interaction();
+  red_interaction_aisle();
 }
 
 void autonomousMain(void) {
@@ -211,7 +211,9 @@ void autonomousMain(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
-  red_interaction();
+  grabber_up();
+  drive_until_bump();
+  chassis.drive_distance(-5);
   //vex::task cs = vex::task(color_sort_blue_bottom);
   // // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
