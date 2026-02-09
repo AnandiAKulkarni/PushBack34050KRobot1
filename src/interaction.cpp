@@ -73,7 +73,7 @@ void red_interaction_aisle() {
   chassis.drive_distance(-6);
   chassis.turn_to_angle(-90);
   set_robot_dist_pos(30,4,4);
-  wait(1,seconds);
+  wait(0.2,seconds);
   chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
 
@@ -86,14 +86,14 @@ void red_interaction_aisle() {
   go_to_pos(-48,-48,-90);
   chassis.drive_stop(hold);
   set_robot_dist_pos(30,4,4);
-  wait(3,seconds);
+  wait(1,seconds);
 
   //score picked up blocks in hg
   go_to_RR_high_goal_interaction();
   colorSort2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(10,seconds);
+  wait(8,seconds);
   
   //go to park
   chassis.drive_distance(-6);
@@ -179,8 +179,6 @@ void red_interaction_park(){
   score_high_from_low_box(100);
   wait(5,seconds);
   intake_stop();
-  vex::task colorSort2 = vex::task(color_sort_red_bottom);
-
   //park
   chassis.drive_distance(-6);
   go_to_pos(-30,0,90);

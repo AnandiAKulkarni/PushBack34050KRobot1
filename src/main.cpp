@@ -211,9 +211,7 @@ void autonomousMain(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
-  grabber_up();
-  drive_until_bump();
-  chassis.drive_distance(-5);
+  red_interaction_aisle();
   //vex::task cs = vex::task(color_sort_blue_bottom);
   // // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
