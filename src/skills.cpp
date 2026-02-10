@@ -94,6 +94,8 @@ void step_3(){
   chassis.drive_distance(20,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
+  wait(2, seconds);
+  chassis.drive_stop(coast);
 }
 
 void skills() {
