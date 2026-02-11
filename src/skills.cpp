@@ -71,7 +71,7 @@ void step_2(){
   colorsorts2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(9,sec);
+  wait(10.5,sec);
   intake_stop();
 }
 
