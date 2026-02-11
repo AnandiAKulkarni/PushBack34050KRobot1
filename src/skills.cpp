@@ -98,6 +98,30 @@ void step_3(){
   chassis.drive_stop(coast);
 }
 
+void step_3_bullseye(){
+  //starts at hg
+  grabber.spin(reverse,10,percent);
+  //chassis.set_coordinates(-55,-48, 270 );
+  chassis.drive_distance(-7);
+  chassis.turn_to_angle(270);
+  set_robot_dist_pos(68,7,7);
+  wait(0.1,seconds);
+  intake_block_low_box();
+  go_to_RR_loader();
+  score_loader_from_high_box(100);
+  wait(6,seconds);
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(20,chassis.get_absolute_heading(),12,12);
+  chassis.turn_to_angle(90);
+  chassis.drive_with_voltage(-12,-12);
+  wait(2, seconds);
+  chassis.drive_stop(coast);
+
+}
+
 void skills() {
   step_1();
   step_2();
