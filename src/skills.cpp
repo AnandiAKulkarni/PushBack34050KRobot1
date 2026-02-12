@@ -98,6 +98,7 @@ void step_3(){
   chassis.drive_stop(coast);
 }
 
+//not edited yet
 void step_3_bullseye(){
   //starts at hg
   grabber.spin(reverse,10,percent);
@@ -117,7 +118,7 @@ void step_3_bullseye(){
   chassis.drive_distance(20,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
-  wait(2, seconds);
+  wait(3, seconds);
   chassis.drive_stop(coast);
 
 }
