@@ -38,11 +38,15 @@ motor grabber = motor(PORT4, ratio18_1, false);
 // vex::aivision AISensor(PORT11, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 optical VisionSensor = optical(PORT2);
 // //GPS
+<<<<<<< Updated upstream
 gps GPS = gps(PORT11,0.00, -7.00, inches, 180.00);
 distance FrontDistance = distance(PORT1);
 distance LeftDistance = distance(PORT21);
 distance RightDistance = distance(PORT17);
 inertial InertialSensor = inertial(PORT5);
+=======
+gps GPSSensor = gps(PORT11,0.00, 0.00, mm, 180.00);
+>>>>>>> Stashed changes
 
 void vexcodeInit( void ) {
   Intake.setVelocity(90, percent);
