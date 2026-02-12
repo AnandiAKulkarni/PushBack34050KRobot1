@@ -46,8 +46,8 @@ void isolation_red(){ //slot 3
     score_low_from_low_box(100); //red scored
     wait(1.25, seconds); //finished scoring in low goal
     intake_stop();
-    chassis.drive_distance(-45,chassis.get_absolute_heading(), 12, 6);
-    score_high_from_low_box(45);
+    chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6); //used to be 45
+    score_high_from_low_box(50);
     go_to_RR_high_goal_iso();
     score_high_from_low_box(100);
     wait(5,seconds);
@@ -66,15 +66,15 @@ void isolation_blue(){ //slot 4
     go_to_red_low_goal_isolation();
     colorsortiso.stop();
     intake_stop();
-    score_low_from_low_box(70);
+    score_low_from_low_box(75);
     grabber.spin(reverse,100,percent); //fast ver to not hit low goal
     chassis.drive_distance(13, chassis.get_absolute_heading(), 11, 6); //drive more forward to goal
     grabber_up_isolation();
     score_low_from_low_box(100); //red scored
     wait(1.25, seconds); //finished scoring in low goal
     intake_stop();
-    chassis.drive_distance(-45,chassis.get_absolute_heading(), 12, 6);
-    score_high_from_low_box(45);
+    chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6);
+    score_high_from_low_box(50);
     go_to_RR_high_goal_iso();
     score_high_from_low_box(100);
     wait(5,seconds);
