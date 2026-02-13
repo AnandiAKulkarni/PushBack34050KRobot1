@@ -49,6 +49,8 @@ void go_to_BR_high_goal_interaction(){
 //Begins at high goal and mostly guards auton points while attempting to score a few extra blocks
 void red_interaction_aisle() {
   grabber_up();
+  chassis.drive_distance(-6);
+  drive_until_bump();
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_red_bottom);
   wait(0.5,seconds);
@@ -105,6 +107,7 @@ void red_interaction_aisle() {
 
 void blue_interaction_aisle(){
   grabber_up();
+  chassis.drive_distance(-6);
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_blue_bottom);
   wait(0.5,seconds);

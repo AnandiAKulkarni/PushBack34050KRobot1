@@ -54,7 +54,7 @@ void isolation_red(){ //slot 3
 }
 
 void isolation_blue(){ //slot 4
-    //start at right corner of blue park zone facing the stack 135deg
+    //start at right corner of blue park zone facing the stack 135 deg
     // set_robot_dist_pos();
     grabber.spin(reverse,60,percent);
     chassis.set_coordinates(-45.5,-6, 135);
