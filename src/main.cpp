@@ -180,7 +180,7 @@ void auto_Isolation(void) {
  }
 
 void auto_Interaction(void) {
-  red_interaction_aisle();
+  blue_interaction_aisle();
 }
 
 void autonomousMain(void) {
@@ -211,8 +211,8 @@ void autonomousMain(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
-  red_interaction_aisle();
-  vex::task cs = vex::task(color_sort_blue_bottom);
+  blue_interaction_aisle();
+  // vex::task cs = vex::task(color_sort_blue_bottom);
   // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
   // BackRoller.setVelocity(90, percent);

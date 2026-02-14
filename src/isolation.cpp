@@ -59,7 +59,7 @@ void isolation_blue(){ //slot 4
     grabber.spin(reverse,60,percent);
     chassis.set_coordinates(-45.5,-6, 135);
     vex:: task colorsortiso = task(color_sort_blue_bottom);
-    pick_stack_iso(); //picks up stack using grabber with color sort on red side
+    pick_stack_iso(); //picks up stack using grabber with color sort on blue side
     chassis.drive_distance(10);
     chassis.drive_distance(-10);
     grabber_up_isolation();
@@ -69,12 +69,12 @@ void isolation_blue(){ //slot 4
     score_low_from_low_box(75);
     grabber.spin(reverse,100,percent); //fast ver to not hit low goal
     chassis.drive_distance(13, chassis.get_absolute_heading(), 11, 6); //drive more forward to goal
-    score_low_from_low_box(95); //red scored
+    score_low_from_low_box(95); //blue scored
     wait(1.25, seconds); //finished scoring in low goal
     intake_stop();
     score_high_from_low_box(10);
     chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6); //used to be 45
-    score_high_from_low_box(30);
+    score_high_from_low_box(40);
     go_to_RR_high_goal_iso();
     score_high_from_low_box(100);
     wait(5,seconds);
