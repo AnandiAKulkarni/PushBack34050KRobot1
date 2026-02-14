@@ -49,8 +49,9 @@ void go_to_BR_high_goal_interaction(){
 //Begins at high goal and mostly guards auton points while attempting to score a few extra blocks
 void red_interaction_aisle() {
   grabber_up();
+  score_high_from_low_box(100);
+  wait(6,seconds);
   chassis.drive_distance(-6);
-  drive_until_bump();
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_red_bottom);
   wait(0.5,seconds);
@@ -67,7 +68,6 @@ void red_interaction_aisle() {
   colorSort.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(5,seconds);
   intake_stop();
   vex::task colorSort2 = vex::task(color_sort_red_bottom);
 
@@ -103,6 +103,7 @@ void red_interaction_aisle() {
   chassis.drive_with_voltage(-12,-12);
   wait(3,seconds);
   chassis.drive_stop(coast);
+  intake_stop();
 }
 
 void blue_interaction_aisle(){
@@ -161,6 +162,7 @@ void blue_interaction_aisle(){
   chassis.drive_with_voltage(-12,-12);
   wait(3,seconds);
   chassis.drive_stop(coast);
+  intake_stop();
 }
 
 void red_interaction_park(){
@@ -189,6 +191,7 @@ void red_interaction_park(){
   chassis.drive_with_voltage(-12,-12);
   wait(3,seconds);
   chassis.drive_stop(coast);
+  intake_stop();
 }
 
 void blue_interaction_park(){
@@ -203,7 +206,7 @@ void blue_interaction_park(){
     go_to_BR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(34,48,90);
+    chassis.set_coordinates(34,48,270);
   }
   wait(1,sec);
   colorSort.stop();
@@ -215,8 +218,9 @@ void blue_interaction_park(){
 
   //park
   chassis.drive_distance(-6);
-  go_to_pos(30,0,180);
+  go_to_pos(30,0,270);
   chassis.drive_with_voltage(-12,-12);
   wait(3,seconds);
   chassis.drive_stop(coast);
+  intake_stop();
 }
