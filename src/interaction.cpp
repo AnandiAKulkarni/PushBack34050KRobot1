@@ -144,7 +144,7 @@ void blue_interaction_aisle(){
   wait(1,seconds);
   chassis.turn_to_angle(270);
   chassis.drive_distance(-60,270,6,6);
-  go_to_pos(48,48,270);
+  go_to_pos(48,48,90);
   chassis.drive_stop(hold);
   set_robot_dist_pos(30,4,4);
   wait(1,seconds);
