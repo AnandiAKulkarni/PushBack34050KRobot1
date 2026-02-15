@@ -224,3 +224,52 @@ void blue_interaction_park(){
   chassis.drive_stop(coast);
   intake_stop();
 }
+
+void blue_interaction_park_asap(){
+  grabber.spin(reverse,60,percent);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  wait(0.1,seconds);
+  //check if isolation ended well, if not go to mid goal
+  if(!(robot_in_range(34,48, 4))) {
+    go_to_BR_high_goal_interaction();
+  }
+  else{
+    chassis.set_coordinates(34,48,270);
+  }
+  wait(0.1,sec);
+  intake_stop();
+  //park
+  chassis.drive_distance(-6);
+  go_to_pos(36,0,270);
+  grabber.spin(reverse,5,percent);
+  chassis.drive_with_voltage(-12,-12);
+  wait(3,seconds);
+  chassis.drive_stop(coast);
+  intake_stop();
+}
+
+void red_interaction_park_asap(){
+  grabber.spin(reverse,60,percent);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
+  wait(0.1,seconds);
+  //check if isolation ended well, if not go to mid goal
+  if(!(robot_in_range(-34,-48, 4))) {
+    go_to_RR_high_goal_interaction();
+  }
+  else{
+    chassis.set_coordinates(-34,-48,90);
+  }
+  wait(0.1,sec);
+  intake_stop();
+  score_high_from_low_box(100);
+  wait(5,seconds);
+  intake_stop();
+  //park
+  chassis.drive_distance(-6);
+  go_to_pos(-36,0,90);
+  grabber.spin(reverse,5,percent);
+  chassis.drive_with_voltage(-12,-12);
+  wait(3,seconds);
+  chassis.drive_stop(coast);
+  intake_stop();
+}
