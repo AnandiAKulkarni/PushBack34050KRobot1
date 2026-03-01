@@ -109,3 +109,40 @@ void grab_stack_test(){
         wait(0.75, seconds);
     }
 }
+
+void isolation_two_stack_red(){
+//start at park zone left corner, 45 deg facing stack 1
+grabber.spin(reverse,60,percent);
+chassis.set_coordinates(-45.5,6, 45);
+vex:: task colorsortiso = task(color_sort_red_bottom);
+chassis.drive_distance(20);
+grab_stack(); //grab first stack
+chassis.drive_distance(-5);
+
+chassis.turn_to_angle(180);
+chassis.drive_distance(30);
+grabber_up_isolation();
+chassis.drive_distance(10);
+chassis.drive_distance(4.7,chassis.get_absolute_heading(),7,6);
+pick_up_stack(); //grab second stack
+chassis.drive_distance(2);
+grabber_up_isolation();
+
+go_to_red_low_goal_isolation();
+colorsortiso.stop();
+intake_stop();
+score_low_from_low_box(75);
+grabber.spin(reverse,100,percent); //fast ver to not hit low goal
+chassis.drive_distance(13, chassis.get_absolute_heading(), 11, 6); //drive more forward to goal
+score_low_from_low_box(95); //blue scored
+wait(1, seconds); //finished scoring in low goal
+intake_stop();
+score_high_from_low_box(10);
+chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6); //used to be 45
+score_high_from_low_box(30);
+go_to_RR_high_goal_iso();
+score_high_from_low_box(100);
+wait(5,seconds);
+}
+
+void isolation_two_stack_blue(){}
