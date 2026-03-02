@@ -6,7 +6,7 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-2,90);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1,90);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
@@ -115,23 +115,23 @@ void isolation_two_stack_red(){
 grabber.spin(reverse,60,percent);
 chassis.set_coordinates(-45.5,6, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
-chassis.drive_distance(20);
+chassis.drive_distance(16);
 grab_stack(); //grab first stack
-chassis.drive_distance(-5);
+chassis.drive_distance(6);
 
 chassis.turn_to_angle(180);
-chassis.drive_distance(30);
+chassis.drive_distance(15);
 grabber_up_isolation();
-chassis.drive_distance(10);
+chassis.drive_distance(12);
 chassis.drive_distance(4.7,chassis.get_absolute_heading(),7,6);
 pick_up_stack(); //grab second stack
-chassis.drive_distance(2);
+//chassis.drive_distance(2);
 grabber_up_isolation();
 
 go_to_red_low_goal_isolation();
 colorsortiso.stop();
 intake_stop();
-score_low_from_low_box(75);
+score_low_from_low_box(80);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 chassis.drive_distance(13, chassis.get_absolute_heading(), 11, 6); //drive more forward to goal
 score_low_from_low_box(95); //blue scored
