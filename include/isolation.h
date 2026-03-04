@@ -2,8 +2,11 @@ void isolation_red();
 void isolation_blue();
 void isolation_red_distance_test();
 void go_to_RR_high_goal_iso();
+void go_to_BR_high_goal_iso();
 void go_to_red_low_goal_isolation();
+void go_to_blue_low_goal_isolation();
 void grabber_up_isolation();
 void grab_stack_test();
 void isolation_two_stack_red();
 void isolation_two_stack_blue();
+
