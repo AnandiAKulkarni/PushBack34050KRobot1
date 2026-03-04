@@ -122,8 +122,8 @@ chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 6);
 chassis.turn_to_angle(180);
 chassis.drive_distance(15);
 grabber_up_isolation();
-chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
-chassis.drive_distance(6,chassis.get_absolute_heading(),11,6);
+chassis.drive_distance(12, 180, 12, 6);
+chassis.drive_distance(6,chassis.get_absolute_heading(),12,6);
 pick_up_stack(); //grab second stack
 //chassis.drive_distance(2);
 grabber_up_isolation();
@@ -133,7 +133,7 @@ colorsortiso.stop();
 intake_stop();
 score_low_from_low_box(80);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
-chassis.drive_distance(13, chassis.get_absolute_heading(), 11, 6); //drive more forward to goal
+chassis.drive_distance(13, chassis.get_absolute_heading(), 12, 6); //drive more forward to goal
 score_low_from_low_box(95); //blue scored
 wait(1, seconds); //finished scoring in low goal
 intake_stop();
