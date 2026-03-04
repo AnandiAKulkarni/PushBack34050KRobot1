@@ -6,7 +6,7 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5,90);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-2,90);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
@@ -110,6 +110,14 @@ void grab_stack_test(){
     }
 }
 
+void iso_grabber_task_1() {
+  
+}
+
+void iso_grabber_task_2() {
+
+}
+
 void isolation_two_stack_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
@@ -120,10 +128,10 @@ grab_stack(); //grab first stack
 chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 6);
 
 chassis.turn_to_angle(180);
-chassis.drive_distance(15);
 grabber_up_isolation();
-chassis.drive_distance(12, 180, 12, 6);
-chassis.drive_distance(6,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(15);
+//chassis.drive_distance(12, 180, 12, 6);
+chassis.drive_distance(18,chassis.get_absolute_heading(),12,6);
 pick_up_stack(); //grab second stack
 //chassis.drive_distance(2);
 grabber_up_isolation();
@@ -139,10 +147,11 @@ wait(1, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
 chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6); //used to be 45
-score_high_from_low_box(30);
+score_high_from_low_box(40);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
-wait(5,seconds);
+wait(3,seconds);
 }
 
 void isolation_two_stack_blue(){}
+
