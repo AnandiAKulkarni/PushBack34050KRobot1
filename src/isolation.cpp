@@ -10,7 +10,9 @@ void go_to_RR_high_goal_iso(){
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
-void go_to_BR_high_goal_iso(){}
+void go_to_BR_high_goal_iso(){
+  
+}
 
 void go_to_blue_low_goal_isolation(){}
 
