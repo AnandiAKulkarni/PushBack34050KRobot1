@@ -115,15 +115,15 @@ void isolation_two_stack_red(){
 grabber.spin(reverse,60,percent);
 chassis.set_coordinates(-45.5,6, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
-chassis.drive_distance(16);
+chassis.drive_distance(16, chassis.get_absolute_heading(), 12, 6);
 grab_stack(); //grab first stack
-chassis.drive_distance(6);
+chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 6);
 
 chassis.turn_to_angle(180);
 chassis.drive_distance(15);
 grabber_up_isolation();
-chassis.drive_distance(12);
-chassis.drive_distance(4.7,chassis.get_absolute_heading(),7,6);
+chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
+chassis.drive_distance(6,chassis.get_absolute_heading(),11,6);
 pick_up_stack(); //grab second stack
 //chassis.drive_distance(2);
 grabber_up_isolation();
