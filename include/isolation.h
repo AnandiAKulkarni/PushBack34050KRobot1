@@ -9,4 +9,5 @@ void grabber_up_isolation();
 void grab_stack_test();
 void isolation_two_stack_red();
 void isolation_two_stack_blue();
-
+int iso_grabber_task_1();
+int iso_grabber_task_2();

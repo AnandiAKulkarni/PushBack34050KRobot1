@@ -1,5 +1,6 @@
 #include "vex.h"
 
+
 void grabber_up_isolation(){
   grabber.spin(reverse,20,percent); //for no wait time
 }
@@ -116,12 +117,17 @@ void grab_stack_test(){
     }
 }
 
-void iso_grabber_task_1() {
-  
+int iso_grabber_task_1() {
+  wait(0.8, seconds);
+  grab_stack();
+  wait(1, seconds);
+  return 0;
 }
 
-void iso_grabber_task_2() {
-
+int iso_grabber_task_2() {
+  wait(0.9, seconds);
+  pick_up_stack();
+  return 0;
 }
 
 void isolation_two_stack_red(){
@@ -129,17 +135,24 @@ void isolation_two_stack_red(){
 grabber.spin(reverse,60,percent);
 chassis.set_coordinates(-45.5,6, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
+
+vex:: task grabbertask = task(iso_grabber_task_1);
+//task 1
 chassis.drive_distance(16, chassis.get_absolute_heading(), 12, 6);
-grab_stack(); //grab first stack
+ //grab first stack
 chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 6);
+//end task 1
+grabbertask.stop();
 
 chassis.turn_to_angle(180);
 grabber_up_isolation();
 chassis.drive_distance(15);
 //chassis.drive_distance(12, 180, 12, 6);
+//start second task
+vex:: task grabbertask2 = task(iso_grabber_task_2);
 chassis.drive_distance(18,chassis.get_absolute_heading(),12,6);
-pick_up_stack(); //grab second stack
-//chassis.drive_distance(2);
+//end second task
+grabbertask2.stop();
 grabber_up_isolation();
 
 go_to_red_low_goal_isolation();
