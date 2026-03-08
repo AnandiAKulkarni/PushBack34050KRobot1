@@ -7,7 +7,7 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-2,90);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS(),90);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
@@ -118,15 +118,18 @@ void grab_stack_test(){
 }
 
 int iso_grabber_task_1() {
-  wait(0.8, seconds);
-  grab_stack();
+  wait(0.5, seconds);
+  grabber.spin(forward,100,percent);
   wait(1, seconds);
+  grabber.spin(forward, 20, percent);
   return 0;
 }
 
 int iso_grabber_task_2() {
-  wait(0.9, seconds);
-  pick_up_stack();
+  //bring grabber up after 1st stack
+  grabber.spin(reverse,70,percent);
+  wait(0.8, seconds);
+  grabber.spin(forward,100,percent);
   return 0;
 }
 
@@ -135,22 +138,15 @@ void isolation_two_stack_red(){
 grabber.spin(reverse,60,percent);
 chassis.set_coordinates(-45.5,6, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
-
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
-chassis.drive_distance(16, chassis.get_absolute_heading(), 12, 6);
- //grab first stack
-chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 6);
+chassis.drive_distance(25, chassis.get_absolute_heading(), 11, 6);
 //end task 1
 grabbertask.stop();
-
 chassis.turn_to_angle(180);
-grabber_up_isolation();
-chassis.drive_distance(15);
-//chassis.drive_distance(12, 180, 12, 6);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2);
-chassis.drive_distance(18,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
 //end second task
 grabbertask2.stop();
 grabber_up_isolation();
@@ -165,7 +161,7 @@ score_low_from_low_box(95); //blue scored
 wait(1, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
-chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6); //used to be 45
+chassis.drive_distance(-40,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
