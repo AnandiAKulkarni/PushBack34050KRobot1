@@ -136,7 +136,7 @@ int iso_grabber_task_2() {
 void isolation_two_stack_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
-chassis.set_coordinates(-45.5,6, 45);
+chassis.set_coordinates(-45,4, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
