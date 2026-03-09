@@ -7,7 +7,7 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS(),90);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1,90);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
@@ -136,7 +136,7 @@ int iso_grabber_task_2() {
 void isolation_two_stack_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
-chassis.set_coordinates(-45,4, 45);
+chassis.set_coordinates(-45,8.5, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
@@ -146,7 +146,7 @@ grabbertask.stop();
 chassis.turn_to_angle(180);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2);
-chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(40,chassis.get_absolute_heading(),12,6);
 //end second task
 grabbertask2.stop();
 grabber_up_isolation();
