@@ -127,8 +127,9 @@ int iso_grabber_task_1() {
 
 int iso_grabber_task_2() {
   //bring grabber up after 1st stack
-  grabber.spin(reverse,70,percent);
-  wait(0.8, seconds);
+  wait(0.4,seconds);
+  grabber.spin(reverse,100,percent);
+  wait(0.4, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
