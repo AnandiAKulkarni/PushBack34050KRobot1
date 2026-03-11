@@ -7,7 +7,8 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5,90);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5);
+  chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
 }
 
@@ -20,7 +21,7 @@ void go_to_blue_low_goal_isolation(){}
 void go_to_red_low_goal_isolation(){
   odom_constants();
   go_to_pos(-24,-24,45);
-  chassis.drive_distance(4); //tested
+  chassis.drive_distance(17,chassis.get_absolute_heading(),12,6); //tested
 }
 
 void pick_stack_iso() {
@@ -127,9 +128,9 @@ int iso_grabber_task_1() {
 
 int iso_grabber_task_2() {
   //bring grabber up after 1st stack
-  wait(0.4,seconds);
+  wait(1.6,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.4, seconds);
+  wait(0.8, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
@@ -141,29 +142,30 @@ chassis.set_coordinates(-45.5,6, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
-chassis.drive_distance(25, chassis.get_absolute_heading(), 11, 6);
+chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
 //end task 1
 grabbertask.stop();
-chassis.turn_to_angle(180);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2);
-chassis.drive_distance(33,chassis.get_absolute_heading(),12,6);
+go_to_pos(-24,-24);
+chassis.drive_distance(4);
+chassis.drive_distance(-4);
 //end second task
 grabbertask2.stop();
 grabber_up_isolation();
-
-go_to_red_low_goal_isolation();
 colorsortiso.stop();
 intake_stop();
 score_low_from_low_box(80);
+//go to low goal
+chassis.turn_to_angle(45);
+chassis.drive_distance(17,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
-chassis.drive_distance(13, chassis.get_absolute_heading(), 12, 6); //drive more forward to goal
 score_low_from_low_box(95); //blue scored
-wait(1, seconds); //finished scoring in low goal
+wait(0.8, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
-chassis.drive_distance(-40,chassis.get_absolute_heading(), 11, 6); //used to be 45
-score_high_from_low_box(40);
+chassis.drive_distance(-50,chassis.get_absolute_heading(), 11, 6); //used to be 45
+score_high_from_low_box(50);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
 wait(3,seconds);
@@ -197,7 +199,7 @@ score_low_from_low_box(95); //blue scored
 wait(1, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
-chassis.drive_distance(-47,chassis.get_absolute_heading(), 12, 6); //used to be 45
+chassis.drive_distance(-55,chassis.get_absolute_heading(), 12, 6); //used to be 45
 score_high_from_low_box(40);
 go_to_RR_high_goal_iso(); //make one for blue
 score_high_from_low_box(100);
