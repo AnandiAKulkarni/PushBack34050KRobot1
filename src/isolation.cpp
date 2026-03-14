@@ -119,7 +119,7 @@ void grab_stack_test(){
 }
 
 int iso_grabber_task_1() {
-  wait(0.3, seconds);
+  wait(0.35, seconds);
   grabber.spin(forward,100,percent);
   wait(1, seconds);
   grabber.spin(forward, 20, percent);
@@ -147,19 +147,17 @@ chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
 grabbertask.stop();
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2);
-go_to_pos(-24,-22);
-// chassis.drive_distance(4);
-// chassis.drive_distance(-2); //was -4
+go_to_pos(-24,-24);
+chassis.drive_distance(4);
+chassis.drive_distance(-2); //was -4
 //end second task
 grabbertask2.stop();
-grabber.spin(forward,20,percent);
-//grabber_up_isolation();
-score_low_from_low_box(80);
-//go to low goal
-chassis.turn_to_angle(45,7);
-grabber.spin(reverse,100,percent);
+grabber_up_isolation();
 colorsortiso.stop();
 intake_stop();
+score_low_from_low_box(80);
+//go to low goal
+chassis.turn_to_angle(45);
 chassis.drive_distance(17,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //red scored
