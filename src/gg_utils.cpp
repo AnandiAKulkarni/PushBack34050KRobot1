@@ -473,11 +473,12 @@ void go_to_pos(float x, float y) {
 
 //auto intakes, make sure to not change intake during this. Red blocksTo Top, Blue to bottom
 int color_sort(GGColor lb){
+  VisionSensor.setLightPower(100, percent);
   intake_stop();
   bool lowBoxCheck = false;
   bool highBoxCheck = false;
   while(true){
-  bool redCheck = (VisionSensor.hue() > 350 || VisionSensor.hue() < 20);
+  bool redCheck = (VisionSensor.hue() > 340 || VisionSensor.hue() < 10);
   bool blueCheck = (VisionSensor.hue() > 200 && VisionSensor.hue() < 240);
   if(lb == GGColor::Red){
     lowBoxCheck = redCheck;
