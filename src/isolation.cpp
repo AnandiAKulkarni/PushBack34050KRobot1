@@ -7,9 +7,10 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-2.5);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
+  chassis.drive_stop(coast);
 }
 
 void go_to_BR_high_goal_iso(){
@@ -119,7 +120,7 @@ void grab_stack_test(){
 }
 
 int iso_grabber_task_1() {
-  wait(0.35, seconds);
+  wait(0.25, seconds);
   grabber.spin(forward,100,percent);
   wait(1, seconds);
   grabber.spin(forward, 20, percent);
