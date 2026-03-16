@@ -5,9 +5,11 @@ void grabber_up_isolation(){
   grabber.spin(reverse,20,percent); //for no wait time
 }
 
+
+
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -120,7 +122,7 @@ void grab_stack_test(){
 }
 
 int iso_grabber_task_1() {
-  wait(0.25, seconds);
+  wait(0.30, seconds);
   grabber.spin(forward,100,percent);
   wait(1, seconds);
   grabber.spin(forward, 20, percent);
@@ -195,7 +197,7 @@ intake_stop();
 score_low_from_low_box(80);
 //go to low goal
 chassis.turn_to_angle(45);
-chassis.drive_distance(17,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(18,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //blue scored
 wait(0.55, seconds); //finished scoring in low goal
