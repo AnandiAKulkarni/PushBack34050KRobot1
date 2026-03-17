@@ -138,6 +138,14 @@ int iso_grabber_task_2() {
   return 0;
 }
 
+int iso_grabber_task_safe() {
+  wait(0.30, seconds);
+  grabber.spin(forward,100,percent);
+  wait(1, seconds);
+  grabber.spin(forward, 20, percent);
+  return 0;
+}
+
 void isolation_two_stack_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
@@ -208,4 +216,39 @@ score_high_from_low_box(55);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
 wait(3,seconds);
+}
+
+void isolation_one_stack_red(){
+//start at park zone left corner, 45 deg facing stack 1
+grabber.spin(reverse,60,percent);
+chassis.set_coordinates(-45.5,-6, 135);
+vex:: task colorsortiso = task(color_sort_red_bottom);
+vex:: task grabbertask = task(iso_grabber_task_safe);
+//task 1
+chassis.drive_distance(32, chassis.get_absolute_heading(), 12, 6);
+//end task 1
+grabbertask.stop();
+chassis.drive_distance(7);
+go_to_pos(-24,-24);
+grabber_up_isolation();
+colorsortiso.stop();
+intake_stop();
+score_low_from_low_box(80);
+//go to low goal
+chassis.turn_to_angle(45);
+chassis.drive_distance(18,chassis.get_absolute_heading(),12,6);
+grabber.spin(reverse,100,percent); //fast ver to not hit low goal
+score_low_from_low_box(95); //blue scored
+wait(0.7, seconds); //finished scoring in low goal
+intake_stop();
+score_high_from_low_box(10);
+chassis.drive_distance(-50,chassis.get_absolute_heading(), 11, 6); //used to be 45
+score_high_from_low_box(55);
+go_to_RR_high_goal_iso();
+score_high_from_low_box(100);
+wait(3,seconds);
+}
+
+void isolation_one_stack_blue(){
+
 }

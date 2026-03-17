@@ -176,8 +176,8 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
- isolation_two_stack_blue();
- }
+  isolation_one_stack_red();
+}
 
 void auto_Interaction(void) {
  // blue_interaction_park_asap();
