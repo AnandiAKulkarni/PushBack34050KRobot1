@@ -329,7 +329,7 @@ void score_high_from_low_box(){
   LowBox.spin(reverse,p,percent); 
   FrontRoller.spin(forward,0.7*p,percent);
   LoaderRoller.spin(reverse,p,percent);
-  BackRoller.spin(forward,0.4*p,percent);
+  BackRoller.spin(reverse,0.1*p,percent);
   //HighBox.spin(forward,0.5 *p,percent);
 }
 
@@ -489,7 +489,7 @@ int color_sort(GGColor lb){
     highBoxCheck = redCheck;
   }
   BackRoller.spin(forward,100,percent);
-  FrontRoller.spin(forward,10,percent);
+  FrontRoller.spin(forward,20,percent);
   HighBox.spin(forward);
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box

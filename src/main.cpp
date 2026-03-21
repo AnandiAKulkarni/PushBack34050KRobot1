@@ -177,6 +177,8 @@ int autonnum = 0;
 
 void auto_Isolation(void) {
   isolation_one_stack_red();
+  //score_high_from_low_box();
+ 
 }
 
 void auto_Interaction(void) {

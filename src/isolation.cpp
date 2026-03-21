@@ -9,7 +9,7 @@ void grabber_up_isolation(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-0.5);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -228,14 +228,13 @@ chassis.drive_distance(34, chassis.get_absolute_heading(), 12, 6);
 chassis.drive_distance(10,chassis.get_absolute_heading(),6,6);
 //end task 1+
 
-
-chassis.drive_distance(-12.5);
+chassis.drive_distance(-13.5);
 grabbertask.stop();
 //go to low goal
 chassis.turn_to_angle(45,6);
 grabber_up_isolation();
-chassis.drive_distance(20,chassis.get_absolute_heading(),10,6);
-wait(1, seconds);
+chassis.drive_distance(20,chassis.get_absolute_heading(),10,6,1.5,300,1000);
+wait(0.5, seconds);
 colorsortiso.stop();
 intake_stop();
 // chassis.drive_distance(10,chassis.get_absolute_heading(),12,6);
@@ -246,7 +245,7 @@ intake_stop();
 // chassis.drive_distance(10,chassis.get_absolute_heading(),8,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //blue scored
-wait(1, seconds); //finished scoring in low goal
+wait(1.5, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
 chassis.drive_distance(-50,chassis.get_absolute_heading(), 11, 6); //used to be 45
