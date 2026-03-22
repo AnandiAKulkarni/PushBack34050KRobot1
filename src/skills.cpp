@@ -14,13 +14,13 @@ void grab_stack_testing(){ //grabber goes down test for stack 2 and 3
 void go_to_stack_1() {
   odom_constants();
   go_to_pos(38,38,225);
-  chassis.drive_distance(6,chassis.get_absolute_heading(),3,6);
+  chassis.drive_distance(6,chassis.get_absolute_heading(),4,6);
 }
 
 void go_to_stack_2() {
   odom_constants();
   go_to_pos(36,-36,315);
-  chassis.drive_distance(4.7,chassis.get_absolute_heading(),3,6);
+  chassis.drive_distance(4.7,chassis.get_absolute_heading(),4,6);
 }
 
 void go_to_stack_3() {
@@ -67,11 +67,11 @@ void step_2(){
   set_robot_dist_pos(48, 55, 20, 20, 20);
   wait(0.5,seconds);
   grabber.spin(reverse,10,percent);
-  go_to_RR_high_goal();
+  go_to_RR_high_goal_skills();
   colorsorts2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(10.5,sec);
+  wait(10,sec);
   intake_stop();
 }
 
@@ -96,31 +96,6 @@ void step_3(){
   chassis.drive_with_voltage(-12,-12);
   wait(2, seconds);
   chassis.drive_stop(coast);
-}
-
-//not edited yet
-void step_3_bullseye(){
-  //starts at hg
-  grabber.spin(reverse,10,percent);
-  //chassis.set_coordinates(-55,-48, 270 );
-  chassis.drive_distance(-7);
-  chassis.turn_to_angle(270);
-  set_robot_dist_pos(68,7,7);
-  wait(0.1,seconds);
-  intake_block_low_box();
-  go_to_RR_loader();
-  score_loader_from_high_box(100);
-  wait(6,seconds);
-  chassis.drive_distance(-3);
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(20,chassis.get_absolute_heading(),12,12);
-  chassis.turn_to_angle(90);
-  chassis.drive_with_voltage(-12,-12);
-  wait(3, seconds);
-  chassis.drive_stop(coast);
-
 }
 
 void skills() {
