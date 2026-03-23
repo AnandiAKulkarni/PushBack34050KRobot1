@@ -122,18 +122,19 @@ void grab_stack_test(){
 }
 
 int iso_grabber_task_1() {
-  wait(0.30, seconds);
+  wait(0.28, seconds);
   grabber.spin(forward,100,percent);
-  wait(1, seconds);
-  grabber.spin(forward, 20, percent);
+  //wait(1, seconds);
+  //grabber.spin(forward, 80, percent);
   return 0;
 }
 
 int iso_grabber_task_2() {
   //bring grabber up after 1st stack
+  grabber.spin(forward, 100, percent);
   wait(1.6,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.65, seconds);
+  wait(1, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
@@ -145,10 +146,11 @@ int iso_grabber_task_safe() {
   return 0;
 }
 
+
 void isolation_two_stack_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
-chassis.set_coordinates(-45.5,6, 45);
+chassis.set_coordinates(-45.5,4, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
