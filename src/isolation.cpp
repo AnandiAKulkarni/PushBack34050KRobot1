@@ -122,7 +122,7 @@ void grab_stack_test(){
 }
 
 int iso_grabber_task_1() {
-  wait(0.28, seconds);
+  wait(0.29, seconds);
   grabber.spin(forward,100,percent);
   //wait(1, seconds);
   //grabber.spin(forward, 80, percent);
@@ -150,7 +150,7 @@ int iso_grabber_task_safe() {
 void isolation_two_stack_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
-chassis.set_coordinates(-45.5,4, 45);
+chassis.set_coordinates(-45.5,4.5, 45);
 vex:: task colorsortiso = task(color_sort_red_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
