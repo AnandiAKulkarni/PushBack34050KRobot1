@@ -105,7 +105,7 @@ void skills() {
 }
 
 int grabber_task_1() {
-  wait(1.75, seconds);
+  wait(1.5, seconds);
   grabber.spin(forward,100,percent);
   //wait(1, seconds);
   //grabber.spin(forward, 80, percent);
@@ -114,7 +114,7 @@ int grabber_task_1() {
 
 int grabber_task_2() {
   grabber.spin(reverse,50,percent);
-  wait(1.5, seconds);
+  wait(1.25, seconds);
   grabber.spin(forward,100,percent);
   wait(1, seconds);
   //grabber.spin(forward, 80, percent);
@@ -178,16 +178,19 @@ void step_3_risky(){
   go_to_RR_loader();
   score_loader_from_high_box(100);
   wait(5,seconds);
+  intake_stop();
   chassis.drive_distance(-3);
+  set_robot_dist_pos(30,4,4);
   chassis.turn_to_angle(30);
   chassis.drive_distance(70,chassis.get_absolute_heading(),12,12);
   go_to_RL_loader();
   score_loader_from_high_box(100);
   wait(6,seconds);
   chassis.drive_distance(-3);
+  set_robot_dist_pos(30,4,4);
   //parking
-  chassis.turn_to_angle(135);
-  chassis.drive_distance(40,chassis.get_absolute_heading(),12,12);
+  chassis.turn_to_angle(145);
+  chassis.drive_distance(56,chassis.get_absolute_heading(),12,12);
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
   wait(2, seconds);
