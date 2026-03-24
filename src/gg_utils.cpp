@@ -468,6 +468,11 @@ void go_to_pos(float x, float y, float heading){
   chassis.turn_to_angle(heading);
 }
 
+void go_to_pos_turn_slow(float x, float y){
+  chassis.turn_to_point(x,y,0,5,1, 200, 3000);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+}
+
 void go_to_pos(float x, float y) {
   chassis.turn_to_point(x,y);
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
