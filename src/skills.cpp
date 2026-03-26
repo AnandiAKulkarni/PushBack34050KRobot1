@@ -130,13 +130,13 @@ void step_1_risky(){
   set_robot_dist_pos(75,3,3);
   wait(0.1,sec);
   chassis.drive_distance(4);
-  //chassis.turn_to_angle(0);
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
   //task stack 1
+  //chassis.turn_to_angle(320);
   vex:: task grabbertask = task(grabber_task_1);
   go_to_pos(24,24);
   grabbertask.stop();
-  chassis.drive_distance(4);
+  chassis.drive_distance(3);
   chassis.turn_to_angle(180,6);
   //task stack 2
   vex:: task grabbertask2 = task(grabber_task_2); //puts grabber up then down
@@ -151,7 +151,7 @@ void step_2_risky(){
   chassis.turn_to_angle(270,6); //to turn counterclockwise
   chassis.drive_distance(20,chassis.get_absolute_heading(),9,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(15,chassis.get_absolute_heading(),8,6);
+  chassis.drive_distance(15,chassis.get_absolute_heading(),9,6);
   grab_stack_testing(); //stack 3
   chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
   //set_robot_dist_pos(48,7,7);
@@ -181,7 +181,7 @@ void step_3_risky(){
   intake_stop();
   chassis.drive_distance(-3);
   set_robot_dist_pos(30,4,4);
-  chassis.turn_to_angle(30);
+  chassis.turn_to_angle(20);
   chassis.drive_distance(70,chassis.get_absolute_heading(),12,12);
   go_to_RL_loader();
   score_loader_from_high_box(100);
