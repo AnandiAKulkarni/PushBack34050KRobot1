@@ -176,7 +176,9 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  isolation_two_stack_red();
+  step_1_risky();
+  step_2_risky();
+  step_3_risky();
   //score_high_from_low_box();
  
 }

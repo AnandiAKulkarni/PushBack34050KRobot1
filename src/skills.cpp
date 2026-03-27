@@ -105,7 +105,7 @@ void skills() {
 }
 
 int grabber_task_1() {
-  wait(1.5, seconds);
+  wait(1.6, seconds);
   grabber.spin(forward,100,percent);
   //wait(1, seconds);
   //grabber.spin(forward, 80, percent);
