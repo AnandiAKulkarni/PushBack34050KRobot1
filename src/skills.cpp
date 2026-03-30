@@ -108,12 +108,12 @@ void skills() {
 int grabber_task_1() {
   double targetX = 24.0;
   double targetY = 24.0;
-  double tolerance = 4.0;
+  double tolerance = 4.0; //edit this when picking wrong
   int safety_timeout = 0; 
 
   // Wait for position or timeout
   while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
-          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) {
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) { //edit this when picking wrong
     wait(5, msec);
     safety_timeout++;
   }
