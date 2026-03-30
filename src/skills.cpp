@@ -108,12 +108,12 @@ void skills() {
 int grabber_task_1() {
   double targetX = 24.0;
   double targetY = 24.0;
-  double tolerance = 1.0;
+  double tolerance = 2.5;
   int safety_timeout = 0; 
 
   // Wait for position or timeout
   while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
-          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) {
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 350) {
     wait(10, msec);
     safety_timeout++;
   }
@@ -129,11 +129,11 @@ int grabber_task_2() {
 
   double targetX = 24.0;
   double targetY = -24.0;
-  double tolerance = 1.5;
+  double tolerance = 2.5;
   int safety_timeout = 0;
 
   while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
-          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 150) {
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) {
     wait(10, msec);
     safety_timeout++;
   }
