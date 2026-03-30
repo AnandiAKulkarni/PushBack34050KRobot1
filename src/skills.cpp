@@ -104,21 +104,42 @@ void skills() {
   step_3();
 }
 
+// Stack 1 (24, 24)
 int grabber_task_1() {
-  wait(1.6, seconds);
-  grabber.spin(forward,100,percent);
-  //wait(1, seconds);
-  //grabber.spin(forward, 80, percent);
-  return 0;
+  double targetX = 24.0;
+  double targetY = 24.0;
+  double tolerance = 1.0;
+  int safety_timeout = 0; 
+
+  // Wait for position or timeout
+  while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) {
+    wait(10, msec);
+    safety_timeout++;
+  }
+
+  grabber.spin(forward, 100, percent);
+  return 0; // Task ends itself
 }
 
+// Stack 2 (24, -24)
 int grabber_task_2() {
-  grabber.spin(reverse,50,percent);
+  grabber.spin(reverse, 50, percent); //grabber up
   wait(1.25, seconds);
-  grabber.spin(forward,100,percent);
-  wait(1, seconds);
-  //grabber.spin(forward, 80, percent);
-  return 0;
+
+  double targetX = 24.0;
+  double targetY = -24.0;
+  double tolerance = 1.5;
+  int safety_timeout = 0;
+
+  while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 150) {
+    wait(10, msec);
+    safety_timeout++;
+  }
+
+  grabber.spin(forward, 100, percent);
+  return 0; // Task ends itself
 }
 
 void step_1_risky(){
@@ -126,25 +147,30 @@ void step_1_risky(){
   chassis.set_heading(90);
   chassis.drive_distance(-25);
   chassis.turn_to_angle(90);
-  chassis.set_coordinates(41,0,chassis.get_absolute_heading());
-  set_robot_dist_pos(75,3,3);
-  wait(0.1,sec);
+  chassis.set_coordinates(41, 0, chassis.get_absolute_heading());
+  set_robot_dist_pos(75, 3, 3);
+  wait(0.1, sec);
   chassis.drive_distance(4);
+  
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
-  //task stack 1
-  //chassis.turn_to_angle(320);
-  vex:: task grabbertask = task(grabber_task_1);
-  go_to_pos(24,24);
-  grabbertask.stop();
+
+  // Stack 1
+  vex::task grabbertask = task(grabber_task_1);
+  go_to_pos(24, 24); 
+  // REMOVED: grabbertask.stop() -> Let task finish itself
+
   chassis.drive_distance(3);
-  chassis.turn_to_angle(180,6);
-  //task stack 2
-  vex:: task grabbertask2 = task(grabber_task_2); //puts grabber up then down
-  go_to_pos(24,-24);
+  chassis.turn_to_angle(180, 6);
+
+  // Stack 2
+  vex::task grabbertask2 = task(grabber_task_2);
+  go_to_pos(24, -24);
+  // REMOVED: grabbertask2.stop() Let the task finish itself!
+
   chassis.drive_distance(2);
   colorsort1.stop();
   intake_stop();
-} 
+}
 
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
