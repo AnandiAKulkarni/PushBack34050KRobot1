@@ -138,10 +138,11 @@ int iso_grabber_task_2() {
   grabber.spin(forward, 100, percent);
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.4, seconds);
+  wait(0.35, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
+
 
 int iso_grabber_task_safe() {
   wait(0.40, seconds);
@@ -164,7 +165,7 @@ grabbertask.stop();
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2);
 go_to_pos_turn_slow(-24,-24);
-chassis.drive_distance(6);
+chassis.drive_distance(4);
 chassis.drive_distance(-1); //was -4
 //end second task
 grabbertask2.stop();
@@ -174,13 +175,13 @@ intake_stop();
 score_low_from_low_box(60);
 //go to low goal
 chassis.turn_to_angle(45);
-chassis.drive_distance(19,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(20,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //red scored
 wait(0.6, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
-chassis.drive_distance(-50,chassis.get_absolute_heading(), 11, 6); //used to be 45
+chassis.drive_distance(-51,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
@@ -210,13 +211,13 @@ score_low_from_low_box(80);
 //go to low goal
 chassis.turn_to_angle(45);
 grabber_up_isolation();
-chassis.drive_distance(18,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(20,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //blue scored
 wait(0.55, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(10);
-chassis.drive_distance(-50,chassis.get_absolute_heading(), 11, 6); //used to be 45
+chassis.drive_distance(-52,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(55);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
