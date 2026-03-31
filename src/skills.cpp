@@ -108,12 +108,12 @@ void skills() {
 int grabber_task_1() {
   double targetX = 24.0;
   double targetY = 24.0;
-  double tolerance = 4.0; //edit this when picking wrong
+  double tolerance = 9.0; //edit this when picking wrong
   int safety_timeout = 0; 
 
   // Wait for position or timeout
   while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
-          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) { //edit this when picking wrong
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 450) { //edit this when picking wrong
     wait(5, msec);
     safety_timeout++;
   }
@@ -129,11 +129,11 @@ int grabber_task_2() {
 
   double targetX = 24.0;
   double targetY = -24.0;
-  double tolerance = 4.0;
+  double tolerance = 9.0;
   int safety_timeout = 0;
 
   while ((fabs(chassis.get_X_position() - targetX) > tolerance || 
-          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 180) {
+          fabs(chassis.get_Y_position() - targetY) > tolerance) && safety_timeout < 250) {
     wait(5, msec);
     safety_timeout++;
   }
@@ -177,9 +177,9 @@ void step_2_risky(){
   chassis.turn_to_angle(270,6); //to turn counterclockwise
   chassis.drive_distance(20,chassis.get_absolute_heading(),9,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(15,chassis.get_absolute_heading(),9,6);
+  chassis.drive_distance(14,chassis.get_absolute_heading(),9,6);
   grab_stack_testing(); //stack 3
-  chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(34,chassis.get_absolute_heading(),6,6);
   //set_robot_dist_pos(48,7,7);
   set_robot_dist_pos(48, 55, 20, 20, 20);
   wait(0.1,seconds);
@@ -208,10 +208,10 @@ void step_3_risky(){
   chassis.drive_distance(-3);
   set_robot_dist_pos(30,4,4);
   chassis.turn_to_angle(20);
-  chassis.drive_distance(70,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(75,chassis.get_absolute_heading(),12,12);
   go_to_RL_loader();
   score_loader_from_high_box(100);
-  wait(6,seconds);
+  wait(5,seconds);
   chassis.drive_distance(-3);
   set_robot_dist_pos(30,4,4);
   //parking
