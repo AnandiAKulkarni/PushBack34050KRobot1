@@ -181,7 +181,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
- // blue_interaction_park_asap();
+ red_interaction_score_park();
 }
 
 void autonomousMain(void) {
