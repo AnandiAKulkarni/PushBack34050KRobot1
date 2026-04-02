@@ -165,7 +165,7 @@ void blue_interaction_aisle(){
   intake_stop();
 }
 
-void red_interaction_park(){
+void red_interaction_score_park(){
   grabber_up();
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_red_bottom);
@@ -173,11 +173,19 @@ void red_interaction_park(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-34,-48, 4))) {
+  if(!(robot_in_range(-34,-48, 10))) {
+    Brain.Screen.clearScreen();
+    Brain.Screen.printAt(5,20, "Not in correct position");
+    wait(1, seconds);
     go_to_RR_high_goal_interaction();
+    
   }
   else{
+    Brain.Screen.clearScreen();
+    Brain.Screen.printAt(5,40, "In correct position");
+    wait(1, seconds);
     chassis.set_coordinates(-34,-48,90);
+    
   }
   wait(1,sec);
   colorSort.stop();
@@ -194,7 +202,7 @@ void red_interaction_park(){
   intake_stop();
 }
 
-void blue_interaction_park(){
+void blue_interaction_score_park(){
   grabber_up();
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_blue_bottom);
@@ -272,4 +280,8 @@ void red_interaction_park_asap(){
   wait(3,seconds);
   chassis.drive_stop(coast);
   intake_stop();
+}
+
+void red_interaction_park_copy(){
+
 }

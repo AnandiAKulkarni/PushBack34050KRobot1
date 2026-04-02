@@ -138,7 +138,7 @@ int iso_grabber_task_2() {
   grabber.spin(forward, 100, percent);
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.35, seconds);
+  wait(0.37, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
