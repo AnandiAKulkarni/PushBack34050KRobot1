@@ -181,7 +181,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
- red_interaction_score_park();
+ red_interaction_park_asap();
 }
 
 void autonomousMain(void) {
@@ -213,7 +213,7 @@ fy the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
-  blue_interaction_park_asap();
+  red_interaction_park_asap();;
   // vex::task cs = vex::task(color_sort_blue_bottom);
   // User control code here, inside the loop
   // Intake.setVelocity(90, percent);

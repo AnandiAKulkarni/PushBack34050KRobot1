@@ -138,7 +138,7 @@ int iso_grabber_task_2() {
   grabber.spin(forward, 100, percent);
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.37, seconds);
+  wait(0.39, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
@@ -165,8 +165,8 @@ grabbertask.stop();
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2);
 go_to_pos_turn_slow(-24,-24);
-chassis.drive_distance(4);
-chassis.drive_distance(-1); //was -4
+chassis.drive_distance(6);
+chassis.drive_distance(-3); //was -4
 //end second task
 grabbertask2.stop();
 grabber_up_isolation();
@@ -180,8 +180,8 @@ grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //red scored
 wait(0.6, seconds); //finished scoring in low goal
 intake_stop();
-score_high_from_low_box(10);
-chassis.drive_distance(-51,chassis.get_absolute_heading(), 11, 6); //used to be 45
+score_high_from_low_box(20);
+chassis.drive_distance(-49,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
