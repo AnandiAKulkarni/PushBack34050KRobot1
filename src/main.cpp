@@ -176,13 +176,11 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  step_1_risky();
-  step_2_risky();
-  step_3_risky();
+  isolation_two_stack_red();
 }
 
 void auto_Interaction(void) {
- red_interaction_park_asap();
+ red_interaction_aisle_copy();
 }
 
 void autonomousMain(void) {
@@ -213,8 +211,9 @@ void autonomousMain(void) {
 fy the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
+
 void usercontrol(void) {
-  red_interaction_park_asap();;
+  red_interaction_aisle_copy();
   // vex::task cs = vex::task(color_sort_blue_bottom);
   // User control code here, inside the loop
   // Intake.setVelocity(90, percent);

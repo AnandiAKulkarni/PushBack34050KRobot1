@@ -138,7 +138,7 @@ int iso_grabber_task_2() {
   grabber.spin(forward, 100, percent);
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.39, seconds);
+  wait(0.45, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
@@ -175,13 +175,13 @@ intake_stop();
 score_low_from_low_box(60);
 //go to low goal
 chassis.turn_to_angle(45);
-chassis.drive_distance(20,chassis.get_absolute_heading(),12,6);
+chassis.drive_distance(21,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
 score_low_from_low_box(95); //red scored
 wait(0.6, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(20);
-chassis.drive_distance(-49,chassis.get_absolute_heading(), 11, 6); //used to be 45
+chassis.drive_distance(-48,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
 go_to_RR_high_goal_iso();
 score_high_from_low_box(100);

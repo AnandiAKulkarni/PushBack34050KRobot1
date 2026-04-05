@@ -111,13 +111,13 @@ void red_interaction_aisle_copy() {
   score_high_from_low_box(100);
   wait(6,seconds);
   chassis.drive_distance(-6);
-  int blockCounter = 0;
+  //int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_red_bottom);
   wait(0.5,seconds);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-34,-48, 4))) {
+  if(!(robot_in_range(-34,-48, 6))) {
     go_to_RR_high_goal_interaction();
   }
   else{
@@ -126,44 +126,51 @@ void red_interaction_aisle_copy() {
   wait(1,sec);
   colorSort.stop();
   intake_stop();
-  score_high_from_low_box(100);
-  intake_stop();
+  //score_high_from_low_box(100);
+  //intake_stop();
   vex::task colorSort2 = vex::task(color_sort_red_bottom);
 
   //going out to pick up blocks near the loader
+  //maybe add loader if it seems important
+
   chassis.drive_distance(-6);
   chassis.turn_to_angle(-90);
   set_robot_dist_pos(30,4,4);
   wait(0.2,seconds);
-  //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
-  //chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
 
   //go down the aisle
   
   //pick up blocks near the wall
-  go_to_pos(-55,-48,180);
-  chassis.drive_distance(12);
+  go_to_pos(-58,-48,180);
+  
+  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(5);
-  chassis.drive_distance(12);
+  chassis.drive_distance(6);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(5);
-  chassis.drive_distance(12);
+  chassis.drive_distance(6);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
 
-  chassis.drive_distance(60,270,4,4);
+
+  go_to_pos(-39,-63,90);
+  chassis.drive_distance(60,90,4,4);
   wait(1,seconds);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(-60,270,6,6);
-  go_to_pos(48,48,90);
-  chassis.drive_stop(hold);
-  set_robot_dist_pos(30,4,4);
-  wait(1,seconds);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(-60,90,6,6);
+  // go_to_pos(48,48,90);
+  // chassis.drive_stop(hold);
+  // set_robot_dist_pos(30,4,4);
+  // wait(1,seconds);
 
 
   
