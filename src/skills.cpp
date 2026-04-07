@@ -117,15 +117,15 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(34, 15); 
+  go_to_pos(34, 15);
   grab_stack();
-  chassis.drive_distance(10);//tweak this
+  chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
   chassis.turn_to_angle(180, 6);
 
   // Stack 2
-  chassis.drive_distance(15);
+  chassis.drive_distance(16);
   grabber.spin(reverse, 70, percent);
-  go_to_pos(24, -13);
+  go_to_pos(26, -12);
   grab_stack();
   colorsort1.stop();
   intake_stop();
@@ -133,14 +133,15 @@ void step_1_risky(){
 
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
-  chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); //more forward after stack 2
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 12, 6); //more forward after stack 2
+  
   // Stack 3
   chassis.turn_to_angle(270,6); //to turn counterclockwise
-  chassis.drive_distance(20,chassis.get_absolute_heading(),9,6);
+  chassis.drive_distance(18,chassis.get_absolute_heading(),9,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(13,chassis.get_absolute_heading(),9,6);
+  chassis.drive_distance(16,chassis.get_absolute_heading(),10,6);
   grab_stack_testing();
-  chassis.drive_distance(35,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(35,chassis.get_absolute_heading(),8,6);
 
   //set_robot_dist_pos(48,7,7);
   set_robot_dist_pos(48, 55, 20, 20, 20);
@@ -178,21 +179,23 @@ void step_3_risky(){
   chassis.turn_to_angle(20);
   vex::task colorsort3 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(78,chassis.get_absolute_heading(),12,12);
+  go_to_RL_loader();
   colorsort3.stop();
   intake_stop();
-  go_to_RL_loader();
   score_loader_from_high_box(100);
-  wait(5,seconds);
+  wait(4,seconds);
   chassis.drive_distance(-3);
   set_robot_dist_pos(30,4,4);
 
   //parking
   chassis.turn_to_angle(145);
   chassis.drive_distance(56,chassis.get_absolute_heading(),12,12);
+  score_low_from_low_box(100); //bullseye
   chassis.turn_to_angle(90);
   chassis.drive_with_voltage(-12,-12);
   wait(2, seconds);
   chassis.drive_stop(coast);
+  intake_stop();
 }
 
 void skills_risky() {
