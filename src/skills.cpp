@@ -113,7 +113,6 @@ void step_1_risky(){
   set_robot_dist_pos(75, 3, 3);
   wait(0.1, sec);
   chassis.drive_distance(4);
-  
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
@@ -125,7 +124,7 @@ void step_1_risky(){
   // Stack 2
   chassis.drive_distance(16);
   grabber.spin(reverse, 70, percent);
-  go_to_pos(26, -12);
+  go_to_pos(26, -11);
   grab_stack_fast();
   colorsort1.stop();
   intake_stop();
