@@ -5,10 +5,10 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
-void grab_stack_testing(){ //grabber goes down test for stack 2 and 3
+void grab_stack_fast(){ //grabber goes down test for stack 2 and 3
   grabber.spin(forward,100,percent);
   chassis.drive_distance(5,chassis.get_absolute_heading(), 2.5, 2.5);
-  grabber.spin(forward,90,percent);
+  grabber.spin(forward,50,percent);
 }
 
 void go_to_stack_1() {
@@ -49,7 +49,7 @@ void step_1(){
   grabber.spin(reverse,50,percent);
   //grabber_up();
   go_to_stack_2();
-  grab_stack_testing();
+  grab_stack_fast();
   chassis.drive_distance(10);
   colorsorts1.stop();
   intake_stop();
@@ -61,7 +61,7 @@ void step_2(){
   chassis.drive_distance(20,chassis.get_absolute_heading(),8,6);
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(15,chassis.get_absolute_heading(),8,6);
-  grab_stack_testing(); //stack 3
+  grab_stack_fast(); //stack 3
   chassis.drive_distance(33,chassis.get_absolute_heading(),6,6);
   //set_robot_dist_pos(48,7,7);
   set_robot_dist_pos(48, 55, 20, 20, 20);
@@ -118,7 +118,7 @@ void step_1_risky(){
 
   // Stack 1
   go_to_pos(34, 15);
-  grab_stack();
+  grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
   chassis.turn_to_angle(180, 6);
 
@@ -126,7 +126,7 @@ void step_1_risky(){
   chassis.drive_distance(16);
   grabber.spin(reverse, 70, percent);
   go_to_pos(26, -12);
-  grab_stack();
+  grab_stack_fast();
   colorsort1.stop();
   intake_stop();
 }
@@ -140,7 +140,7 @@ void step_2_risky(){
   chassis.drive_distance(18,chassis.get_absolute_heading(),9,6);
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(16,chassis.get_absolute_heading(),10,6);
-  grab_stack_testing();
+  grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),8,6);
 
   //set_robot_dist_pos(48,7,7);
