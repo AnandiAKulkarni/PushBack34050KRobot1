@@ -176,9 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  step_1_risky();
-  step_2_risky();
-  step_3_risky();
+  isolation_one_stack_red();
 }
 
 void auto_Interaction(void) {
