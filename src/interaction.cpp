@@ -206,31 +206,31 @@ void blue_interaction_aisle(){
   chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(-90);
   set_robot_dist_pos(40,4,4);
   chassis.drive_distance(6);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(0);
   chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(40,4,4);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(-90);
   chassis.drive_distance(6);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(0);
   chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(45,4,4);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(-90);
   chassis.drive_distance(6);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(0);
   chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(45,4,4);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(-90);
   chassis.drive_distance(6);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(0);
   chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
   wait(1,seconds);
   chassis.drive_distance(-12);
@@ -260,7 +260,7 @@ void blue_interaction_aisle(){
   
   //go to park
   chassis.drive_distance(-6);
-  go_to_pos(30,0,90);
+  go_to_pos(30,0,-90);
   chassis.drive_with_voltage(-12,-12);
   wait(3,seconds);
   chassis.drive_stop(coast);
