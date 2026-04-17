@@ -419,7 +419,6 @@ void go_to_BL_high_goal(){
   chassis.drive_distance(9); 
 }
 
-//added 3 for skills offset
 void go_to_RR_high_goal(){
   odom_constants();
   go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+0.5,90);

@@ -144,15 +144,16 @@ void step_2_risky(){
 
   //set_robot_dist_pos(48,7,7);
   set_robot_dist_pos(48, 55, 20, 20, 20);
-  wait(0.1,seconds);
+  wait(0.2,seconds);
   grabber.spin(reverse,10,percent);
+
   // Score in high goal
   go_to_RR_high_goal_skills();
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(10,sec);
-  intake_stop();
+  chassis.drive_distance(1);
+  wait(12,sec);
   intake_stop();
 }
 
@@ -173,18 +174,7 @@ void step_3_risky(){
   intake_stop();
   chassis.drive_distance(-3);
   set_robot_dist_pos(30,4,4);
-  
-  // Score in RL loader
-  //chassis.turn_to_angle(20);
-  //vex::task colorsort3 = vex::task(color_sort_blue_bottom);
-  //chassis.drive_distance(78,chassis.get_absolute_heading(),12,12);
-  //go_to_RL_loader();
-  //colorsort3.stop();
-  //intake_stop();
-  //score_loader_from_high_box(100);
-  //wait(4,seconds);
-  //chassis.drive_distance(-3);
-  //set_robot_dist_pos(30,4,4);
+
   //parking
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
