@@ -146,18 +146,13 @@ void step_2_risky(){
   set_robot_dist_pos(48, 55, 20, 20, 20);
   wait(0.1,seconds);
   grabber.spin(reverse,10,percent);
-  
   // Score in high goal
   go_to_RR_high_goal_skills();
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(5,sec);
+  wait(10,sec);
   intake_stop();
-  chassis.drive_distance(-10,chassis.get_absolute_heading(),12,6);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 12, 6); //to jostle blocks
-  score_high_from_low_box(100);
-  wait(5,sec);
   intake_stop();
 }
 
