@@ -152,7 +152,7 @@ void step_2_risky(){
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(8,sec);
+  wait(10,sec);
   intake_stop();
 }
 
@@ -175,22 +175,27 @@ void step_3_risky(){
   set_robot_dist_pos(30,4,4);
   
   // Score in RL loader
-  chassis.turn_to_angle(20);
-  vex::task colorsort3 = vex::task(color_sort_blue_bottom);
-  chassis.drive_distance(78,chassis.get_absolute_heading(),12,12);
-  go_to_RL_loader();
-  colorsort3.stop();
-  intake_stop();
-  score_loader_from_high_box(100);
-  wait(4,seconds);
-  chassis.drive_distance(-3);
-  set_robot_dist_pos(30,4,4);
+  //chassis.turn_to_angle(20);
+  //vex::task colorsort3 = vex::task(color_sort_blue_bottom);
+  //chassis.drive_distance(78,chassis.get_absolute_heading(),12,12);
+  //go_to_RL_loader();
+  //colorsort3.stop();
+  //intake_stop();
+  //score_loader_from_high_box(100);
+  //wait(4,seconds);
+  //chassis.drive_distance(-3);
+  //set_robot_dist_pos(30,4,4);
+
+
+  //bullseye
+  intake_block_low_box();
+  chassis.turn_to_angle(45);
+  go_to_pos(-26,-26,45);
+  score_low_from_low_box(100); //bullseye
+  chassis.drive_distance(-8,chassis.get_absolute_heading(),4,6);
 
   //parking
-  chassis.turn_to_angle(145);
-  chassis.drive_distance(56,chassis.get_absolute_heading(),12,12);
-  score_low_from_low_box(100); //bullseye
-  chassis.turn_to_angle(90);
+  go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
   wait(2, seconds);
   chassis.drive_stop(coast);
