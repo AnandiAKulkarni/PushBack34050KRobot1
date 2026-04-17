@@ -198,7 +198,7 @@ chassis.drive_distance(34, chassis.get_absolute_heading(), 12, 6);
 chassis.drive_distance(10,chassis.get_absolute_heading(),6,6);
 //end task 1+
 
-chassis.drive_distance(-13.5, chassis.get_absolute_heading(), 12, 6);
+chassis.drive_distance(-14.5, chassis.get_absolute_heading(), 12, 6);
 grabbertask.stop();
 //go to low goal
 chassis.turn_to_angle(45,6);
