@@ -118,7 +118,7 @@ void step_1_risky(){
   // Stack 1
   go_to_pos(34, 15);
   grab_stack_fast();
-  chassis.drive_distance(12, chassis.get_absolute_heading(), 12, 6);
+  chassis.drive_distance(12, chassis.get_absolute_heading(), 8, 6);
   chassis.turn_to_angle(180, 6);
 
   // Stack 2
@@ -132,13 +132,13 @@ void step_1_risky(){
 
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 9, 6); //more forward after stack 2
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   
   // Stack 3
   chassis.turn_to_angle(270,6); //to turn counterclockwise
   chassis.drive_distance(18,chassis.get_absolute_heading(),9,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(16,chassis.get_absolute_heading(),10,6);
+  chassis.drive_distance(16,chassis.get_absolute_heading(),8,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
 
@@ -153,7 +153,7 @@ void step_2_risky(){
   intake_stop();
   score_high_from_low_box(100);
   chassis.drive_distance(1);
-  wait(12,sec);
+  wait(14,sec);
   intake_stop();
 }
 
