@@ -175,12 +175,13 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 bool firstAutoFlag = true;
 int autonnum = 0;
 
+
 void auto_Isolation(void) {
-  isolation_one_stack_red();
+  isolation_one_stack_blue();
 }
 
 void auto_Interaction(void) {
- blue_interaction_aisle();
+ //blue_interaction_aisle();
 }
 
 void autonomousMain(void) {
@@ -213,7 +214,7 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-  blue_interaction_aisle();
+  blue_interaction_park_asap();
   // vex::task cs = vex::task(color_sort_blue_bottom);
   // User control code here, inside the loop
   // Intake.setVelocity(90, percent);
