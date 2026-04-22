@@ -736,7 +736,7 @@ void fix_roller_jam(int seconds){
       LowBox.spin(forward, 100, percent);
       wait(0.6, sec);
       
-      i = i - 6;
+      i = i + 6;
     }
     wait(0.1,sec);
   }

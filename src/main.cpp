@@ -231,32 +231,31 @@ void usercontrol(void) {
     //values based on feedback from the joysticks.
 
     //........................................................................
-    Controller.ButtonL1.pressed(intake_block_low_box);
-    Controller.ButtonL1.released(intake_stop);
-    Controller.ButtonL2.pressed(intake_block_high_box);
-    Controller.ButtonL2.released(intake_stop);
-    Controller.ButtonR1.pressed(score_low_from_low_box);
-    Controller.ButtonR1.released(intake_stop);
-    Controller.ButtonR2.pressed(score_low_from_high_box);
-    Controller.ButtonR2.released(intake_stop);
-    Controller.ButtonUp.pressed(score_mid_from_low_box);
-    Controller.ButtonUp.released(intake_stop);
-    Controller.ButtonDown.pressed(score_mid_from_high_box);
-    Controller.ButtonDown.released(intake_stop);
-    Controller.ButtonLeft.pressed(score_high_from_low_box);
-    Controller.ButtonLeft.released(intake_stop);
-    Controller.ButtonRight.pressed(score_high_from_high_box);
-    Controller.ButtonRight.released(intake_stop);
-    Controller.ButtonA.pressed(score_loader_from_low_box);
-    Controller.ButtonA.released(intake_stop);
-    Controller.ButtonB.pressed(score_loader_from_high_box);
-    Controller.ButtonB.released(intake_stop);
-    Controller.ButtonX.pressed(grab_stack);
-    Controller.ButtonY.pressed(grabber_up);
+    // Controller.ButtonL1.pressed(intake_block_low_box);
+    // Controller.ButtonL1.released(intake_stop);
+    // Controller.ButtonL2.pressed(intake_block_high_box);
+    // Controller.ButtonL2.released(intake_stop);
+    // Controller.ButtonR1.pressed(score_low_from_low_box);
+    // Controller.ButtonR1.released(intake_stop);
+    // Controller.ButtonR2.pressed(score_low_from_high_box);
+    // Controller.ButtonR2.released(intake_stop);
+    // Controller.ButtonUp.pressed(score_mid_from_low_box);
+    // Controller.ButtonUp.released(intake_stop);
+    // Controller.ButtonDown.pressed(score_mid_from_high_box);
+    // Controller.ButtonDown.released(intake_stop);
+    // Controller.ButtonLeft.pressed(score_high_from_low_box);
+    // Controller.ButtonLeft.released(intake_stop);
+    // Controller.ButtonRight.pressed(score_high_from_high_box);
+    // Controller.ButtonRight.released(intake_stop);
+    // Controller.ButtonA.pressed(score_loader_from_low_box);
+    // Controller.ButtonA.released(intake_stop);
+    // Controller.ButtonB.pressed(score_loader_from_high_box);
+    // Controller.ButtonB.released(intake_stop);
+    // Controller.ButtonX.pressed(grab_stack);
+    // Controller.ButtonY.pressed(grabber_up);
    
-    chassis.control_tank();
-    Brain.Screen.printAt(5,20,"Amp: %.2f", FrontRoller.current(amp));
-    wait(20, msec); // Sleep the task for a short amount of time to
+    // chassis.control_tank();
+    // wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
   }
   // //skills();
