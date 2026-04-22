@@ -9,8 +9,6 @@ void grabber_up_isolation_cb(){
   grabber.spin(reverse,10,percent); //for risky auton on second stack
 }
 
-
-
 void go_to_RR_high_goal_iso(){
   odom_constants();
   go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-0.5);

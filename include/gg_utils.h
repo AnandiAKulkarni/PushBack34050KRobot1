@@ -68,3 +68,4 @@ void odom_constants();
 bool robot_in_range(float x, float y, float dist);
 void grabber_test();
 void printPosition(float newX, float newY);
+void fix_roller_jam(int seconds);

@@ -140,7 +140,7 @@ void step_2_risky(){
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(16,chassis.get_absolute_heading(),8,6);
   grab_stack_fast();
-  chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(35,chassis.get_absolute_heading(),5,6);
 
   //set_robot_dist_pos(48,7,7);
   set_robot_dist_pos(48, 55, 20, 20, 20);
@@ -149,11 +149,10 @@ void step_2_risky(){
 
   // Score in high goal
   go_to_RR_high_goal_skills();
+  wait(1, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
-  score_high_from_low_box(100);
-  chassis.drive_distance(1);
-  wait(14,sec);
+  fix_roller_jam(13); //scores high from low box, also fixes roller jam that happens when scoring high from low box
   intake_stop();
 }
 
@@ -176,6 +175,8 @@ void step_3_risky(){
   set_robot_dist_pos(30,4,4);
 
   //parking
+  intake_stop();
+  score_low_from_high_box(100); //bullseye
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
   wait(2, seconds);

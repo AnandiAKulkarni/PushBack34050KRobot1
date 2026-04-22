@@ -723,3 +723,21 @@ void set_robot_dist_pos_low_range() {
    Brain.Screen.printAt(5,140, "right dist: %f", RightDistance.objectDistance(inches));
    Brain.Screen.printAt(5,160, "front dist: %f",FrontDistance.objectDistance(inches));
 }
+
+void fix_roller_jam(int seconds){ 
+  score_high_from_low_box(100);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  for(int i = 0; i < 10*seconds; i++){
+    score_high_from_low_box(100);
+    if(LowBox.current(amp) >= 1.8 || FrontRoller.current(amp) >= 1.8){
+      LowBox.spin(forward, 100, percent);
+      wait(0.6, sec);
+      
+      i = i - 6;
+    }
+    wait(0.1,sec);
+  }
+}
