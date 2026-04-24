@@ -135,6 +135,8 @@ score_low_from_low_box(60);
 chassis.turn_to_angle(45);
 chassis.drive_distance(21,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
+//stay in place
+chassis.drive_stop(hold);
 score_low_from_low_box(95); //red scored
 wait(0.6, seconds); //finished scoring in low goal
 intake_stop();
