@@ -732,7 +732,7 @@ void fix_roller_jam(int seconds){
 
   for(int i = 0; i < 10*seconds; i++){
     score_high_from_low_box(100);
-    if(LowBox.current(amp) >= 1.8 || FrontRoller.current(amp) >= 1.8){
+    if(LowBox.current(amp) >= 1.9 || FrontRoller.current(amp) >= 1.8){
       LowBox.spin(forward, 100, percent);
       wait(0.6, sec);
       

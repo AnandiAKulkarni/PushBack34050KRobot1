@@ -118,11 +118,11 @@ void step_1_risky(){
   // Stack 1
   go_to_pos(34, 15);
   grab_stack_fast();
-  chassis.drive_distance(12, chassis.get_absolute_heading(), 8, 6);
+  chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
 
   // Stack 2
-  chassis.drive_distance(16, chassis.get_absolute_heading(), 8, 6);
+  chassis.drive_distance(18, chassis.get_absolute_heading(), 6, 6);
   grabber.spin(reverse, 70, percent);
   go_to_pos(26, -11);
   grab_stack_fast();
@@ -136,9 +136,9 @@ void step_2_risky(){
   
   // Stack 3
   chassis.turn_to_angle(270,6); //to turn counterclockwise
-  chassis.drive_distance(18,chassis.get_absolute_heading(),9,6);
+  chassis.drive_distance(18,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(16,chassis.get_absolute_heading(),8,6);
+  chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),5,6);
 
@@ -149,6 +149,7 @@ void step_2_risky(){
 
   // Score in high goal
   go_to_RR_high_goal_skills();
+  chassis.drive_distance(1);
   wait(1, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
