@@ -177,9 +177,7 @@ int autonnum = 0;
 
 
 void auto_Isolation(void) {
-  step_1_risky();
-  step_2_risky();
-  step_3_risky();
+  isolation_win_point_red();
 }
 
 void auto_Interaction(void) {
@@ -216,19 +214,20 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-  //blue_interaction_park_asap();
-  // vex::task cs = vex::task(color_sort_blue_bottom);
-  // User control code here, inside the loop
+intake_stop();
+  //red_interaction_park_asap();
+  //vex::task cs = vex::task(color_sort_blue_bottom);
+  //User control code here, inside the loop
   // Intake.setVelocity(90, percent);
   // BackRoller.setVelocity(90, percent);
   // FrontRoller.setVelocity(90, percent);
   // LowBox.setVelocity(90, percent);
   // HighBox.setVelocity(90, percent);
   // LoaderRoller.setVelocity(90, percent);
-  while (1) {
-    //This is the main execution loop for the user control program.
-    //Each time through the loop your program should update motor + servo
-    //values based on feedback from the joysticks.
+  // while (1) {
+  //   //This is the main execution loop for the user control program.
+  //   //Each time through the loop your program should update motor + servo
+  //   //values based on feedback from the joysticks.
 
     //........................................................................
     // Controller.ButtonL1.pressed(intake_block_low_box);
@@ -259,7 +258,7 @@ void usercontrol(void) {
                     // prevent wasted resources.
   }
   // //skills();
-}
+
 
 
 int main() {

@@ -13,7 +13,9 @@ void isolation_two_stack_red();
 void isolation_two_stack_blue();
 void isolation_one_stack_red();
 void isolation_one_stack_blue();
+void isolation_win_point_red();
 int iso_grabber_task_1();
 int iso_grabber_task_2_red();
 int iso_grabber_task_2_blue();
+int iso_grabber_task_2_win_point_red();
 
