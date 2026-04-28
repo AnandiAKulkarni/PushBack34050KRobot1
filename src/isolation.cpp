@@ -11,7 +11,7 @@ void grabber_up_isolation_cb(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()-1.5);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()+0.3);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -74,6 +74,8 @@ void grab_stack_test(){
     }
 }
 
+// used to pick up the full first stack for 
+// control bonus and win point isolation 
 int iso_grabber_task_1() {
   wait(0.30, seconds);
   grabber.spin(forward,100,percent);
@@ -82,6 +84,8 @@ int iso_grabber_task_1() {
   return 0;
 }
 
+//now used for red and blue
+//used to pick up half the stack for control bonus iso
 int iso_grabber_task_2_red() {
   //bring grabber up after 1st stack
   wait(2,seconds);
@@ -91,15 +95,18 @@ int iso_grabber_task_2_red() {
   return 0;
 }
 
-int iso_grabber_task_2_win_point_red() {
+// used to pick up the full second stack for win point
+// to have enough blocks
+int iso_grabber_task_2_win_point() {
   //bring grabber up after 1st stack
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.38, seconds);
+  wait(0.44, seconds);
   grabber.spin(forward,100,percent);
   return 0;
 }
 
+//not used bc i reuse red code on blue side
 int iso_grabber_task_2_blue(){
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
@@ -108,7 +115,7 @@ int iso_grabber_task_2_blue(){
   return 0;
 }
 
-
+//used for one stack isolation code
 int iso_grabber_task_safe() {
   wait(0.40, seconds);
   grabber.spin(forward,100,percent);
@@ -156,11 +163,12 @@ score_high_from_low_box(100);
 wait(3,seconds);
 }
 
+
+//same as red but with changed color sort
 void isolation_two_stack_blue(){
 //start at park zone left corner, 45 deg facing stack 1
-//start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
-chassis.set_coordinates(45.5, -4.5, 225);
+chassis.set_coordinates(-45.5,4.5, 45);
 vex:: task colorsortiso = task(color_sort_blue_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
@@ -169,8 +177,8 @@ chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
 grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
-vex:: task grabbertask2 = task(iso_grabber_task_2_blue);
-go_to_pos_turn_slow(24,24);
+vex:: task grabbertask2 = task(iso_grabber_task_2_red);
+go_to_pos_turn_slow(-24,-24);
 chassis.drive_distance(6);
 chassis.drive_distance(-3); //was -4
 //end second task
@@ -180,18 +188,18 @@ colorsortiso.stop();
 intake_stop();
 score_low_from_low_box(80);
 //go to low goal
-chassis.turn_to_angle(225);
-chassis.drive_distance(20,chassis.get_absolute_heading(),12,6);
+chassis.turn_to_angle(45);
+chassis.drive_distance(21,chassis.get_absolute_heading(),12,6);
 grabber.spin(reverse,100,percent); //fast ver to not hit low goal
+//stay in place
 chassis.drive_stop(hold);
-score_low_from_low_box(100); //blue scored
+score_low_from_low_box(100); //red scored
 wait(0.6, seconds); //finished scoring in low goal
 intake_stop();
 score_high_from_low_box(20);
 chassis.drive_distance(-48,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
-//change
-go_to_BR_high_goal_iso();
+go_to_RR_high_goal_iso();
 score_high_from_low_box(100);
 wait(3,seconds);
 }
@@ -277,7 +285,7 @@ void isolation_win_point_red(){
 //start at park zone left corner, 45 deg facing stack 1
 grabber.spin(reverse,60,percent);
 chassis.set_coordinates(-45.5,4.5, 45);
-vex:: task colorsortiso = task(color_sort_red_bottom);
+vex:: task colorsortiso = task(color_sort_blue_bottom);
 vex:: task grabbertask = task(iso_grabber_task_1);
 //task 1
 chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
@@ -285,15 +293,19 @@ chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
 grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
-vex:: task grabbertask2 = task(iso_grabber_task_2_win_point_red);
+vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(-24,-24);
 grabbertask2.stop();
-go_to_pos(-48, -48);
+go_to_pos_turn_slow(-48, -48);
 grabber_up_isolation();
-chassis.drive_distance(12);
-score_high_from_low_box(60);
+chassis.drive_distance(8);
+chassis.drive_distance(-8);
+wait(0.5, seconds);
+colorsortiso.stop();
+intake_stop();
+score_high_from_high_box(20);
 go_to_RR_high_goal_iso();
-score_high_from_low_box(100);
+score_high_from_high_box(100);
 wait(5,seconds);
 }
 
