@@ -427,7 +427,7 @@ void go_to_RR_high_goal(){
 
 void go_to_RR_high_goal_skills(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS+1,90);
+  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS,90);
   chassis.drive_distance(9); 
 }
 
@@ -732,7 +732,7 @@ void fix_roller_jam(int seconds){
 
   for(int i = 0; i < 10*seconds; i++){
     score_high_from_low_box(100);
-    if(LowBox.current(amp) >= 1.9 || FrontRoller.current(amp) >= 1.8){
+    if(LowBox.current(amp) >= 2 || FrontRoller.current(amp) >= 1.8){
       LowBox.spin(forward, 100, percent);
       wait(0.6, sec);
       

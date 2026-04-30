@@ -116,7 +116,7 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(34, 15);
+  go_to_pos(34, 14); //was 15
   grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
@@ -133,7 +133,7 @@ void step_1_risky(){
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
-  wait(1, sec); //wait for small bot to finish
+  wait(2, sec); //wait for small bot to finish
   // Stack 3
   chassis.turn_to_angle(270,6); //to turn counterclockwise
   chassis.drive_distance(18,chassis.get_absolute_heading(),7,6);
@@ -141,6 +141,7 @@ void step_2_risky(){
   chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
+  wait(0.2, seconds);
 
   //set_robot_dist_pos(48,7,7);
   set_robot_dist_pos(48, 55, 20, 20, 20);
@@ -153,7 +154,8 @@ void step_2_risky(){
   wait(1, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
-  fix_roller_jam(13); //scores high from low box, also fixes roller jam that happens when scoring high from low box
+  score_high_from_low_box(100);
+  wait(12,sec);
   intake_stop();
 }
 
@@ -172,7 +174,7 @@ void step_3_risky(){
   score_loader_from_high_box(100);
   wait(6,seconds);
   intake_stop();
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-3,chassis.get_absolute_heading(),12,12);
   set_robot_dist_pos(30,4,4);
 
   //parking
@@ -180,7 +182,7 @@ void step_3_risky(){
   score_low_from_high_box(100); //bullseye
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
-  wait(2, seconds);
+  wait(2.5, seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }
