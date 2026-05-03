@@ -175,7 +175,6 @@ ai::robot_link       link( PORT10, "robot_32456_1", linkType::worker );
 bool firstAutoFlag = true;
 int autonnum = 0;
 
-
 void auto_Isolation(void) {
   skills_risky();
 }
