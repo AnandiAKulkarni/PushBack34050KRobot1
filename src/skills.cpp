@@ -116,7 +116,7 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(33, 15); //was 34, 15
+  go_to_pos(33, 15);
   grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
@@ -133,25 +133,26 @@ void step_1_risky(){
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
-  chassis.turn_to_angle(270,5); //to turn counterclockwise
+  chassis.turn_to_angle(270,6); //to turn counterclockwise
+  chassis.drive_distance(4);
   wait(1.5, seconds); //wait for small bot
   
   // Stack 3
-  chassis.drive_distance(18,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(14,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   wait(0.2, seconds); //wait until done driving
 
-  //set_robot_dist_pos(48,7,7);
-  set_robot_dist_pos(48, 55, 20, 20, 20);
+  set_robot_dist_pos(48,7,7);
+  //set_robot_dist_pos(48, 55, 20, 20, 20);
   wait(0.2,seconds);
   grabber.spin(reverse,10,percent);
 
   // Score in high goal
   go_to_RR_high_goal_skills();
-  wait(1, sec); //color sort finish
+  wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
