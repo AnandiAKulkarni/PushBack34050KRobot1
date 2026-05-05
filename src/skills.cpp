@@ -134,11 +134,11 @@ void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,5); //to turn counterclockwise
-
+  wait(1.5, seconds); //wait for small bot
+  
   // Stack 3
   chassis.drive_distance(18,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
-  wait(2,seconds); //wait for small bot
   chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
@@ -172,7 +172,7 @@ void step_3_risky(){
   intake_block_low_box();
   go_to_RR_loader();
   score_loader_from_high_box(100);
-  wait(6,seconds);
+  wait(7,seconds);
   intake_stop();
   chassis.drive_distance(-3,chassis.get_absolute_heading(),12,12);
   set_robot_dist_pos(30,4,4);
@@ -182,7 +182,7 @@ void step_3_risky(){
   score_low_from_high_box(100); //bullseye
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
-  wait(2.5, seconds);
+  wait(2, seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }
