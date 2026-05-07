@@ -741,3 +741,24 @@ void fix_roller_jam(int seconds){
     wait(0.1,sec);
   }
 }
+
+void drive_until_bump() {
+  chassis.drive_with_voltage(3,3);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  bool bumping = false;
+  
+  while (!bumping) {
+    // electric_current_units::amp
+    Brain.Screen.clearScreen();
+    Brain.Screen.print(LeftFront.current(amp));
+    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+      chassis.drive_stop(brake);
+      bumping = true;
+      break;
+    }
+    wait(20, msec);
+  }
+}

@@ -143,15 +143,17 @@ void step_2_risky(){
   chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
-  wait(0.2, seconds); //wait until done driving
+  grabber.spin(reverse,10,percent); 
 
-  set_robot_dist_pos(48,7,7);
-  //set_robot_dist_pos(48, 55, 20, 20, 20);
-  wait(0.2,seconds);
-  grabber.spin(reverse,10,percent);
+  //setting pos safe for high goal
+  go_to_pos(-48, -45, 180);
+  wait(0.1,seconds);
+  set_robot_dist_pos(24, 7, 7);
+  wait(0.1,seconds);
 
   // Score in high goal
   go_to_RR_high_goal_skills();
+  chassis.drive_distance(-1); //so it doesn't jam against grabber
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
@@ -165,12 +167,14 @@ void step_3_risky(){
   grabber.spin(reverse,10,percent);
   //chassis.set_coordinates(-55,-48, 270 );
   chassis.drive_distance(-7,chassis.get_absolute_heading(),12,12);
+  FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
+  LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
   wait(0.1,seconds);
   
   // Score in RR loader 
-  intake_block_low_box();
+  intake_block_low_box(); //if any near loader
   go_to_RR_loader();
   score_loader_from_high_box(100);
   wait(7,seconds);
@@ -180,7 +184,7 @@ void step_3_risky(){
 
   //parking
   intake_stop();
-  score_low_from_high_box(100); //bullseye
+  score_low_from_low_box(100); //bullseye
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
   wait(2, seconds);
