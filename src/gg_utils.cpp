@@ -427,7 +427,7 @@ void go_to_RR_high_goal(){
 
 void go_to_RR_high_goal_skills(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS,90);
+  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS-0.3,90);
   chassis.drive_distance(9); 
 }
 
