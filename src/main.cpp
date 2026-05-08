@@ -177,7 +177,7 @@ int autonnum = 0;
 
 
 void auto_Isolation(void) {
-  skills_risky();
+  isolation_two_stack_red();
 }
 
 void auto_Interaction(void) {
@@ -214,7 +214,7 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-intake_stop();
+red_interaction_aisle();
   //red_interaction_park_asap();
   //vex::task cs = vex::task(color_sort_blue_bottom);
   //User control code here, inside the loop
