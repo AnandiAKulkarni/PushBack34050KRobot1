@@ -122,7 +122,7 @@ void step_1_risky(){
   chassis.turn_to_angle(180, 6);
 
   // Stack 2
-  chassis.drive_distance(18, chassis.get_absolute_heading(), 6, 6);
+  chassis.drive_distance(18, chassis.get_absolute_heading(), 7, 6);
   grabber.spin(reverse, 70, percent);
   go_to_pos(26, -11);
   grab_stack_fast();
@@ -140,7 +140,7 @@ void step_2_risky(){
   // Stack 3
   chassis.drive_distance(14,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(16,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   grabber.spin(reverse,10,percent); 
@@ -166,7 +166,8 @@ void step_3_risky(){
   //starts at hg
   grabber.spin(reverse,10,percent);
   //chassis.set_coordinates(-55,-48, 270 );
-  chassis.drive_distance(-7,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(-7);
+  wait(0.1, seconds);
   FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
