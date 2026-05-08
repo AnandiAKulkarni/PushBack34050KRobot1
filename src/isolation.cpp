@@ -101,8 +101,10 @@ int iso_grabber_task_2_win_point() {
   //bring grabber up after 1st stack
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.47, seconds);
-  grabber.spin(forward,100,percent);
+  // while (chassis.get_X_position()!=-24 && chassis.get_Y_position()!=-7){
+  //   grabber.spin(reverse, 100, percent);
+  // }
+  // grabber.spin(forward,100,percent);
   return 0;
 }
 
@@ -294,12 +296,13 @@ grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
-go_to_pos_turn_slow(-24,-24);
+go_to_pos_turn_slow(-24,-14);
 grabbertask2.stop();
+grab_stack_fast();
 go_to_pos_turn_slow(-48, -48);
 grabber_up_isolation();
-chassis.drive_distance(5);
-chassis.drive_distance(-5);
+chassis.drive_distance(8);
+chassis.drive_distance(-8);
 wait(0.5, seconds);
 colorsortiso.stop();
 intake_stop();

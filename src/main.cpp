@@ -176,7 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  isolation_two_stack_red();
+  isolation_win_point_red();
 }
 
 void auto_Interaction(void) {
@@ -213,7 +213,7 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-red_interaction_aisle();
+intake_stop();
   //red_interaction_park_asap();
   //vex::task cs = vex::task(color_sort_blue_bottom);
   //User control code here, inside the loop
