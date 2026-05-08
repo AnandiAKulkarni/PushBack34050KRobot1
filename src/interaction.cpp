@@ -9,26 +9,6 @@ aivision::colordesc AISensor__YELLOW(3, 241, 186, 54, 10, 0.19);
 vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 
 //Interaction
-void drive_until_bump() {
-  chassis.drive_with_voltage(3,3);
-  
-  // Allow time for motors to spin up so we don't trigger false positives
-  wait(200, msec);
-
-  bool bumping = false;
-  
-  while (!bumping) {
-    // electric_current_units::amp
-    Brain.Screen.clearScreen();
-    Brain.Screen.print(LeftFront.current(amp));
-    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
-      chassis.drive_stop(brake);
-      bumping = true;
-      break;
-    }
-    wait(20, msec);
-  }
-}
 
 void go_to_RR_high_goal_interaction(){
   odom_constants();

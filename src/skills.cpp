@@ -116,13 +116,13 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(34, 14); //was 15
+  go_to_pos(33, 15);
   grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
 
   // Stack 2
-  chassis.drive_distance(18, chassis.get_absolute_heading(), 6, 6);
+  chassis.drive_distance(18, chassis.get_absolute_heading(), 7, 6);
   grabber.spin(reverse, 70, percent);
   go_to_pos(26, -11);
   grab_stack_fast();
@@ -133,25 +133,28 @@ void step_1_risky(){
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
-  wait(2, sec); //wait for small bot to finish
-  // Stack 3
   chassis.turn_to_angle(270,6); //to turn counterclockwise
-  chassis.drive_distance(18,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(4);
+  wait(1.5, seconds); //wait for small bot
+  
+  // Stack 3
+  chassis.drive_distance(14,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(16,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(16,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
-  wait(0.2, seconds);
+  grabber.spin(reverse,10,percent); 
 
-  //set_robot_dist_pos(48,7,7);
-  set_robot_dist_pos(48, 55, 20, 20, 20);
-  wait(0.2,seconds);
-  grabber.spin(reverse,10,percent);
+  //setting pos safe for high goal
+  go_to_pos(-48, -45, 180);
+  wait(0.1,seconds);
+  set_robot_dist_pos(24, 7, 7);
+  wait(0.1,seconds);
 
   // Score in high goal
   go_to_RR_high_goal_skills();
-  chassis.drive_distance(1);
-  wait(1, sec); //color sort finish
+  chassis.drive_distance(-1); //so it doesn't jam against grabber
+  wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
@@ -163,26 +166,29 @@ void step_3_risky(){
   //starts at hg
   grabber.spin(reverse,10,percent);
   //chassis.set_coordinates(-55,-48, 270 );
-  chassis.drive_distance(-7,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(-7);
+  wait(0.1, seconds);
+  FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
+  LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
   wait(0.1,seconds);
   
   // Score in RR loader 
-  intake_block_low_box();
+  intake_block_low_box(); //if any near loader
   go_to_RR_loader();
   score_loader_from_high_box(100);
-  wait(6,seconds);
+  wait(7,seconds);
   intake_stop();
   chassis.drive_distance(-3,chassis.get_absolute_heading(),12,12);
   set_robot_dist_pos(30,4,4);
 
   //parking
   intake_stop();
-  score_low_from_high_box(100); //bullseye
+  score_low_from_low_box(100); //bullseye
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
-  wait(2.5, seconds);
+  wait(2, seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }

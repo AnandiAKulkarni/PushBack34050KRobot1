@@ -427,7 +427,7 @@ void go_to_RR_high_goal(){
 
 void go_to_RR_high_goal_skills(){
   odom_constants();
-  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS,90);
+  go_to_pos(-MAP_HG_X_ABS-0.5,-MAP_HG_Y_ABS-0.3,90);
   chassis.drive_distance(9); 
 }
 
@@ -739,5 +739,26 @@ void fix_roller_jam(int seconds){
       i = i + 6;
     }
     wait(0.1,sec);
+  }
+}
+
+void drive_until_bump() {
+  chassis.drive_with_voltage(3,3);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  bool bumping = false;
+  
+  while (!bumping) {
+    // electric_current_units::amp
+    Brain.Screen.clearScreen();
+    Brain.Screen.print(LeftFront.current(amp));
+    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+      chassis.drive_stop(brake);
+      bumping = true;
+      break;
+    }
+    wait(20, msec);
   }
 }
