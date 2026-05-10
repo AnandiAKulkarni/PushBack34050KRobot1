@@ -477,11 +477,11 @@ void go_to_pos(float x, float y) {
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
 }
 
-void go_to_pos_slow(float x, float y, float heading){
+void go_to_pos_slow_wp_iso(float x, float y, float heading){
   odom_constants();
   chassis.turn_to_point(x,y);
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
-  chassis.turn_to_angle(heading);
+  chassis.turn_to_angle(heading,5);
 }
 
 //--------------------------------------------------------------------------------------------------

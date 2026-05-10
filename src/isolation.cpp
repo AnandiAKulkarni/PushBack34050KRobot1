@@ -296,15 +296,14 @@ grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
-go_to_pos_turn_slow(-24,-14);
+go_to_pos_turn_slow(-24,-13);
 grabbertask2.stop();
 grab_stack_fast();
-chassis.turn_to_angle(225, 5)
-go_to_pos_slow(-48, -48);
+go_to_pos_slow_wp_iso(-48, -48, 225);
 grabber_up_isolation();
 // chassis.drive_distance(8);
 // chassis.drive_distance(-8);
-wait(0.5, seconds);
+//wait(0.5, seconds);
 colorsortiso.stop();
 intake_stop();
 score_high_from_high_box(20);
