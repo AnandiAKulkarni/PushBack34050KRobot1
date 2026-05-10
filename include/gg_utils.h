@@ -56,6 +56,7 @@ void go_to_pos(float x, float y, float heading);
 void go_to_pos(float x, float y);
 void go_to_pos_turn_slow(float x, float y);
 void go_to_pos_slow_wp_iso(float x, float y, float heading);
+void drive_until_bump(float angle);
 
 // Stack grabber methods
 void grab_stack();

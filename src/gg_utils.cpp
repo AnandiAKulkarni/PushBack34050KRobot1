@@ -537,6 +537,28 @@ int color_sort_red_bottom(){
   return 0;
 }
 
+void drive_until_bump(float angle) { 
+  chassis.drive_with_voltage(3,3);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  bool bumping = false;
+  
+  while (!bumping) {
+    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+      chassis.drive_stop(brake);
+      //RollerFrontBottom.spin(reverse);
+      chassis.drive_distance(-5);
+      //chassis.turn_to_angle(angle);
+      chassis.drive_distance(4.5);
+      //RollerFrontBottom.stop();
+      bumping = true;
+    }
+    wait(20, msec);
+  }
+}
+
 void set_robot_dist_pos_goal() {
     // --- CONSTANTS ---
     const double FIELD_RADIUS = 72.0;    // Distance from center to any wall (inches)
