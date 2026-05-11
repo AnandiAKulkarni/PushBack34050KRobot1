@@ -11,7 +11,7 @@ void grabber_up_isolation_cb(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()+0.3);
+  go_to_pos(-get_MAP_HG_X_ABS(),-get_MAP_HG_Y_ABS()+0.5);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -101,8 +101,10 @@ int iso_grabber_task_2_win_point() {
   //bring grabber up after 1st stack
   wait(2,seconds);
   grabber.spin(reverse,100,percent);
-  wait(0.44, seconds);
-  grabber.spin(forward,100,percent);
+  // while (chassis.get_X_position()!=-24 && chassis.get_Y_position()!=-7){
+  //   grabber.spin(reverse, 100, percent);
+  // }
+  // grabber.spin(forward,100,percent);
   return 0;
 }
 
@@ -294,12 +296,41 @@ grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
+go_to_pos_turn_slow(-24,-13);
+grabbertask2.stop();
+grab_stack_fast();
+go_to_pos_slow_wp_iso(-48, -48, 225);
+grabber_up_isolation();
+// chassis.drive_distance(8);
+// chassis.drive_distance(-8);
+//wait(0.5, seconds);
+colorsortiso.stop();
+intake_stop();
+score_high_from_high_box(20);
+go_to_RR_high_goal_iso();
+score_high_from_high_box(100);
+wait(5,seconds);
+}
+
+void isolation_win_point_blue(){
+//start at park zone left corner, 45 deg facing stack 1
+grabber.spin(reverse,60,percent);
+chassis.set_coordinates(-45.5,4.5, 45);
+vex:: task colorsortiso = task(color_sort_red_bottom);
+vex:: task grabbertask = task(iso_grabber_task_1);
+//task 1
+chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
+//end task 1
+grabbertask.stop();
+grabber.spin(forward, 100, percent);
+//start second task
+vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(-24,-24);
 grabbertask2.stop();
 go_to_pos_turn_slow(-48, -48);
 grabber_up_isolation();
-chassis.drive_distance(8);
-chassis.drive_distance(-8);
+chassis.drive_distance(5);
+chassis.drive_distance(-5);
 wait(0.5, seconds);
 colorsortiso.stop();
 intake_stop();

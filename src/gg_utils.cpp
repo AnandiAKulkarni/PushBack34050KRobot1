@@ -477,6 +477,13 @@ void go_to_pos(float x, float y) {
   chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
 }
 
+void go_to_pos_slow_wp_iso(float x, float y, float heading){
+  odom_constants();
+  chassis.turn_to_point(x,y);
+  chassis.drive_distance(hypot(x-chassis.get_kalman_x_pos(),y-chassis.get_kalman_y_pos()));
+  chassis.turn_to_angle(heading,5);
+}
+
 //--------------------------------------------------------------------------------------------------
 // Color Sort Functions
 //--------------------------------------------------------------------------------------------------
@@ -528,6 +535,28 @@ int color_sort_blue_bottom(){
 int color_sort_red_bottom(){
   color_sort(GGColor::Red);
   return 0;
+}
+
+void drive_until_bump(float angle) { 
+  chassis.drive_with_voltage(3,3);
+  
+  // Allow time for motors to spin up so we don't trigger false positives
+  wait(200, msec);
+
+  bool bumping = false;
+  
+  while (!bumping) {
+    if (LeftFront.current(amp) >= 1 || RightFront.current(amp) >= 1) {
+      chassis.drive_stop(brake);
+      //RollerFrontBottom.spin(reverse);
+      chassis.drive_distance(-5);
+      //chassis.turn_to_angle(angle);
+      chassis.drive_distance(4.5);
+      //RollerFrontBottom.stop();
+      bumping = true;
+    }
+    wait(20, msec);
+  }
 }
 
 void set_robot_dist_pos_goal() {

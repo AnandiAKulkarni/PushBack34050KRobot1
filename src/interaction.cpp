@@ -31,11 +31,11 @@ void go_to_BR_high_goal_interaction(){
 
 void red_interaction_aisle() {
   grabber_up();
-  score_high_from_low_box(100);
-  wait(6,seconds);
+  score_high_from_high_box(100);
+  wait(3,seconds);
   chassis.drive_distance(-6);
   //int blockCounter = 0;
-  vex::task colorSort = vex::task(color_sort_red_bottom);
+  vex::task colorSort = vex::task(color_sort_blue_bottom);
   wait(0.5,seconds);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
@@ -51,7 +51,7 @@ void red_interaction_aisle() {
   intake_stop();
   //score_high_from_low_box(100);
   //intake_stop();
-  vex::task colorSort2 = vex::task(color_sort_red_bottom);
+  vex::task colorSort2 = vex::task(color_sort_blue_bottom);
 
   //going out to pick up blocks near the loader
   //maybe add loader if it seems important
@@ -60,66 +60,44 @@ void red_interaction_aisle() {
   chassis.turn_to_angle(-105);
   set_robot_dist_pos(30,4,4);
   wait(0.2,seconds);
-  chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
+  drive_until_bump(105);
+  //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   wait(1.5, seconds);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos(30,4,4);
 
-  // chassis.turn_to_angle(180);
-  // chassis.drive_distance(6);
-  // chassis.turn_to_angle(270);
-  // chassis.drive_distance(20,chassis.get_absolute_heading(),6,6);
-  // wait(1.5, seconds)
-
+  
   //go down the aisle
   
   //pick up blocks near the wall
-  go_to_pos(-58,-48,180);
+  go_to_pos(-50,-48,180);
   
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
+  drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(40,4,4);
-  chassis.drive_distance(6);
+  chassis.drive_distance(15);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
+  drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(40,4,4);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(6);
+  chassis.drive_distance(8);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
-  wait(1,seconds);
-  chassis.drive_distance(-12);
-  set_robot_dist_pos(45,4,4);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(6);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
-  wait(1,seconds);
-  chassis.drive_distance(-12);
-  set_robot_dist_pos(45,4,4);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(6);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
+  drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(50,4,4);
-
-
-
-
-
+  
   go_to_pos(-39,-63,90);
   chassis.drive_distance(60,90,4,4);
   wait(1,seconds);
   chassis.turn_to_angle(90);
   chassis.drive_distance(-60,90,6,6);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(22);
+  drive_until_bump(180);
   wait(1, seconds);
   chassis.drive_distance(-10);
   set_robot_dist_pos(50,4,4);
@@ -128,7 +106,7 @@ void red_interaction_aisle() {
   go_to_RR_high_goal_interaction();
   colorSort2.stop();
   intake_stop();
-  score_high_from_low_box(100);
+  score_high_from_high_box(100);
   wait(10,seconds);
   
   //go to park
