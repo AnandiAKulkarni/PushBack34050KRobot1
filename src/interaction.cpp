@@ -70,21 +70,21 @@ void red_interaction_aisle() {
   //go down the aisle
   
   //pick up blocks near the wall
-  go_to_pos(-50,-48,180);
+  go_to_pos(-55,-48,180);
   
   drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(40,4,4);
-  chassis.drive_distance(15);
+  chassis.drive_distance(8);
   chassis.turn_to_angle(180);
   drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(40,4,4);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(8);
+  chassis.drive_distance(7);
   chassis.turn_to_angle(180);
   drive_until_bump(180);
   wait(1,seconds);
@@ -100,6 +100,8 @@ void red_interaction_aisle() {
   drive_until_bump(180);
   wait(1, seconds);
   chassis.drive_distance(-10);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(10);
   set_robot_dist_pos(50,4,4);
 
   //score picked up blocks in hg
