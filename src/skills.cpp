@@ -105,7 +105,7 @@ void skills() {
 }
 
 void step_1_risky(){
-  grabber_up();
+  grabber.spin(reverse, 50, percent);
   chassis.set_heading(90);
   chassis.drive_distance(-25);
   chassis.turn_to_angle(90);
@@ -116,7 +116,7 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(33, 15);
+  go_to_pos(33, 14);
   grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
@@ -133,23 +133,23 @@ void step_1_risky(){
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
-  chassis.turn_to_angle(270,6); //to turn counterclockwise
-  chassis.drive_distance(4);
+  chassis.turn_to_angle(270,4); //to turn counterclockwise
+  chassis.drive_distance(5);
   wait(1.5, seconds); //wait for small bot
   
   // Stack 3
-  chassis.drive_distance(14,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(13,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(16,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(16.5,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   grabber.spin(reverse,10,percent); 
 
   //setting pos safe for high goal
-  go_to_pos(-48, -45, 180);
+  go_to_pos(-48, -44, 180);
   wait(0.1,seconds);
   set_robot_dist_pos(24, 7, 7);
-  wait(0.1,seconds);
+  wait(0.5,seconds);
 
   // Score in high goal
   go_to_RR_high_goal_skills();
@@ -158,7 +158,7 @@ void step_2_risky(){
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(12,sec);
+  wait(11,sec);
   intake_stop();
 }
 
@@ -172,7 +172,7 @@ void step_3_risky(){
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(0.1,seconds);
+  wait(0.5,seconds);
   
   // Score in RR loader 
   intake_block_low_box(); //if any near loader
