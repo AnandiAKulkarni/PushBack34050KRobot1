@@ -313,7 +313,7 @@ void blue_interaction_park_asap(){
   go_to_pos(36,0,270);
   grabber.spin(reverse,5,percent);
   chassis.drive_with_voltage(-12,-12);
-  wait(3,seconds);
+  wait(2,seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }
