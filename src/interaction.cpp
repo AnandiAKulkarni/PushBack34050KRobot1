@@ -113,7 +113,7 @@ void red_interaction_aisle() {
   chassis.drive_distance(-6);
   go_to_pos(-30,0,90);
   chassis.drive_with_voltage(-12,-12);
-  wait(3,seconds);
+  wait(2,seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }
