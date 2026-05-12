@@ -11,6 +11,13 @@ void grab_stack_fast(){ //grabber goes down test for stack 2 and 3
   grabber.spin(forward,50,percent);
 }
 
+void score_loader_from_high_box_skills(float p){
+  HighBox.spin(reverse, 0.5*p, percent); 
+  BackRoller.spin(reverse, 0.5*p, percent);
+  FrontRoller.spin(forward, 0.3*p, percent);
+  LoaderRoller.spin(forward, p, percent);
+}
+
 void go_to_stack_1() {
   odom_constants();
   go_to_pos(38,38,225);
@@ -153,7 +160,7 @@ void step_2_risky(){
 
   // Score in high goal
   go_to_RR_high_goal_skills();
-  chassis.drive_distance(-1); //so it doesn't jam against grabber
+  chassis.drive_distance(-1.5); //so it doesn't jam against grabber
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
@@ -177,7 +184,7 @@ void step_3_risky(){
   // Score in RR loader 
   intake_block_low_box(); //if any near loader
   go_to_RR_loader();
-  score_loader_from_high_box(100);
+  score_loader_from_high_box_skills(100);
   wait(7,seconds);
   intake_stop();
   chassis.drive_distance(-3,chassis.get_absolute_heading(),12,12);
