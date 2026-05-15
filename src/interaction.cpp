@@ -21,7 +21,7 @@ void go_to_RR_high_goal_interaction(){
 
 void go_to_BR_high_goal_interaction(){
   odom_constants();
-  go_to_pos(get_MAP_HG_X_ABS()-0.5,get_MAP_HG_Y_ABS()-0.5,270);
+  go_to_pos(get_MAP_HG_X_ABS()-0.5,get_MAP_HG_Y_ABS(),270);
   chassis.drive_distance(7); 
   drive_until_bump();
   chassis.drive_distance(-0.5);
@@ -57,10 +57,11 @@ void red_interaction_aisle() {
   //maybe add loader if it seems important
 
   chassis.drive_distance(-6);
-  chassis.turn_to_angle(-105);
-  set_robot_dist_pos(30,4,4);
-  wait(0.2,seconds);
-  drive_until_bump(105);
+  go_to_pos(-48, -58);
+  // set_robot_dist_pos(30,4,4);
+  //wait(0.2,seconds);
+  chassis.turn_to_angle(270);
+  drive_until_bump(270);
   //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   wait(1.5, seconds);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
@@ -70,28 +71,28 @@ void red_interaction_aisle() {
   //go down the aisle
   
   //pick up blocks near the wall
-  go_to_pos(-55,-48,180);
+  go_to_pos(-53,-48,180);
   
   drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(40,4,4);
-  chassis.drive_distance(8);
-  chassis.turn_to_angle(180);
-  drive_until_bump(180);
-  wait(1,seconds);
-  chassis.drive_distance(-12);
-  set_robot_dist_pos(40,4,4);
-  chassis.turn_to_angle(90);
-  chassis.drive_distance(7);
+  chassis.drive_distance(10);
   chassis.turn_to_angle(180);
   drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(50,4,4);
+  // chassis.turn_to_angle(90);
+  // chassis.drive_distance(7);
+  // chassis.turn_to_angle(180);
+  // drive_until_bump(180);
+  // wait(1,seconds);
+  // chassis.drive_distance(-12);
+  // set_robot_dist_pos(50,4,4);
   
-  go_to_pos(-39,-63,90);
+  go_to_pos(-39,-62.5,90);
   chassis.drive_distance(60,90,4,4);
   wait(1,seconds);
   chassis.turn_to_angle(90);
@@ -109,7 +110,7 @@ void red_interaction_aisle() {
   colorSort2.stop();
   intake_stop();
   score_high_from_high_box(100);
-  wait(10,seconds);
+  wait(5,seconds);
   
   //go to park
   chassis.drive_distance(-6);
@@ -122,11 +123,11 @@ void red_interaction_aisle() {
 
 void blue_interaction_aisle(){
   grabber_up();
-  score_high_from_low_box(100);
-  wait(6,seconds);
+  score_high_from_high_box(100);
+  wait(3,seconds);
   chassis.drive_distance(-6);
   //int blockCounter = 0;
-  vex::task colorSort = vex::task(color_sort_blue_bottom);
+  vex::task colorSort = vex::task(color_sort_red_bottom);
   wait(0.5,seconds);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
@@ -142,87 +143,72 @@ void blue_interaction_aisle(){
   intake_stop();
   //score_high_from_low_box(100);
   //intake_stop();
-  vex::task colorSort2 = vex::task(color_sort_blue_bottom);
+  vex::task colorSort2 = vex::task(color_sort_red_bottom);
 
   //going out to pick up blocks near the loader
   //maybe add loader if it seems important
 
   chassis.drive_distance(-6);
-  chassis.turn_to_angle(75);
-  set_robot_dist_pos(30,4,4);
-  wait(0.2,seconds);
-  chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
+  go_to_pos(48, 58);
+  // set_robot_dist_pos(30,4,4);
+  //wait(0.2,seconds);
+  chassis.turn_to_angle(90);
+  drive_until_bump(90);
+  //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   wait(1.5, seconds);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos(30,4,4);
 
   
-
   //go down the aisle
   
   //pick up blocks near the wall
-  go_to_pos(58,48,0);
+  go_to_pos(53,48,0);
   
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
+  drive_until_bump(0);
   wait(1,seconds);
   chassis.drive_distance(-12);
-  chassis.turn_to_angle(-90);
+  chassis.turn_to_angle(270);
   set_robot_dist_pos(40,4,4);
-  chassis.drive_distance(6);
+  chassis.drive_distance(10);
   chassis.turn_to_angle(0);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
-  wait(1,seconds);
-  chassis.drive_distance(-12);
-  set_robot_dist_pos(40,4,4);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(6);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
-  wait(1,seconds);
-  chassis.drive_distance(-12);
-  set_robot_dist_pos(45,4,4);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(6);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
-  wait(1,seconds);
-  chassis.drive_distance(-12);
-  set_robot_dist_pos(45,4,4);
-  chassis.turn_to_angle(-90);
-  chassis.drive_distance(6);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(14, chassis.get_absolute_heading(), 6, 6);
+  drive_until_bump(0);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(50,4,4);
-
-
-
-
-
-  go_to_pos(39,63,270);
+  // chassis.turn_to_angle(90);
+  // chassis.drive_distance(7);
+  // chassis.turn_to_angle(180);
+  // drive_until_bump(180);
+  // wait(1,seconds);
+  // chassis.drive_distance(-12);
+  // set_robot_dist_pos(50,4,4);
+  
+  go_to_pos(39,62.5,270);
   chassis.drive_distance(60,270,4,4);
   wait(1,seconds);
-  chassis.turn_to_angle(270);
+  chassis.turn_to_angle(90);
   chassis.drive_distance(-60,270,6,6);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(22);
+  drive_until_bump(90);
   wait(1, seconds);
   chassis.drive_distance(-10);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(10);
   set_robot_dist_pos(50,4,4);
 
   //score picked up blocks in hg
   go_to_BR_high_goal_interaction();
   colorSort2.stop();
   intake_stop();
-  score_high_from_low_box(100);
-  wait(10,seconds);
+  score_high_from_high_box(100);
+  wait(5,seconds);
   
   //go to park
   chassis.drive_distance(-6);
-  go_to_pos(30,0,-90);
+  go_to_pos(30,0,270);
   chassis.drive_with_voltage(-12,-12);
-  wait(3,seconds);
+  wait(2,seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }
@@ -339,7 +325,7 @@ void red_interaction_park_asap(){
   go_to_pos(-36,0,90);
   grabber.spin(reverse,5,percent);
   chassis.drive_with_voltage(-12,-12);
-  wait(3,seconds);
+  wait(2,seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }

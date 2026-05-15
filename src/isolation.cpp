@@ -19,7 +19,7 @@ void go_to_RR_high_goal_iso(){
 
 void go_to_BR_high_goal_iso(){
   odom_constants();
-  go_to_pos(get_MAP_HG_X_ABS(),get_MAP_HG_Y_ABS()+1.5);
+  go_to_pos(get_MAP_HG_X_ABS()+0.5,get_MAP_HG_Y_ABS());
   chassis.turn_to_angle(270,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -299,11 +299,13 @@ vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(-24,-13);
 grabbertask2.stop();
 grab_stack_fast();
-go_to_pos_slow_wp_iso(-48, -48, 225);
+go_to_pos(-48, -48, 225);
+chassis.drive_distance(4);
+chassis.drive_distance(-4);
 grabber_up_isolation();
 // chassis.drive_distance(8);
 // chassis.drive_distance(-8);
-wait(0.4, seconds);
+// wait(0.2, seconds);
 colorsortiso.stop();
 intake_stop();
 score_high_from_high_box(20);
@@ -328,11 +330,12 @@ vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(-24,-13);
 grabbertask2.stop();
 grab_stack_fast();
-go_to_pos_slow_wp_iso(-48, -48, 225);
+go_to_pos(-48, -48, 225);
+chassis.drive_distance(4);
+chassis.drive_distance(-4);
 grabber_up_isolation();
 // chassis.drive_distance(8);
 // chassis.drive_distance(-8);
-wait(0.4, seconds);
 colorsortiso.stop();
 intake_stop();
 score_high_from_high_box(20);
@@ -340,4 +343,36 @@ go_to_RR_high_goal_iso();
 score_high_from_high_box(100);
 wait(5,seconds);
 }
+void isolation_win_point_blue_repeat(){
+//start at park zone left corner, 45 deg facing stack 1
+grabber.spin(reverse,60,percent);
+chassis.set_coordinates(45.5,-4.5, 225);
+vex:: task colorsortiso = task(color_sort_red_bottom);
+vex:: task grabbertask = task(iso_grabber_task_1);
+//task 1
+chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 6);
+//end task 1
+grabbertask.stop();
+grabber.spin(forward, 100, percent);
+//start second task
+vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
+go_to_pos_turn_slow(24,13);
+grabbertask2.stop();
+grab_stack_fast();
+go_to_pos(48, 48, 45);
+chassis.drive_distance(4);
+chassis.drive_distance(-4);
+grabber_up_isolation();
+// chassis.drive_distance(8);
+// chassis.drive_distance(-8);
+// wait(0.2, seconds);
+colorsortiso.stop();
+intake_stop();
+score_high_from_high_box(20);
+go_to_BR_high_goal_iso();
+score_high_from_high_box(100);
+wait(5,seconds);
+}
+
+
 

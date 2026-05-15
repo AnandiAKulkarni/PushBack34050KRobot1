@@ -20,4 +20,6 @@ int iso_grabber_task_2_red();
 int iso_grabber_task_2_blue();
 int iso_grabber_task_2_win_point();
 
+void isolation_win_point_blue_repeat();
+
 
