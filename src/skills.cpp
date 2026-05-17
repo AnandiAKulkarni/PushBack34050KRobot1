@@ -132,7 +132,7 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(33, 12); //was 14
+  go_to_pos(34, 14);
   grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
@@ -156,7 +156,7 @@ void step_2_risky(){
   // Stack 3
   chassis.drive_distance(13,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,60,percent);
-  chassis.drive_distance(16.5,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(17,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
   chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
   grabber.spin(reverse,10,percent); 
@@ -169,7 +169,7 @@ void step_2_risky(){
 
   // Score in high goal
   go_to_RR_high_goal_skills();
-  chassis.drive_distance(-1.5); //so goal doesn't jam against grabber
+  chassis.drive_distance(-1.4); //so goal doesn't jam against grabber
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();

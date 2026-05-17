@@ -176,7 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  isolation_win_point_blue_repeat();
+  skills_risky();
 }
 
 void auto_Interaction(void) {
