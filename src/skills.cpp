@@ -139,7 +139,7 @@ void step_1_risky(){
 
 void step_2_risky(){
   vex::task colorsort2 = vex::task(color_sort_blue_bottom);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
+  chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5);
   wait(1.4, seconds); //wait for small bot
@@ -182,6 +182,7 @@ void step_3_risky(){
   wait(0.5,seconds);
   
   // Score in RR loader 
+  intake_stop();
   intake_block_low_box(); //if any near loader
   go_to_RR_loader();
   score_loader_from_high_box_skills(100);
