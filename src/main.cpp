@@ -16,7 +16,7 @@ using namespace vex;
 competition Competition;
 ai::jetson  jetson_comms;
 
-//test
+
 /*---------------------------------------------------------------------------*/
 /*                             VEXcode Config                                */
 /*                                                                           */
@@ -218,46 +218,47 @@ void usercontrol(void) {
   //red_interaction_park_asap();
   //vex::task cs = vex::task(color_sort_blue_bottom);
   //User control code here, inside the loop
-  // Intake.setVelocity(90, percent);
-  // BackRoller.setVelocity(90, percent);
-  // FrontRoller.setVelocity(90, percent);
-  // LowBox.setVelocity(90, percent);
-  // HighBox.setVelocity(90, percent);
-  // LoaderRoller.setVelocity(90, percent);
-  // while (1) {
+  Intake.setVelocity(90, percent);
+  BackRoller.setVelocity(90, percent);
+  FrontRoller.setVelocity(90, percent);
+  LowBox.setVelocity(90, percent);
+  HighBox.setVelocity(90, percent);
+  LoaderRoller.setVelocity(90, percent);
+  while (1) {
   //   //This is the main execution loop for the user control program.
   //   //Each time through the loop your program should update motor + servo
   //   //values based on feedback from the joysticks.
 
     //........................................................................
-    // Controller.ButtonL1.pressed(intake_block_low_box);
-    // Controller.ButtonL1.released(intake_stop);
-    // Controller.ButtonL2.pressed(intake_block_high_box);
-    // Controller.ButtonL2.released(intake_stop);
-    // Controller.ButtonR1.pressed(score_low_from_low_box);
-    // Controller.ButtonR1.released(intake_stop);
-    // Controller.ButtonR2.pressed(score_low_from_high_box);
-    // Controller.ButtonR2.released(intake_stop);
-    // Controller.ButtonUp.pressed(score_mid_from_low_box);
-    // Controller.ButtonUp.released(intake_stop);
-    // Controller.ButtonDown.pressed(score_mid_from_high_box);
-    // Controller.ButtonDown.released(intake_stop);
-    // Controller.ButtonLeft.pressed(score_high_from_low_box);
-    // Controller.ButtonLeft.released(intake_stop);
-    // Controller.ButtonRight.pressed(score_high_from_high_box);
-    // Controller.ButtonRight.released(intake_stop);
-    // Controller.ButtonA.pressed(score_loader_from_low_box);
-    // Controller.ButtonA.released(intake_stop);
-    // Controller.ButtonB.pressed(score_loader_from_high_box);
-    // Controller.ButtonB.released(intake_stop);
-    // Controller.ButtonX.pressed(grab_stack);
-    // Controller.ButtonY.pressed(grabber_up);
+    Controller.ButtonL1.pressed(intake_block_low_box);
+    Controller.ButtonL1.released(intake_stop);
+    Controller.ButtonL2.pressed(intake_block_high_box);
+    Controller.ButtonL2.released(intake_stop);
+    Controller.ButtonR1.pressed(score_low_from_low_box);
+    Controller.ButtonR1.released(intake_stop);
+    Controller.ButtonR2.pressed(score_low_from_high_box);
+    Controller.ButtonR2.released(intake_stop);
+    Controller.ButtonUp.pressed(score_mid_from_low_box);
+    Controller.ButtonUp.released(intake_stop);
+    Controller.ButtonDown.pressed(score_mid_from_high_box);
+    Controller.ButtonDown.released(intake_stop);
+    Controller.ButtonLeft.pressed(score_high_from_low_box);
+    Controller.ButtonLeft.released(intake_stop);
+    Controller.ButtonRight.pressed(score_high_from_high_box);
+    Controller.ButtonRight.released(intake_stop);
+    Controller.ButtonA.pressed(score_loader_from_low_box);
+    Controller.ButtonA.released(intake_stop);
+    Controller.ButtonB.pressed(score_loader_from_high_box);
+    Controller.ButtonB.released(intake_stop);
+    Controller.ButtonX.pressed(grab_stack);
+    Controller.ButtonY.pressed(grabber_up);
    
-    // chassis.control_tank();
+    chassis.control_tank();
     // wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
   }
   // //skills();
+}
 
 
 
