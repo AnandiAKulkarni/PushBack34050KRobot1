@@ -18,6 +18,15 @@ void score_loader_from_high_box_skills(float p){
   LoaderRoller.spin(forward, p, percent);
 }
 
+void score_high_from_low_box_skills(float p){
+  Intake.spin(forward,p,percent);
+  LowBox.spin(reverse,p,percent); 
+  FrontRoller.spin(forward,0.7*p,percent);
+  LoaderRoller.spin(reverse,p,percent);
+  BackRoller.spin(forward,0.4*p,percent);
+  HighBox.spin(forward,0.2*p,percent);
+}
+
 void go_to_stack_1() {
   odom_constants();
   go_to_pos(38,38,225);
@@ -123,7 +132,7 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
 
   // Stack 1
-  go_to_pos(33, 14);
+  go_to_pos(33, 12); //was 14
   grab_stack_fast();
   chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 6);
@@ -164,7 +173,7 @@ void step_2_risky(){
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
-  score_high_from_low_box(100);
+  score_high_from_low_box_skills(100);
   wait(13,sec);
   intake_stop();
 }
