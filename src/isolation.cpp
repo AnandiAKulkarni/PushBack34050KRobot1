@@ -19,7 +19,7 @@ void go_to_RR_high_goal_iso(){
 
 void go_to_BR_high_goal_iso(){
   odom_constants();
-  go_to_pos(get_MAP_HG_X_ABS()+0.5,get_MAP_HG_Y_ABS());
+  go_to_pos(get_MAP_HG_X_ABS()+1.3,get_MAP_HG_Y_ABS());
   chassis.turn_to_angle(270,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -299,7 +299,7 @@ vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(-24,-13);
 grabbertask2.stop();
 grab_stack_fast();
-go_to_pos(-48, -48, 225);
+go_to_pos(-48, -48);
 chassis.drive_distance(4);
 chassis.drive_distance(-4);
 grabber_up_isolation();
@@ -330,7 +330,7 @@ vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(-24,-13);
 grabbertask2.stop();
 grab_stack_fast();
-go_to_pos(-48, -48, 225);
+go_to_pos(-48, -48);
 chassis.drive_distance(4);
 chassis.drive_distance(-4);
 grabber_up_isolation();
@@ -359,7 +359,7 @@ vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
 go_to_pos_turn_slow(24,13);
 grabbertask2.stop();
 grab_stack_fast();
-go_to_pos(48, 48, 45);
+go_to_pos(48, 48);
 chassis.drive_distance(4);
 chassis.drive_distance(-4);
 grabber_up_isolation();

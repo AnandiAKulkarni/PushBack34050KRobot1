@@ -21,7 +21,7 @@ void go_to_RR_high_goal_interaction(){
 
 void go_to_BR_high_goal_interaction(){
   odom_constants();
-  go_to_pos(get_MAP_HG_X_ABS()-0.5,get_MAP_HG_Y_ABS(),270);
+  go_to_pos(get_MAP_HG_X_ABS()-0.5,get_MAP_HG_Y_ABS()+0.7,270);
   chassis.drive_distance(7); 
   drive_until_bump();
   chassis.drive_distance(-0.5);
@@ -187,7 +187,7 @@ void blue_interaction_aisle(){
   go_to_pos(39,62.5,270);
   chassis.drive_distance(60,270,4,4);
   wait(1,seconds);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(270);
   chassis.drive_distance(-60,270,6,6);
   chassis.turn_to_angle(90);
   drive_until_bump(90);
