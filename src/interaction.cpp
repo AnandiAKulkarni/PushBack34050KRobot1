@@ -110,6 +110,7 @@ void red_interaction_aisle() {
   colorSort2.stop();
   intake_stop();
   score_high_from_high_box(100);
+  chassis.drive_stop(hold);
   wait(5,seconds);
   
   //go to park
@@ -202,6 +203,7 @@ void blue_interaction_aisle(){
   colorSort2.stop();
   intake_stop();
   score_high_from_high_box(100);
+  chassis.drive_stop(hold);
   wait(5,seconds);
   
   //go to park
