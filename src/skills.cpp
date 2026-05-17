@@ -142,7 +142,7 @@ void step_2_risky(){
   chassis.drive_distance(10, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5);
-  wait(1.5, seconds); //wait for small bot
+  wait(1.4, seconds); //wait for small bot
   
   // Stack 3
   chassis.drive_distance(13,chassis.get_absolute_heading(),7,6);
@@ -160,12 +160,12 @@ void step_2_risky(){
 
   // Score in high goal
   go_to_RR_high_goal_skills();
-  chassis.drive_distance(-1.5); //so it doesn't jam against grabber
+  chassis.drive_distance(-1.5); //so goal doesn't jam against grabber
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box(100);
-  wait(11,sec);
+  wait(13,sec);
   intake_stop();
 }
 
