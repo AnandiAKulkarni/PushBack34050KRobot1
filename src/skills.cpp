@@ -24,7 +24,7 @@ void score_high_from_low_box_skills(float p){
   FrontRoller.spin(forward,0.7*p,percent);
   LoaderRoller.spin(reverse,p,percent);
   BackRoller.spin(forward,0.4*p,percent);
-  HighBox.spin(forward,0.2*p,percent);
+  HighBox.spin(reverse,0.08*p,percent);
 }
 
 void go_to_stack_1() {
@@ -158,7 +158,7 @@ void step_2_risky(){
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(17,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
-  chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(35,chassis.get_absolute_heading(),5,6);
   grabber.spin(reverse,10,percent); 
 
   //setting pos safe for high goal
@@ -181,14 +181,13 @@ void step_2_risky(){
 void step_3_risky(){
   //starts at hg
   grabber.spin(reverse,10,percent);
-  //chassis.set_coordinates(-55,-48, 270 );
   chassis.drive_distance(-7);
   wait(0.1, seconds);
   FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(0.5,seconds);
+  wait(0.6,seconds);
   
   // Score in RR loader 
   intake_stop();
@@ -197,7 +196,7 @@ void step_3_risky(){
   score_loader_from_high_box_skills(100);
   wait(7,seconds);
   intake_stop();
-  chassis.drive_distance(-3,chassis.get_absolute_heading(),12,12);
+  chassis.drive_distance(-3,chassis.get_absolute_heading(),12,6);
   set_robot_dist_pos(30,4,4);
 
   //parking
