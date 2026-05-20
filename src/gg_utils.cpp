@@ -551,7 +551,7 @@ void drive_until_bump(float angle) {
       //RollerFrontBottom.spin(reverse);
       chassis.drive_distance(-5);
       //chassis.turn_to_angle(angle);
-      chassis.drive_distance(4.5);
+      chassis.drive_distance(5);
       //RollerFrontBottom.stop();
       bumping = true;
     }

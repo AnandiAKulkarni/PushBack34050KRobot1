@@ -6,3 +6,4 @@ void red_interaction_score_park();
 void blue_interaction_score_park();
 void blue_interaction_park_asap();
 void red_interaction_park_asap();
+void red_interaction_corner();

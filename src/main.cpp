@@ -180,7 +180,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  red_interaction_aisle();
+
 }
 
 void autonomousMain(void) {
@@ -213,7 +213,7 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-  red_interaction_aisle();
+  red_interaction_corner();
 //red_interaction_aisle();
   //red_interaction_park_asap();
   //vex::task cs = vex::task(color_sort_blue_bottom);
