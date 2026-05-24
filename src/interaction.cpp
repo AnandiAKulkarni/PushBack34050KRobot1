@@ -12,7 +12,7 @@ vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 
 void go_to_RR_high_goal_interaction(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS()-0.5,-get_MAP_HG_Y_ABS()-0.5,90);
+  go_to_pos(-get_MAP_HG_X_ABS()-0.5,-get_MAP_HG_Y_ABS(),90);
   chassis.drive_distance(7); 
   drive_until_bump();
   chassis.drive_distance(-0.5);
@@ -367,14 +367,15 @@ void red_interaction_corner() {
   
   drive_until_bump(180);
   wait(1,seconds);
-  chassis.drive_distance(-12);
-  chassis.turn_to_angle(90);
-  set_robot_dist_pos(40,4,4);
-  chassis.drive_distance(8);
-  chassis.turn_to_angle(180);
+  chassis.turn_to_angle(250);
+  // chassis.drive_distance(-12);
+  // chassis.turn_to_angle(90);
+  // set_robot_dist_pos(40,4,4);
+  // chassis.drive_distance(8);
+  // chassis.turn_to_angle(180);
   drive_until_bump(180);
   wait(1,seconds);
-  chassis.drive_distance(-12);
+  chassis.drive_distance(-15);
   set_robot_dist_pos(50,4,4);
   
 
@@ -383,7 +384,7 @@ void red_interaction_corner() {
   // set_robot_dist_pos(30,4,4);
   //wait(0.2,seconds);
   chassis.turn_to_angle(270);
-  drive_until_bump(270);
+  chassis.drive_distance(7);
   //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   wait(2, seconds);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);

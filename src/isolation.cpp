@@ -11,7 +11,7 @@ void grabber_up_isolation_cb(){
 
 void go_to_RR_high_goal_iso(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS()-0.5,-get_MAP_HG_Y_ABS()+0.5);
+  go_to_pos(-get_MAP_HG_X_ABS()-0.7,-get_MAP_HG_Y_ABS()+0.5);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
