@@ -134,7 +134,7 @@ void step_1_risky(){
   // Stack 1
   go_to_pos(34, 14);
   grab_stack_fast();
-  chassis.drive_distance(12, chassis.get_absolute_heading(), 6, 6); //was 7,6
+  chassis.drive_distance(13, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 4);
 
   // Stack 2
@@ -151,7 +151,7 @@ void step_2_risky(){
   chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5, chassis.get_absolute_heading(), 12, 6);
-  //wait for small bot here add if needed
+  wait(0.2, seconds); //wait for small bot
   
   // Stack 3
   chassis.drive_distance(13,chassis.get_absolute_heading(),8,6);
@@ -181,12 +181,12 @@ void step_2_risky(){
 void step_3_risky(){
   //starts at hg
   grabber.spin(reverse,10,percent);
-  chassis.drive_distance(-7,chassis.get_absolute_heading(),12,6);
+  chassis.drive_distance(-7);
   FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(0.5,seconds); //outtake and set pos
+  wait(0.6,seconds); //outtake and set pos
   
   // Score in RR loader 
   intake_stop();
