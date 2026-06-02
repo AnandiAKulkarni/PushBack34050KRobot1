@@ -151,7 +151,7 @@ void step_2_risky(){
   chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5, chassis.get_absolute_heading(), 12, 6);
-  wait(1.4, seconds); //wait for small bot
+  //wait for small bot here add if needed
   
   // Stack 3
   chassis.drive_distance(13,chassis.get_absolute_heading(),8,6);
@@ -186,7 +186,7 @@ void step_3_risky(){
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(0.6,seconds); //outtake and set pos
+  wait(0.5,seconds); //outtake and set pos
   
   // Score in RR loader 
   intake_stop();
