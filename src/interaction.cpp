@@ -12,7 +12,7 @@ vex::aivision AISensor(PORT14, AISensor__BLUE, AISensor__RED, AISensor__YELLOW);
 
 void go_to_RR_high_goal_interaction(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS()-0.5,-get_MAP_HG_Y_ABS(),90);
+  go_to_pos(-get_MAP_HG_X_ABS()-0.8,-get_MAP_HG_Y_ABS(),90);
   chassis.drive_distance(7); 
   drive_until_bump();
   chassis.drive_distance(-0.5);
@@ -347,9 +347,12 @@ void red_interaction_corner() {
     go_to_RR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(-34,-48,90);
-  }
-  wait(1,sec);
+  set_robot_dist_pos(50, 3, 3);
+  wait(10,sec);  
+}
+  
+  
+  
   colorSort.stop();
   intake_stop();
   //score_high_from_low_box(100);
@@ -363,34 +366,40 @@ void red_interaction_corner() {
   //go down the aisle
   
   //pick up blocks near the wall
-  go_to_pos(-49,-48,180);
+  go_to_pos(-48,-48,225);
+  set_robot_dist_pos(1, 1, 1);
+  wait(10,sec);
+  chassis.drive_distance(34);
+  chassis.drive_distance(-5);
+  chassis.drive_distance(3);
+  wait(2, seconds);
   
-  drive_until_bump(180);
-  wait(1,seconds);
-  chassis.turn_to_angle(250);
-  // chassis.drive_distance(-12);
-  // chassis.turn_to_angle(90);
-  // set_robot_dist_pos(40,4,4);
-  // chassis.drive_distance(8);
-  // chassis.turn_to_angle(180);
-  drive_until_bump(180);
-  wait(1,seconds);
-  chassis.drive_distance(-15);
-  set_robot_dist_pos(50,4,4);
+  // drive_until_bump(180);
+  // wait(1,seconds);
+  // chassis.turn_to_angle(250);
+  // // chassis.drive_distance(-12);
+  // // chassis.turn_to_angle(90);
+  // // set_robot_dist_pos(40,4,4);
+  // // chassis.drive_distance(8);
+  // // chassis.turn_to_angle(180);
+  // drive_until_bump(180);
+  // wait(1,seconds);
+  // chassis.drive_distance(-15);
+  // set_robot_dist_pos(50,4,4);
   
 
-  //chassis.drive_distance(-6);
-  go_to_pos(-48, -63);
-  // set_robot_dist_pos(30,4,4);
-  //wait(0.2,seconds);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(7);
-  //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
-  wait(2, seconds);
-  chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
-  chassis.turn_to_angle(0);
-  chassis.drive_distance(10);
-  set_robot_dist_pos(50,4,4);
+  // //chassis.drive_distance(-6);
+  // go_to_pos(-48, -63);
+  // // set_robot_dist_pos(30,4,4);
+  // //wait(0.2,seconds);
+  // chassis.turn_to_angle(270);
+  // chassis.drive_distance(7);
+  // //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
+  // wait(2, seconds);
+  // chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
+  // chassis.turn_to_angle(0);
+  // chassis.drive_distance(10);
+   set_robot_dist_pos(50,4,4);
   
   
 
