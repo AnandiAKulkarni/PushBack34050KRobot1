@@ -134,7 +134,7 @@ void step_1_risky(){
   // Stack 1
   go_to_pos(34, 14);
   grab_stack_fast();
-  chassis.drive_distance(12, chassis.get_absolute_heading(), 7, 6);
+  chassis.drive_distance(13, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 4);
 
   // Stack 2
@@ -151,14 +151,14 @@ void step_2_risky(){
   chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5, chassis.get_absolute_heading(), 12, 6);
-  wait(1.4, seconds); //wait for small bot
+  wait(0.4, seconds); //wait for small bot
   
   // Stack 3
-  chassis.drive_distance(13,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(13,chassis.get_absolute_heading(),8,6);
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(17,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
-  chassis.drive_distance(35,chassis.get_absolute_heading(),6,6);
+  chassis.drive_distance(35,chassis.get_absolute_heading(),7,6);
   grabber.spin(reverse,10,percent); 
 
   //setting pos safe for high goal
@@ -170,7 +170,7 @@ void step_2_risky(){
   // Score in high goal
   go_to_RR_high_goal_skills();
   chassis.drive_distance(-1.4); //so goal doesn't jam against grabber
-  wait(0.7, sec); //color sort finish
+  wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
   score_high_from_low_box_skills(100);
@@ -193,7 +193,7 @@ void step_3_risky(){
   intake_block_low_box(); //if any near loader
   go_to_RR_loader();
   score_loader_from_high_box_skills(100);
-  wait(6.5,seconds);
+  wait(7,seconds);
   intake_stop();
   chassis.drive_distance(-3,chassis.get_absolute_heading(),12,6);
   set_robot_dist_pos(30,4,4);
