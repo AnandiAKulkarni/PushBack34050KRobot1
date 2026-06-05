@@ -24,7 +24,7 @@ void score_high_from_low_box_skills(float p){
   FrontRoller.spin(forward,0.7*p,percent);
   LoaderRoller.spin(reverse,p,percent);
   BackRoller.spin(forward,0.4*p,percent);
-  HighBox.spin(reverse,0.08*p,percent);
+  HighBox.spin(reverse,0.1*p,percent);
 }
 
 void go_to_stack_1() {
@@ -165,7 +165,7 @@ void step_2_risky(){
   go_to_pos(-48, -44, 180);
   wait(0.1,seconds);
   set_robot_dist_pos(24, 7, 7);
-  wait(0.5,seconds);
+  wait(0.4,seconds);
 
   // Score in high goal
   go_to_RR_high_goal_skills();
@@ -173,6 +173,9 @@ void step_2_risky(){
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
+  score_high_from_low_box_skills(100);
+  LowBox.stop(); //unjam other rollers, then score
+  wait(0.5,sec);
   score_high_from_low_box_skills(100);
   wait(13,sec);
   intake_stop();
