@@ -40,11 +40,11 @@ void red_interaction_aisle() {
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-34,-48, 6))) {
+  if(!(robot_in_range(-33.5,-48, 6))) {
     go_to_RR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(-34,-48,90);
+    chassis.set_coordinates(-33.5,-48,90);
   }
   wait(1,sec);
   colorSort.stop();
@@ -115,6 +115,7 @@ void red_interaction_aisle() {
   
   //go to park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(-30,0,90);
   chassis.drive_with_voltage(-12,-12);
   wait(2,seconds);
@@ -133,11 +134,11 @@ void blue_interaction_aisle(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(34,48, 6))) {
+  if(!(robot_in_range(33.5,48, 6))) {
     go_to_BR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(34,48,270);
+    chassis.set_coordinates(33.5,48,270);
   }
   wait(1,sec);
   colorSort.stop();
@@ -208,6 +209,7 @@ void blue_interaction_aisle(){
   
   //go to park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(30,0,270);
   chassis.drive_with_voltage(-12,-12);
   wait(2,seconds);
@@ -215,7 +217,7 @@ void blue_interaction_aisle(){
   intake_stop();
 }
 
-void red_interaction_score_park(){
+void red_interaction_score_park(){ //not really used
   grabber_up();
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_red_bottom);
@@ -252,7 +254,7 @@ void red_interaction_score_park(){
   intake_stop();
 }
 
-void blue_interaction_score_park(){
+void blue_interaction_score_park(){ //not really used
   grabber_up();
   int blockCounter = 0;
   vex::task colorSort = vex::task(color_sort_blue_bottom);
@@ -288,16 +290,17 @@ void blue_interaction_park_asap(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.1,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(34,48, 4))) {
+  if(!(robot_in_range(33.5,48, 6))) {
     go_to_BR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(34,48,270);
+    chassis.set_coordinates(33.5,48,270);
   }
   wait(0.1,sec);
   intake_stop();
   //park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(36,0,270);
   grabber.spin(reverse,5,percent);
   chassis.drive_with_voltage(-12,-12);
@@ -311,11 +314,11 @@ void red_interaction_park_asap(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.1,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-34,-48, 4))) {
+  if(!(robot_in_range(-33.5,-48, 4))) {
     go_to_RR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(-34,-48,90);
+    chassis.set_coordinates(-33.5,-48,90);
   }
   wait(0.1,sec);
   intake_stop();
@@ -324,6 +327,7 @@ void red_interaction_park_asap(){
   // intake_stop();
   //park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(-36,0,90);
   grabber.spin(reverse,5,percent);
   chassis.drive_with_voltage(-12,-12);
@@ -332,7 +336,7 @@ void red_interaction_park_asap(){
   intake_stop();
 }
 
-void red_interaction_corner() {
+void red_interaction_corner() { // probably not going to be used
   grabber_up();
   score_high_from_high_box(100);
   wait(3,seconds);
