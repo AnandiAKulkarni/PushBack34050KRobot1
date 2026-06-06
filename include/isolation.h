@@ -19,6 +19,7 @@ int iso_grabber_task_1();
 int iso_grabber_task_2_red();
 int iso_grabber_task_2_blue();
 int iso_grabber_task_2_win_point();
-int intake_after_stack_task();
+
+void isolation_win_point_blue_repeat();
 
 
