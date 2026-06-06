@@ -314,8 +314,9 @@ void red_interaction_park_asap(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.1,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-33.5,-48, 4))) {
+  if(!(robot_in_range(-33.5,-48, 7))) {
     go_to_RR_high_goal_interaction();
+    Controller.rumble("-");
   }
   else{
     chassis.set_coordinates(-33.5,-48,90);
