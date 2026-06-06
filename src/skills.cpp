@@ -126,7 +126,7 @@ void step_1_risky(){
   chassis.drive_distance(-25);
   chassis.turn_to_angle(90);
   chassis.set_coordinates(41, 0, chassis.get_absolute_heading());
-  set_robot_dist_pos(75, 3, 3);
+  set_robot_dist_pos(75, 4, 4);
   wait(0.1, sec);
   chassis.drive_distance(4);
   vex::task colorsort1 = vex::task(color_sort_blue_bottom);
@@ -151,7 +151,7 @@ void step_2_risky(){
   chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5, chassis.get_absolute_heading(), 12, 6);
-  wait(0.4, seconds); //wait for small bot
+  wait(0.6, seconds); //wait for small bot
   
   // Stack 3
   chassis.drive_distance(13,chassis.get_absolute_heading(),8,6);
@@ -175,7 +175,7 @@ void step_2_risky(){
   intake_stop();
   score_high_from_low_box_skills(100);
   LowBox.stop(); //unjam other rollers, then score
-  wait(0.5,sec);
+  wait(0.4,sec);
   score_high_from_low_box_skills(100);
   wait(13,sec);
   intake_stop();
@@ -189,7 +189,7 @@ void step_3_risky(){
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
   set_robot_dist_pos(68,7,7);
-  wait(0.6,seconds); //outtake and set pos
+  wait(0.5,seconds); //outtake and set pos
   
   // Score in RR loader 
   intake_stop();
@@ -206,7 +206,7 @@ void step_3_risky(){
   score_low_from_low_box(100); //bullseye
   go_to_pos(-36,0,90);
   chassis.drive_with_voltage(-12,-12);
-  wait(2, seconds);
+  wait(1.9, seconds);
   chassis.drive_stop(coast);
   intake_stop();
 }
