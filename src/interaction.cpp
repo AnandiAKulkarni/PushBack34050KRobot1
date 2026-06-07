@@ -40,11 +40,11 @@ void red_interaction_aisle() {
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.5,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(-34,-48, 6))) {
+  if(!(robot_in_range(-33.5,-48, 7))) {
     go_to_RR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(-34,-48,90);
+    chassis.set_coordinates(-33.5,-48,GPS.heading());
   }
   wait(1,sec);
   colorSort.stop();
@@ -115,6 +115,7 @@ void red_interaction_aisle() {
   
   //go to park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(-30,0,90);
   chassis.drive_with_voltage(-12,-12);
   wait(2,seconds);
@@ -288,16 +289,17 @@ void blue_interaction_park_asap(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   wait(0.1,seconds);
   //check if isolation ended well, if not go to mid goal
-  if(!(robot_in_range(34,48, 4))) {
+  if(!(robot_in_range(33.5,48, 7))) {
     go_to_BR_high_goal_interaction();
   }
   else{
-    chassis.set_coordinates(34,48,270);
+    chassis.set_coordinates(33.5,48,GPS.heading());
   }
   wait(0.1,sec);
   intake_stop();
   //park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(36,0,270);
   grabber.spin(reverse,5,percent);
   chassis.drive_with_voltage(-12,-12);
@@ -316,7 +318,7 @@ void red_interaction_park_asap(){
     Controller.rumble("-");
   }
   else{
-    chassis.set_coordinates(-34,-48,90);
+    chassis.set_coordinates(-33.5,-48, GPS.heading());
   }
   wait(0.1,sec);
   intake_stop();
@@ -325,6 +327,7 @@ void red_interaction_park_asap(){
   // intake_stop();
   //park
   chassis.drive_distance(-6);
+  chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(-36,0,90);
   grabber.spin(reverse,5,percent);
   chassis.drive_with_voltage(-12,-12);
@@ -333,7 +336,7 @@ void red_interaction_park_asap(){
   intake_stop();
 }
 
-void red_interaction_corner() {
+void red_interaction_corner() { //probably wont use
   grabber_up();
   score_high_from_high_box(100);
   wait(3,seconds);
@@ -395,7 +398,7 @@ void red_interaction_corner() {
   // //wait(0.2,seconds);
   // chassis.turn_to_angle(270);
   // chassis.drive_distance(7);
-  // //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
+  //chassis.drive_distance(18,chassis.get_absolute_heading(),6,6);
   // wait(2, seconds);
   // chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
   // chassis.turn_to_angle(0);
