@@ -129,7 +129,7 @@ void step_1_risky(){
   set_robot_dist_pos(75, 4, 4);
   wait(0.1, sec);
   chassis.drive_distance(4);
-  vex::task colorsort1 = vex::task(color_sort_blue_bottom);
+  vex::task colorsort1 = vex::task(color_sort_skills);
 
   // Stack 1
   go_to_pos(34, 14);
@@ -147,7 +147,7 @@ void step_1_risky(){
 }
 
 void step_2_risky(){
-  vex::task colorsort2 = vex::task(color_sort_blue_bottom);
+  vex::task colorsort2 = vex::task(color_sort_skills);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5, chassis.get_absolute_heading(), 12, 6);
