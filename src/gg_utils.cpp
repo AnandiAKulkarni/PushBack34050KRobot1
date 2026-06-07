@@ -550,7 +550,7 @@ int color_sort_skills(){
     LoaderRoller.spin(forward,2,percent);
     //If low box block detected, move into low box
     if ((VisionSensor.isNearObject() && lowBoxCheck)){
-      Intake.spin(forward,75,percent);
+      Intake.spin(forward,78,percent);
       LowBox.spin(forward,100,percent);
     }
     else if((VisionSensor.isNearObject() && highBoxCheck)){
