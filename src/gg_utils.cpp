@@ -532,6 +532,40 @@ int color_sort_blue_bottom(){
   return 0;
 }
 
+int color_sort_skills(){
+  VisionSensor.setLightPower(100, percent);
+  intake_stop();
+  bool lowBoxCheck = false;
+  bool highBoxCheck = false;
+  while(true){
+    bool redCheck = (VisionSensor.hue() > 340 || VisionSensor.hue() < 10);
+    bool blueCheck = (VisionSensor.hue() > 200 && VisionSensor.hue() < 240);
+    
+    lowBoxCheck = blueCheck;
+    highBoxCheck = redCheck;
+    
+    BackRoller.spin(forward,100,percent);
+    FrontRoller.spin(forward,20,percent);
+    HighBox.spin(forward);
+    LoaderRoller.spin(forward,2,percent);
+    //If low box block detected, move into low box
+    if ((VisionSensor.isNearObject() && lowBoxCheck)){
+      Intake.spin(forward,75,percent);
+      LowBox.spin(forward,100,percent);
+    }
+    else if((VisionSensor.isNearObject() && highBoxCheck)){
+      Intake.spin(forward,93,percent);
+      LowBox.spin(reverse,80,percent);
+    }
+    else{
+      Intake.spin(forward,93,percent);
+      LowBox.spin(forward,80,percent);
+    }
+    wait(5,msec);
+}
+  return 0;
+}
+
 int color_sort_red_bottom(){
   color_sort(GGColor::Red);
   return 0;

@@ -7,6 +7,7 @@ enum class GGColor {
 
 int color_sort_blue_bottom();
 int color_sort_red_bottom();
+int color_sort_skills();
 
 //Accessor_functions
 float get_MAP_LOADER_Y_ABS();
