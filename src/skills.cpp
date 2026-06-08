@@ -188,8 +188,9 @@ void step_3_risky(){
   FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
+  wait(0.1,seconds);
   set_robot_dist_pos(68,7,7);
-  wait(0.5,seconds); //outtake and set pos
+  wait(0.4,seconds); //outtake and set pos
   
   // Score in RR loader 
   intake_stop();
