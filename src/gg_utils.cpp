@@ -301,6 +301,13 @@ void score_high_from_high_box(float p){
   LoaderRoller.spin(reverse, p, percent);
 }
 
+void score_high_from_high_box_isolation(float p){
+  //Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, p, percent);
+  FrontRoller.spin(forward, p, percent);
+  LoaderRoller.spin(reverse, p, percent);
+}
+
 void score_loader_from_high_box(float p){
   Intake.spin(reverse, p, percent);
   HighBox.spin(reverse, 0.5*p, percent); 
@@ -363,6 +370,14 @@ void score_mid_from_high_box(){
 void score_high_from_high_box(){
   float p = 100;
   Intake.spin(forward, p, percent);
+  HighBox.spin(reverse, p, percent);
+  FrontRoller.spin(forward, p, percent);
+  LoaderRoller.spin(reverse, p, percent);
+}
+
+void score_high_from_high_box_isolation(){
+  float p = 100;
+  //Intake.spin(forward, p, percent);
   HighBox.spin(reverse, p, percent);
   FrontRoller.spin(forward, p, percent);
   LoaderRoller.spin(reverse, p, percent);
@@ -511,15 +526,15 @@ int color_sort(GGColor lb){
   LoaderRoller.spin(forward,2,percent);
   //If low box block detected, move into low box
   if ((VisionSensor.isNearObject() && lowBoxCheck)){
-    Intake.spin(forward,80,percent);
+    Intake.spin(forward,78,percent);
     LowBox.spin(forward,100,percent);
   }
   else if((VisionSensor.isNearObject() && highBoxCheck)){
-    Intake.spin(forward,100,percent);
+    Intake.spin(forward,93,percent);
     LowBox.spin(reverse,80,percent);
   }
   else{
-    Intake.spin(forward,100,percent);
+    Intake.spin(forward,93,percent);
     LowBox.spin(forward,80,percent);
   }
   wait(5,msec);

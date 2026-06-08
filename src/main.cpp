@@ -176,11 +176,15 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  isolation_win_point_red();
+  chassis.set_heading(0);
+  chassis.drive_distance(60);
+  chassis.turn_to_angle(0);
+  wait(1, sec);
+  chassis.drive_distance(-60);
 }
 
 void auto_Interaction(void) {
-  skills_risky();
+  red_interaction_park_asap();
 }
 
 void autonomousMain(void) {
