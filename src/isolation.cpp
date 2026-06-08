@@ -9,9 +9,10 @@ void grabber_up_isolation_cb(){
   grabber.spin(reverse,10,percent); //for risky auton on second stack
 }
 
-void go_to_RR_high_goal_iso(){
+//bigger x offset to not fully go into goal
+void go_to_RR_high_goal_iso_win_point(){
   odom_constants();
-  go_to_pos(-get_MAP_HG_X_ABS()-0.7,-get_MAP_HG_Y_ABS()+0.5);
+  go_to_pos(-get_MAP_HG_X_ABS()-1.6,-get_MAP_HG_Y_ABS()+0.5);
   chassis.turn_to_angle(90,12,2,100, 2000);
   chassis.drive_distance(9, chassis.get_absolute_heading(), 12, 6); 
   chassis.drive_stop(coast);
@@ -178,7 +179,7 @@ intake_stop();
 score_high_from_low_box(20);
 chassis.drive_distance(-48,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
-go_to_RR_high_goal_iso();
+go_to_RR_high_goal_iso_win_point();
 score_high_from_low_box(100);
 wait(3,seconds);
 }
@@ -219,7 +220,7 @@ intake_stop();
 score_high_from_low_box(20);
 chassis.drive_distance(-48,chassis.get_absolute_heading(), 11, 6); //used to be 45
 score_high_from_low_box(40);
-go_to_RR_high_goal_iso();
+go_to_RR_high_goal_iso_win_point();
 score_high_from_low_box(100);
 wait(3,seconds);
 }
@@ -246,7 +247,7 @@ chassis.drive_distance(-4);
 colorsortiso.stop();
 vex:: task intakeTask = task(intake_after_stack_task_red);
 grabber_up_isolation();
-go_to_RR_high_goal_iso();
+go_to_RR_high_goal_iso_win_point();
 intakeTask.stop();
 score_high_from_high_box_isolation(100);
 wait(5,seconds);
@@ -275,7 +276,7 @@ chassis.drive_distance(-4);
 colorsortiso.stop();
 vex:: task intakeTask = task(intake_after_stack_task_blue);
 grabber_up_isolation();
-go_to_RR_high_goal_iso();
+go_to_RR_high_goal_iso_win_point();
 intakeTask.stop();
 score_high_from_high_box_isolation(100);
 wait(5,seconds);

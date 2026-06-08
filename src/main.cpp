@@ -176,7 +176,7 @@ bool firstAutoFlag = true;
 int autonnum = 0;
 
 void auto_Isolation(void) {
-  skills_risky();
+  isolation_win_point_red();
 }
 
 void auto_Interaction(void) {
@@ -212,7 +212,7 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-  //red_interaction_park_asap();
+  red_interaction_park_asap();
   //red_interaction_aisle();
   //red_interaction_park_asap();
   //vex::task cs = vex::task(color_sort_blue_bottom);
@@ -223,7 +223,7 @@ void usercontrol(void) {
   // LowBox.setVelocity(90, percent);
   // HighBox.setVelocity(90, percent);
   // LoaderRoller.setVelocity(90, percent);
-  while (1) {
+  //while (1) {
   //   //This is the main execution loop for the user control program.
   //   //Each time through the loop your program should update motor + servo
   //   //values based on feedback from the joysticks.
@@ -254,7 +254,7 @@ void usercontrol(void) {
    
     //chassis.control_tank();
    // wait(20, msec); // Sleep the task for a short amount
-  }
+  //}
   // //skills();
 }
 

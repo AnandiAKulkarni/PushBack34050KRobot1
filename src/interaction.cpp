@@ -66,6 +66,7 @@ void red_interaction_aisle() {
   wait(1.5, seconds);
   chassis.drive_distance(-12,chassis.get_absolute_heading(),6,6);
   set_robot_dist_pos(30,4,4);
+  wait(0.5, seconds);
 
   
   //go down the aisle
@@ -78,12 +79,15 @@ void red_interaction_aisle() {
   chassis.drive_distance(-12);
   chassis.turn_to_angle(90);
   set_robot_dist_pos(40,4,4);
+  wait(0.5, seconds);
   chassis.drive_distance(10);
   chassis.turn_to_angle(180);
   drive_until_bump(180);
   wait(1,seconds);
   chassis.drive_distance(-12);
   set_robot_dist_pos(50,4,4);
+  wait(0.5, seconds);
+
   // chassis.turn_to_angle(90);
   // chassis.drive_distance(7);
   // chassis.turn_to_angle(180);
@@ -100,10 +104,11 @@ void red_interaction_aisle() {
   chassis.turn_to_angle(270);
   drive_until_bump(180);
   wait(1, seconds);
-  chassis.drive_distance(-10);
+  chassis.drive_distance(-15);
   chassis.turn_to_angle(0);
   chassis.drive_distance(10);
   set_robot_dist_pos(50,4,4);
+  wait(0.5, seconds);
 
   //score picked up blocks in hg
   go_to_RR_high_goal_interaction();
@@ -117,6 +122,8 @@ void red_interaction_aisle() {
   chassis.drive_distance(-6);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(-30,0,90);
+  chassis.drive_stop(hold);
+  wait(0.4, seconds);
   chassis.drive_with_voltage(-12,-12);
   wait(2,seconds);
   chassis.drive_stop(coast);
@@ -303,6 +310,8 @@ void blue_interaction_park_asap(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(36,0,270);
   grabber.spin(reverse,5,percent);
+  chassis.drive_stop(hold);
+  wait(0.4, seconds);
   chassis.drive_with_voltage(-12,-12);
   wait(2,seconds);
   chassis.drive_stop(coast);
@@ -332,6 +341,8 @@ void red_interaction_park_asap(){
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
   go_to_pos(-36,0,90);
   grabber.spin(reverse,5,percent);
+  chassis.drive_stop(hold);
+  wait(0.4, seconds);
   chassis.drive_with_voltage(-12,-12);
   wait(2,seconds);
   chassis.drive_stop(coast);
