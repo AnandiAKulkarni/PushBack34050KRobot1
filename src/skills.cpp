@@ -132,7 +132,7 @@ void step_1_risky(){
   vex::task colorsort1 = vex::task(color_sort_skills);
 
   // Stack 1
-  go_to_pos(34, 14);
+  go_to_pos(34, 14); 
   grab_stack_fast();
   chassis.drive_distance(13, chassis.get_absolute_heading(), 7, 6);
   chassis.turn_to_angle(180, 4);
@@ -188,8 +188,9 @@ void step_3_risky(){
   FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
   chassis.turn_to_angle(270);
+  wait(0.1,seconds);
   set_robot_dist_pos(68,7,7);
-  wait(0.5,seconds); //outtake and set pos
+  wait(0.4,seconds); //outtake and set pos
   
   // Score in RR loader 
   intake_stop();
