@@ -151,14 +151,14 @@ void step_2_risky(){
   chassis.drive_distance(9, chassis.get_absolute_heading(), 8, 6); //more forward after stack 2
   chassis.turn_to_angle(270,4); //to turn counterclockwise
   chassis.drive_distance(5, chassis.get_absolute_heading(), 12, 6);
-  wait(0.6, seconds); //wait for small bot
+  wait(0.8, seconds); //wait for small bot
   
   // Stack 3
   chassis.drive_distance(13,chassis.get_absolute_heading(),8,6);
   grabber.spin(reverse,60,percent);
   chassis.drive_distance(17,chassis.get_absolute_heading(),7,6);
   grab_stack_fast();
-  chassis.drive_distance(35,chassis.get_absolute_heading(),7,6);
+  chassis.drive_distance(35,chassis.get_absolute_heading(),8,6);
   grabber.spin(reverse,10,percent); 
 
   //setting pos safe for high goal
@@ -177,7 +177,7 @@ void step_2_risky(){
   LowBox.stop(); //unjam other rollers, then score
   wait(0.4,sec);
   score_high_from_low_box_skills(100);
-  wait(13,sec);
+  wait(12,sec);
   intake_stop();
 }
 
