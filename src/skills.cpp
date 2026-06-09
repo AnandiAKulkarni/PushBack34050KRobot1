@@ -169,7 +169,7 @@ void step_2_risky(){
 
   // Score in high goal
   go_to_RR_high_goal_skills();
-  chassis.drive_distance(-1.4); //so goal doesn't jam against grabber
+  chassis.drive_distance(-1.2); //so goal doesn't jam against grabber
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
