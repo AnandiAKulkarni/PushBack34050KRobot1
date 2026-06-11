@@ -238,7 +238,7 @@ grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
-go_to_pos_turn_slow(-24,-13);
+go_to_pos_turn_slow(-24,-11);
 grabbertask2.stop();
 grab_stack_fast();
 go_to_pos(-48, -48);
@@ -249,7 +249,7 @@ vex:: task intakeTask = task(intake_after_stack_task_red);
 grabber_up_isolation();
 go_to_RR_high_goal_iso_win_point();
 intakeTask.stop();
-score_high_from_high_box_isolation(100);
+score_high_from_high_box(100);
 wait(5,seconds);
 
 }
@@ -267,7 +267,7 @@ grabbertask.stop();
 grabber.spin(forward, 100, percent);
 //start second task
 vex:: task grabbertask2 = task(iso_grabber_task_2_win_point);
-go_to_pos_turn_slow(-24,-13);
+go_to_pos_turn_slow(-24,-11);
 grabbertask2.stop();
 grab_stack_fast();
 go_to_pos(-48, -48);
@@ -278,7 +278,7 @@ vex:: task intakeTask = task(intake_after_stack_task_blue);
 grabber_up_isolation();
 go_to_RR_high_goal_iso_win_point();
 intakeTask.stop();
-score_high_from_high_box_isolation(100);
+score_high_from_high_box(100);
 wait(5,seconds);
 
 }
