@@ -173,6 +173,7 @@ void step_2_risky(){
   wait(0.5, sec); //color sort finish
   colorsort2.stop();
   intake_stop();
+  chassis.drive_stop(hold); //hold when scoring
   score_high_from_low_box_skills(100);
   LowBox.stop(); //unjam other rollers, then score
   wait(0.4,sec);
@@ -187,10 +188,11 @@ void step_3_risky(){
   chassis.drive_distance(-7);
   FrontRoller.spin(reverse, 100, percent); //outtake stuck blocks
   LoaderRoller.spin(forward, 100, percent); //outtake stuck blocks
+  //set pos
   chassis.turn_to_angle(270);
   wait(0.1,seconds);
   set_robot_dist_pos(68,7,7);
-  wait(0.4,seconds); //outtake and set pos
+  wait(0.4,seconds);
   
   // Score in RR loader 
   intake_stop();
