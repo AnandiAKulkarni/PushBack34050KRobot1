@@ -273,7 +273,7 @@ void blue_interaction_park_asap(){
   //park
   chassis.drive_distance(-6);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
-  go_to_pos(36,0,270);
+  go_to_pos(36,-0.5,270);
   grabber.spin(reverse,5,percent);
   chassis.drive_stop(hold);
   wait(0.4, seconds);
@@ -304,7 +304,7 @@ void red_interaction_park_asap(){
   //park
   chassis.drive_distance(-6);
   chassis.set_coordinates(GPS.xPosition(inches), GPS.yPosition(inches), GPS.heading());
-  go_to_pos(-36,0,90);
+  go_to_pos(-36,0.5,90);
   grabber.spin(reverse,5,percent);
   chassis.drive_stop(hold);
   wait(0.4, seconds);
