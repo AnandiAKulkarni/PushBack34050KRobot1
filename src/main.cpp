@@ -180,7 +180,7 @@ void auto_Isolation(void) {
 }
 
 void auto_Interaction(void) {
-  blue_interaction_park_asap();
+  blue_interaction_aisle();
 
 }
 
@@ -213,9 +213,9 @@ fy the code to add your own robot specific commands here.   */
 
 
 void usercontrol(void) {
-  blue_interaction_park_asap();
-  //red_interaction_park_asap();
-  //vex::task cs = vex::task(color_sort_blue_bottom);
+  blue_interaction_aisle();
+  //blue_interaction_park_asap();
+  //vex::task cs = vex::task(color_sort_red_bottom);
   //User control code here, inside the loop
   // Intake.setVelocity(90, percent);
   // BackRoller.setVelocity(90, percent);
